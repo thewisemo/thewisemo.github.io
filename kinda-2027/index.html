@@ -27,6 +27,10 @@ img.w{width:100%;border-radius:14px;display:block}
 .jr b{display:block;font-size:15px}.jr span{display:block;color:var(--g);font-size:12.5px;margin:3px 0}.jr em{font-style:normal;color:var(--c);font-size:12.5px}
 footer{text-align:center;color:var(--g);font-size:12px;padding:40px 10px}
 .spec li{margin-bottom:8px;color:#333;font-size:14px;line-height:1.8}
+</style><style>
+html{scroll-behavior:smooth}
+nav a{transition:background .2s,color .2s;border-radius:999px}
+nav a.on{background:#E8F7FE;color:#0b7fae;font-weight:800}
 </style></head><body>
 <nav><a href="#idea">الفكرة</a><a href="#sys">نظام البوابة</a><a href="#faces">وجوه السنة</a><a href="#live3d">المعاينة ثلاثية الأبعاد</a><a href="#scenes">المشاهد</a><a href="#dig">المنصة الرقمية</a><a href="#eng">التصنيع والسلامة</a><a href="#dl">تحميل العرض</a></nav>
 <div class="hero"><div class="hc"><h1>بوابة واحدة لكل مناسبات كدانة</h1><p>العرض الفني للاتفاقية الإطارية لإدارة وتنفيذ الفعاليات ومبادرات المسؤولية المجتمعية 2027م — مقدم من وكالة كندة للدعاية والإعلان.</p><a class="btn b" href="offer.html">تصفح العرض كاملًا (ويب)</a><a class="btn" href="offer.pdf" download>تحميل PDF</a><a class="btn" href="#idea">تصفح الأقسام</a></div></div>
@@ -45,4 +49,18 @@ footer{text-align:center;color:var(--g);font-size:12px;padding:40px 10px}
 <section id="eng"><h2><span>06 ·</span> التصنيع والسلامة</h2><ul class="spec"><li>هيكل فولاذ مجلفن SHS 100×100×4مم داخل كسوة ألمنيوم مركب 4مم ذهبي مطفي، قص CNC.</li><li>قاعدتان 1.2×1.2م بثقل خرساني 800 كجم لكل جانب، وتثبيت أرضي حيث يسمح الموقع.</li><li>أحمال الرياح وفق كود البناء السعودي SBC 301 واعتماد مهندس إنشائي قبل التركيب.</li><li>إضاءة 24 فولت IP65، لوحة بقاطع تسرب، وحواف مدورة وفحص موثق قبل كل تشغيل.</li><li>ملفات DXF بمقياس 1:1 لقطاعات القوس ولوحة التاج والقاعدة جاهزة للمصنع.</li></ul></section>
 <section id="dl" style="text-align:center;padding-bottom:70px"><h2>العرض كامل</h2><p class="sub">42 صفحة مرتبة على معايير التقييم الفني السبعة — تصفحها ويب من أي جهاز أو حمّلها PDF.</p><a class="btn b" href="offer.html">النسخة التفاعلية (ويب)</a> <a class="btn" href="offer.pdf" download>تحميل PDF</a></section>
 <footer>وكالة كندة للدعاية والإعلان · مكة المكرمة - العزيزية · س.ت 4031301521</footer>
-</body></html>
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var secs=[].slice.call(document.querySelectorAll('section[id]'));
+function setOn(id){links.forEach(function(a){a.classList.remove('on');});
+ var a=map[id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}}
+var cur='';
+function spy(){var y=window.scrollY+140;var id='';
+ for(var i=0;i<secs.length;i++){if(secs[i].offsetTop<=y)id=secs[i].id;}
+ if(window.innerHeight+window.scrollY>=document.body.scrollHeight-40)id=secs[secs.length-1].id;
+ if(id&&id!==cur){cur=id;setOn(id);}}
+window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script></body></html>
