@@ -1,62 +1,94 @@
-// Kidana box — image-sequence player (84 Cycles frames) + lazy 3D model
+// Kidana box — Cycles image-sequence player: tap to play / rewind, drag to scrub, fullscreen
 (() => {
-  const N = 84, FPS = 30;
-  const stage = document.getElementById('stage'), cv = document.getElementById('seq'), ctx = cv.getContext('2d');
-  const hint = document.getElementById('hintText'), bar = document.getElementById('loadBar');
-  const scrub = document.getElementById('scrub'), steps = [...document.querySelectorAll('#steps button')];
-  const frames = new Array(N); let loaded = 0, cur = 0, target = 0, raf = 0, last = 0;
+  const N = 132;                                     // frames 1..264 of the Blender film, every 2nd
+  const big = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) >= 1500;
+  const DIR = big ? 'seq' : 'seq-m';
+  const PHASES = [[0, 'مقفولة'], [0.07, 'الغطا بيتشال وينام جنبها'], [0.30, 'الأكريليك بيطلع من الحشوة'], [0.55, 'وبيقف جوه العلبة'], [0.64, 'لفّة كاملة حوالين العلبة'], [0.995, 'خلصت — اضغط ترجع للأول']];
 
-  const src = (i) => `seq/${String(i).padStart(3, '0')}.webp`;
-  function load(i) {
-    return new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { frames[i] = im; loaded++; bar.style.width = (loaded / N * 100) + '%'; res(); }; im.src = src(i); });
-  }
-  // first frame right away, then the rest in order (so playback can start while the tail streams in)
-  load(0).then(() => { draw(0); stage.classList.add('ready'); (async () => { for (let i = 1; i < N; i += 6) await Promise.all(Array.from({ length: 6 }, (_, k) => i + k < N ? load(i + k) : null)); })(); });
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), cv = $('seq'), ctx = cv.getContext('2d');
+  const playBtn = $('play'), playTxt = $('playTxt'), playIcon = $('playIcon'), prog = $('prog'), phaseEl = $('phase'), dragHint = $('drag');
+  const frames = new Array(N); let loaded = 0;
+  let cur = 0, target = 0, speed = 24, raf = 0, last = 0, shown = -1;
+
+  // ticks on the track
+  document.querySelectorAll('.track b').forEach((b) => { b.style.insetInlineStart = (+b.dataset.p * 100) + '%'; });
+
+  // ---------------------------------------------------------------- loading
+  const src = (i) => `${DIR}/${String(i).padStart(3, '0')}.webp`;
+  const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { frames[i] = im; loaded++; $('loadBar').style.width = (loaded / N * 100) + '%'; if (loaded === N) stage.classList.add('loaded'); res(); }; im.src = src(i); });
+  load(0).then(() => {
+    const f = frames[0]; if (f.naturalWidth) { cv.width = f.naturalWidth; cv.height = f.naturalHeight; }
+    draw(0); stage.classList.add('ready');
+    (async () => { for (let i = 1; i < N; i += 8) await Promise.all(Array.from({ length: 8 }, (_, k) => (i + k < N ? load(i + k) : null))); })();
+  });
 
   function draw(i) {
-    let k = i; while (k > 0 && !(frames[k] && frames[k].naturalWidth)) k--;
-    const im = frames[k]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, cv.width, cv.height);
+    let k = Math.max(0, Math.min(N - 1, Math.round(i)));
+    while (k > 0 && !(frames[k] && frames[k].naturalWidth)) k--;          // not streamed in yet → nearest earlier frame
+    if (k === shown) return; const im = frames[k];
+    if (im && im.naturalWidth) { ctx.drawImage(im, 0, 0, cv.width, cv.height); shown = k; }
   }
-  function setUI() {
-    scrub.value = Math.round(cur);
+  let lastPhase = '';
+  function ui() {
     const p = cur / (N - 1);
-    steps.forEach((b) => b.classList.toggle('on', Math.abs(+b.dataset.at - p) < 0.17 || (+b.dataset.at === 0 && p < 0.1)));
-    hint.textContent = p > 0.98 ? 'اضغط تاني تتقفل' : p < 0.02 ? 'اضغط على العلبة تتفتح' : '…';
+    prog.style.width = (p * 100) + '%';
+    let txt = PHASES[0][1]; for (const [at, t] of PHASES) if (p >= at) txt = t;
+    if (txt !== lastPhase) { lastPhase = txt; phaseEl.classList.add('swap'); setTimeout(() => { phaseEl.textContent = txt; phaseEl.classList.remove('swap'); }, 180); }
+    const atEnd = p > 0.98, running = cur !== target;
+    playTxt.textContent = running ? (target > cur ? 'إيقاف' : 'بيرجع…') : atEnd ? 'من الأول' : p < 0.02 ? 'افتح العلبة' : 'كمّل';
+    playIcon.setAttribute('d', running && target > cur ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : atEnd ? 'M12 5a7 7 0 1 1-6.6 4.7M5 4v5h5' : 'M8 5.5v13l10.5-6.5z');
+    playIcon.style.fill = atEnd && !running ? 'none' : ''; playIcon.style.stroke = atEnd && !running ? 'currentColor' : ''; playIcon.style.strokeWidth = '2.2';
   }
+
+  // ---------------------------------------------------------------- playback
   function tick(t) {
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
     const dir = Math.sign(target - cur);
-    if (dir) { cur += dir * FPS * dt; if ((dir > 0 && cur >= target) || (dir < 0 && cur <= target)) cur = target; }
-    draw(Math.round(cur)); setUI();
-    if (cur !== target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; stage.classList.remove('busy'); }
+    if (dir) { cur += dir * speed * dt; if ((dir > 0 && cur >= target) || (dir < 0 && cur <= target)) cur = target; }
+    draw(cur); ui();
+    if (cur !== target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
   }
-  function go(to) { target = Math.max(0, Math.min(N - 1, to)); stage.classList.add('busy'); if (!raf) raf = requestAnimationFrame(tick); }
-  const toggle = () => go(target > (N - 1) / 2 ? 0 : N - 1);
+  function go(to, fps) { target = Math.max(0, Math.min(N - 1, to)); speed = fps; if (!raf) raf = requestAnimationFrame(tick); ui(); }
+  function stop() { target = cur; }
+  function press() {
+    if (cur !== target) { if (target > cur) stop(); return ui(); }   // playing → pause
+    if (cur >= N - 1.5) go(0, 90);                                    // at the end → rewind fast to the first frame
+    else go(N - 1, 22);                                               // otherwise play to the end (open + orbit) and stop
+  }
+  playBtn.addEventListener('click', (e) => { e.stopPropagation(); press(); });
 
-  stage.addEventListener('click', toggle);
-  stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  steps.forEach((b) => b.addEventListener('click', () => go(Math.round(+b.dataset.at * (N - 1)))));
-  scrub.addEventListener('input', () => { cancelAnimationFrame(raf); raf = 0; last = 0; cur = target = +scrub.value; draw(cur); setUI(); });
-  setUI();
-
-  // ---------------------------------------------------------------- 3D model (loaded only on demand)
-  const box = document.getElementById('mvBox'), bar3 = document.getElementById('mvBar'), play = document.getElementById('mvPlay');
-  document.getElementById('load3d').addEventListener('click', (e) => {
-    e.currentTarget.textContent = 'بيحمّل…';
-    const s = document.createElement('script'); s.type = 'module';
-    s.src = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
-    s.onload = () => {
-      const mv = document.createElement('model-viewer');
-      Object.entries({ src: 'model/box.glb', alt: 'مجسّم علبة كدانة', 'camera-controls': '', 'touch-action': 'pan-y', 'shadow-intensity': '1.1', 'shadow-softness': '0.8', exposure: '0.8', 'tone-mapping': 'neutral', 'environment-image': 'neutral', 'camera-orbit': '-30deg 64deg 1m', 'camera-target': '0.1m 0.09m 0m', 'field-of-view': '28deg', 'min-camera-orbit': 'auto auto 0.35m', 'max-camera-orbit': 'auto auto 1.6m', 'interaction-prompt': 'none' }).forEach(([k, v]) => mv.setAttribute(k, v));
-      box.innerHTML = ''; box.append(mv); bar3.hidden = false;
-      let open = false;
-      play.addEventListener('click', () => {
-        open = !open; play.textContent = open ? 'اقفل العلبة' : 'افتح العلبة';
-        mv.animationName = open ? 'Open' : 'Close';
-        mv.currentTime = 0;
-        mv.play({ repetitions: 1 });
-      });
-    };
-    document.head.append(s);
+  // ---------------------------------------------------------------- drag to scrub (finger or mouse); a tap = play/rewind
+  let down = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    down = { x: e.clientX, y: e.clientY, f: cur, id: e.pointerId, moved: false };
   });
+  stage.addEventListener('pointermove', (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.moved) { if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)) { down = null; return; } down.moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); stop(); dragHint.classList.add('gone'); }
+    const per = stage.clientWidth / (N * 0.9);                       // a full swipe ≈ the whole film
+    cur = target = Math.max(0, Math.min(N - 1, down.f + dx / per));
+    draw(cur); ui();
+  });
+  const up = (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const wasTap = !down.moved; down = null; stage.classList.remove('dragging');
+    if (wasTap && e.type === 'pointerup') press();
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { stop(); cur = target = Math.max(0, Math.min(N - 1, cur + (e.key === 'ArrowRight' ? 2 : -2))); draw(cur); ui(); } });
+
+  // ---------------------------------------------------------------- fullscreen (native, or a fixed overlay where the API is missing — iPhone)
+  $('fs').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (stage.classList.contains('fsx')) { stage.classList.remove('fsx'); document.documentElement.style.overflow = ''; return; }
+    if (stage.requestFullscreen) stage.requestFullscreen().catch(() => fallback()); else fallback();
+  });
+  function fallback() { stage.classList.add('fsx'); document.documentElement.style.overflow = 'hidden'; }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('fsx')) { stage.classList.remove('fsx'); document.documentElement.style.overflow = ''; } });
+
+  ui();
 })();

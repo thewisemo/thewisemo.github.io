@@ -2,145 +2,172 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120c09">
 <title>علبة كدانة 2027 · هارد كفر وأكريليك</title>
-<meta name="description" content="معاينة ثلاثية الأبعاد لعلبة التقويم السنوي 2027: قاعدة وغطاء هارد كفر، حشوة فلين، ولوح أكريليك واقف على قاعدته — بكل المقاسات.">
+<meta name="description" content="معاينة ثلاثية الأبعاد لعلبة التقويم السنوي 2027: قاعدة وغطاء هارد كفر، حشوة فلين، ولوح أكريليك واقف على قاعدة بيضا عليها الشعار.">
 <meta property="og:title" content="علبة كدانة 2027 · هارد كفر وأكريليك">
-<meta property="og:description" content="اضغط على العلبة تتفتح، والأكريليك يطلع ويقف جواها.">
+<meta property="og:description" content="العلبة بتتفتح، والأكريليك يطلع ويقف جواها، والكاميرا تلف حواليها.">
 <meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/momen.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="top">
-  <span class="mark">كدانة · التقويم السنوي 2027م</span>
-  <nav><a href="#play">العلبة</a><a href="#sizes">المقاسات</a><a href="#shots">الصور</a><a href="#model">المجسّم</a></nav>
+  <a class="me" href="https://thewisemo.github.io/" aria-label="مؤمن الرفاعي"><img src="img/momen.svg" alt="" width="62" height="25"></a>
+  <span class="ttl">كدانة <i></i> التقويم السنوي 2027م</span>
 </header>
 
-<section id="play" class="stage-wrap">
-  <div class="stage" id="stage" role="button" tabindex="0" aria-label="اضغط لفتح العلبة أو قفلها">
-    <canvas id="seq" width="1280" height="800"></canvas>
-    <img class="poster" id="poster" src="img/poster.jpg" alt="علبة كدانة الهارد كفر مقفولة">
-    <div class="hint" id="hint"><span class="dot"></span><b id="hintText">اضغط على العلبة تتفتح</b></div>
-    <div class="load" id="load"><i id="loadBar"></i></div>
-  </div>
-  <div class="steps" id="steps">
-    <button data-at="0"><em>١</em>مقفولة</button>
-    <button data-at="0.33"><em>٢</em>الغطا بيتشال وينام جنبها</button>
-    <button data-at="0.62"><em>٣</em>الأكريليك يطلع من الحشوة</button>
-    <button data-at="1"><em>٤</em>يقف جوه العلبة</button>
-  </div>
-  <input class="scrub" id="scrub" type="range" min="0" max="83" value="0" aria-label="حرّك المشهد">
-</section>
+<main>
+  <!-- ===================== the film ===================== -->
+  <section class="film" id="film">
+    <div class="stage" id="stage">
+      <canvas id="seq" width="1920" height="1200" aria-label="العلبة: اضغط للتشغيل أو اسحب بصباعك"></canvas>
+      <img class="poster" src="img/poster.jpg" alt="علبة كدانة الهارد كفر مقفولة">
+      <div class="veil"></div>
+      <p class="phase" id="phase">مقفولة</p>
+      <div class="ctrl">
+        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5.5v13l10.5-6.5z"/></svg><span id="playTxt">افتح العلبة</span></button>
+        <div class="track" aria-hidden="true"><i id="prog"></i><b data-p=".07"></b><b data-p=".30"></b><b data-p=".55"></b><b data-p=".64"></b></div>
+        <button class="fs" id="fs" type="button" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+      <p class="drag" id="drag">اسحب بصباعك يمين وشمال</p>
+      <div class="load"><i id="loadBar"></i></div>
+    </div>
+  </section>
 
-<section class="intro">
-  <h1>علبة <span>هارد كفر</span> بقاعدة وغطاء، وجواها لوح أكريليك على قاعدته.</h1>
-  <p>الغطا بيلبس على القاعدة كلها ويسيب منها شريط <b>3 مم</b> بس من تحت. جوه العلبة حشوة فلين متفرّغة بشكل اللوح وهو نايم على قاعدته، وفيها فتحتين للصوابع عشان يطلع بسهولة.</p>
-</section>
+  <!-- ===================== intro ===================== -->
+  <section class="intro wrap">
+    <div class="lead">
+      <p class="kick">علبة هدية · التقويم السنوي</p>
+      <h1>هارد كفر بغطاء حر،<br>وجواها لوح أكريليك واقف على قاعدة بيضا بالشعار.</h1>
+    </div>
+    <ul class="facts">
+      <li><b class="n">19.5 <small>×</small> 25.3</b><span>مقاس العلبة من بره (سم)</span></li>
+      <li><b class="n">0.3</b><span>اللي باين من القاعدة تحت الغطا (سم)</span></li>
+      <li><b class="n">19.5</b><span>ارتفاع الأكريليك وهو واقف (سم)</span></li>
+    </ul>
+  </section>
 
-<section id="sizes" class="sizes">
-  <h2>المقاسات <small>بالمليمتر</small></h2>
+  <!-- ===================== sizes ===================== -->
+  <section class="sizes wrap" id="sizes">
+    <header class="sh"><h2>المقاسات</h2><p>كل الأرقام بالسنتيمتر</p></header>
 
-  <div class="diagram">
-    <svg class="sv1" viewBox="0 0 540 300" role="img" aria-label="العلبة مقفولة بالمقاسات">
-      <defs>
-        <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
-      </defs>
-      <!-- side elevation: base + lid, closed (scale 1.5) -->
-      <g class="part" transform="translate(70,60)">
-        <text class="cap" x="190" y="-30">العلبة مقفولة (من الجنب)</text>
-        <rect class="paper dark" x="4" y="3" width="372" height="75"/>
-        <rect class="paper" x="0" y="0" width="380" height="73.5"/>
-        <line class="dim" x1="0" y1="112" x2="380" y2="112" marker-start="url(#a)" marker-end="url(#a)"/>
-        <text class="d" x="190" y="136">الغطاء 253</text>
-        <line class="dim" x1="-18" y1="0" x2="-18" y2="73.5" marker-start="url(#a)" marker-end="url(#a)"/>
-        <text class="d v" x="-38" y="42">49</text>
-        <line class="dim" x1="398" y1="3" x2="398" y2="78" marker-start="url(#a)" marker-end="url(#a)"/>
-        <text class="d v" x="420" y="45">50</text>
-        <path class="call" d="M300 76 L320 176"/>
-        <text class="d gold mid" x="320" y="198">يظهر 3 من القاعدة</text>
-        <text class="d dim2" x="190" y="226">القاعدة 190 × 248 · الغطاء 195 × 253</text>
-      </g>
-    </svg>
-    <svg class="sv2" viewBox="0 0 260 335" role="img" aria-label="الأكريليك واقف بالمقاسات">
-      <defs>
-        <marker id="a2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
-      </defs>
-      <!-- acrylic front elevation -->
-      <g class="part" transform="translate(60,26)">
-        <text class="cap" x="74" y="8">الأكريليك واقف</text>
-        <rect class="acr" x="9.5" y="22" width="129" height="165" rx="5"/>
-        <rect class="acr base" x="0" y="177" width="148" height="40" rx="2"/>
-        <line class="dim" x1="9.5" y1="235" x2="138.5" y2="235" marker-start="url(#a2)" marker-end="url(#a2)"/>
-        <text class="d" x="74" y="254">129</text>
-        <line class="dim" x1="0" y1="272" x2="148" y2="272" marker-start="url(#a2)" marker-end="url(#a2)"/>
-        <text class="d" x="74" y="292">القاعدة 148</text>
-        <line class="dim" x1="-14" y1="22" x2="-14" y2="187" marker-start="url(#a2)" marker-end="url(#a2)"/>
-        <text class="d v" x="-30" y="108">165</text>
-        <line class="dim" x1="162" y1="177" x2="162" y2="217" marker-start="url(#a2)" marker-end="url(#a2)"/>
-        <text class="d v" x="180" y="201">40</text>
-      </g>
-    </svg>
-  </div>
+    <div class="drawings">
+      <figure class="dw">
+        <svg viewBox="0 0 520 250" role="img" aria-label="العلبة مقفولة من الجنب">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g transform="translate(70,40)">
+            <rect class="pp dk" x="4" y="3" width="372" height="75"/>
+            <rect class="pp" x="0" y="0" width="380" height="73.5"/>
+            <line class="dl" x1="0" y1="110" x2="380" y2="110" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dn" x="190" y="136">25.3</text>
+            <line class="dl" x1="-20" y1="0" x2="-20" y2="73.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dn" x="-42" y="43">4.9</text>
+            <line class="dl" x1="400" y1="3" x2="400" y2="78" marker-start="url(#ar)" marker-end="url(#ar)"/>
+            <text class="dn" x="424" y="46">5</text>
+            <path class="cl" d="M330 77 L352 168"/>
+            <text class="dt g" x="352" y="186">0.3 باين من القاعدة</text>
+          </g>
+        </svg>
+        <figcaption>العلبة مقفولة — من الجنب</figcaption>
+      </figure>
+      <figure class="dw">
+        <svg viewBox="0 0 250 280" role="img" aria-label="الأكريليك واقف على قاعدته">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g transform="translate(60,14) scale(.9)">
+            <rect class="ac" x="9.5" y="10" width="129" height="165" rx="5"/>
+            <circle class="ho" cx="24.5" cy="22" r="2.5"/><circle class="ho" cx="123.5" cy="22" r="2.5"/>
+            <rect class="wb" x="0" y="165" width="148" height="40" rx="2"/>
+            <rect class="lg" x="34" y="180" width="80" height="10" rx="2"/>
+            <line class="dl" x1="-16" y1="10" x2="-16" y2="175" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+            <text class="dn" x="-38" y="98">16.5</text>
+            <line class="dl" x1="162" y1="165" x2="162" y2="205" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+            <text class="dn" x="178" y="190">4</text>
+            <line class="dl" x1="9.5" y1="222" x2="138.5" y2="222" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+            <text class="dn" x="74" y="244">12.9</text>
+            <line class="dl" x1="0" y1="262" x2="148" y2="262" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+            <text class="dn" x="74" y="284">14.8</text>
+          </g>
+        </svg>
+        <figcaption>الأكريليك واقف — من قدّام</figcaption>
+      </figure>
+    </div>
 
-  <div class="cards">
-    <article>
-      <h3>القاعدة</h3>
-      <dl><dt>المقاس الخارجي</dt><dd><b>190 × 248</b></dd><dt>الارتفاع</dt><dd><b>50</b></dd><dt>الخامة</dt><dd>كرتون رمادي 2 مم ملبّس ورق مطبوع</dd></dl>
-    </article>
-    <article>
-      <h3>الغطاء</h3>
-      <dl><dt>المقاس الخارجي</dt><dd><b>195 × 253</b></dd><dt>الارتفاع</dt><dd><b>49</b></dd><dt>الجزء الظاهر من القاعدة</dt><dd><b>3</b> مم (قابل للتعديل)</dd><dt>اللعب حوالين القاعدة</dt><dd>نص مللي من كل جنب</dd></dl>
-    </article>
-    <article>
-      <h3>حشوة الفلين</h3>
-      <dl><dt>المقاس</dt><dd><b>185 × 243</b></dd><dt>السُمك</dt><dd><b>40</b></dd><dt>التفريغ</dt><dd>شكل اللوح نايم على قاعدته + 1 مم سماح</dd><dt>فتحات الصوابع</dt><dd>دايرتين، قطر <b>26</b></dd></dl>
-    </article>
-    <article class="acrc">
-      <h3>لوح الأكريليك</h3>
-      <dl><dt>المقاس</dt><dd><b>129 × 165</b></dd><dt>السُمك</dt><dd><b>5</b></dd><dt>الزوايا</dt><dd>مدوّرة نص قطر 5</dd><dt>الطباعة</dt><dd>UV ذهبي على الوش</dd></dl>
-    </article>
-    <article class="acrc">
-      <h3>قاعدة الأكريليك</h3>
-      <dl><dt>المقاس</dt><dd><b>148 × 30</b></dd><dt>الارتفاع</dt><dd><b>40</b></dd><dt>مجرى التثبيت</dt><dd><b>129.4 × 5.2</b> بعمق 10</dd></dl>
-    </article>
-    <article class="total">
-      <h3>وهو واقف</h3>
-      <p class="big">195<small>مم ارتفاع كلي</small></p>
-      <p>40 قاعدة + 165 لوح − 10 داخلين في المجرى.</p>
-      <p class="note">المجرى بيتظبط مع سُمك اللوح: لوح 5 مم ← مجرى 5.2، لوح 8 مم ← مجرى 8.2.</p>
-    </article>
-  </div>
-</section>
+    <div class="specs">
+      <article>
+        <h3><span>01</span>القاعدة</h3>
+        <dl>
+          <div><dt>المقاس من بره</dt><dd><b>19 × 24.8</b></dd></div>
+          <div><dt>الارتفاع</dt><dd><b>5</b></dd></div>
+          <div><dt>الخامة</dt><dd>كرتون رمادي 0.2 ملبّس ورق مطبوع</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h3><span>02</span>الغطاء</h3>
+        <dl>
+          <div><dt>المقاس من بره</dt><dd><b>19.5 × 25.3</b></dd></div>
+          <div><dt>الارتفاع</dt><dd><b>4.9</b></dd></div>
+          <div><dt>الباين من القاعدة</dt><dd><b>0.3</b> وبيتعدّل</dd></div>
+          <div><dt>اللعب حوالين القاعدة</dt><dd><b>0.05</b> من كل جنب</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h3><span>03</span>حشوة الفلين</h3>
+        <dl>
+          <div><dt>المقاس</dt><dd><b>18.5 × 24.3</b></dd></div>
+          <div><dt>السُمك</dt><dd><b>4</b></dd></div>
+          <div><dt>التفريغ</dt><dd>شكل اللوح نايم على قاعدته + <b>0.1</b> سماح</dd></div>
+          <div><dt>فتحات الصوابع</dt><dd>دايرتين، قطر <b>2.6</b></dd></div>
+        </dl>
+      </article>
+      <article class="cl1">
+        <h3><span>04</span>لوح الأكريليك</h3>
+        <dl>
+          <div><dt>المقاس</dt><dd><b>12.9 × 16.5</b></dd></div>
+          <div><dt>السُمك</dt><dd><b>0.5</b> شفاف</dd></div>
+          <div><dt>الزوايا</dt><dd>مدوّرة، نص قطر <b>0.5</b></dd></div>
+          <div><dt>ثقبين التعليق</dt><dd>قطر <b>0.5</b> · بعد <b>1.5</b> من الجنب و<b>1.2</b> من فوق</dd></div>
+        </dl>
+      </article>
+      <article class="cl2">
+        <h3><span>05</span>قاعدة الأكريليك</h3>
+        <dl>
+          <div><dt>المقاس</dt><dd><b>14.8 × 3</b></dd></div>
+          <div><dt>الارتفاع</dt><dd><b>4</b></dd></div>
+          <div><dt>الخامة</dt><dd>أكريليك أبيض، والشعار مطبوع ع الوش</dd></div>
+          <div><dt>مجرى التثبيت</dt><dd><b>12.94 × 0.52</b> بعمق <b>1</b></dd></div>
+        </dl>
+      </article>
+      <article class="tot">
+        <h3><span>=</span>وهو واقف</h3>
+        <p class="big n">19.5</p>
+        <p>4 قاعدة + 16.5 لوح − 1 داخلين في المجرى.</p>
+        <p class="nb">المجرى بيكبر مع سُمك اللوح: لوح 0.5 ← مجرى 0.52، لوح 0.8 ← مجرى 0.82.</p>
+      </article>
+    </div>
+  </section>
 
-<section id="shots" class="shots">
-  <h2>صور من المجسّم</h2>
-  <div class="grid">
-    <figure class="w2"><img loading="lazy" src="img/hero_closed.webp" alt="العلبة مقفولة والغطا لابس على القاعدة"><figcaption>مقفولة — باين من القاعدة 3 مم بس</figcaption></figure>
-    <figure><img loading="lazy" src="img/detail_acrylic.webp" alt="تفاصيل لوح الأكريليك وطباعته الذهبي"><figcaption>الطباعة الدهبي على الأكريليك</figcaption></figure>
-    <figure><img loading="lazy" src="img/top_insert.webp" alt="الحشوة من فوق والأكريليك نايم جواها"><figcaption>من فوق: اللوح نايم في الحشوة وفتحتين للصوابع</figcaption></figure>
-    <figure class="w2"><img loading="lazy" src="img/hero_open.webp" alt="العلبة مفتوحة والأكريليك واقف جواها والغطا جنبها"><figcaption>مفتوحة — الأكريليك واقف جوه العلبة</figcaption></figure>
-  </div>
-</section>
-
-<section id="model" class="model">
-  <h2>المجسّم بإيدك</h2>
-  <p>لفّ العلبة بصباعك أو بالماوس، وقرّب وبعّد. الملف خفيف (1.3 ميجا) ومش هيتحمّل غير لما تضغط.</p>
-  <div class="mv" id="mvBox" dir="ltr">
-    <button class="load3d" id="load3d">حمّل المجسّم ثلاثي الأبعاد</button>
-  </div>
-  <div class="mvbar" id="mvBar" hidden>
-    <button id="mvPlay">افتح العلبة</button>
-  </div>
-</section>
+  <!-- ===================== shots ===================== -->
+  <section class="shots wrap" id="shots">
+    <header class="sh"><h2>لقطات</h2><p>رندر بنفس المقاسات والخامات</p></header>
+    <div class="grid">
+      <figure class="a"><img loading="lazy" src="img/hero_open.webp" alt="العلبة مفتوحة والأكريليك واقف جواها والغطا جنبها"><figcaption>مفتوحة — الأكريليك واقف جوه العلبة</figcaption></figure>
+      <figure class="b"><img loading="lazy" src="img/detail_base.webp" alt="قاعدة الأكريليك البيضا والشعار عليها"><figcaption>القاعدة البيضا بالشعار</figcaption></figure>
+      <figure class="c"><img loading="lazy" src="img/top_insert.webp" alt="الحشوة من فوق والأكريليك نايم جواها"><figcaption>من فوق: اللوح نايم في الحشوة</figcaption></figure>
+      <figure class="d"><img loading="lazy" src="img/hero_closed.webp" alt="العلبة مقفولة"><figcaption>مقفولة — 0.3 سم بس باين من القاعدة</figcaption></figure>
+    </div>
+  </section>
+</main>
 
 <footer class="foot">
-  <p>المقاسات مأخوذة من ملف القالب المعتمد (rigid-acrylic). الصور رندر من Blender بنفس المقاسات بالظبط.</p>
+  <a href="https://thewisemo.github.io/" class="sig"><img src="img/momen.svg" alt="مؤمن الرفاعي" width="120" height="48"></a>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
