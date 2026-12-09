@@ -288,6 +288,15 @@ bg.inputs['Strength'].default_value = 0.18
 # ---------------------------------------------------------------- animation
 FPS = 24; sc.render.fps = FPS
 sc.frame_start, sc.frame_end = 1, 168
+def fcurves(ob):
+    a = ob.animation_data.action if ob.animation_data else None
+    if not a: return []
+    if hasattr(a, 'fcurves'): return list(a.fcurves)
+    out = []
+    for ly in a.layers:
+        for st in ly.strips:
+            for cb in st.channelbags: out += list(cb.fcurves)
+    return out
 def key(ob, f, loc=None, rot=None):
     if loc is not None: ob.location = [v * M for v in loc]; ob.keyframe_insert('location', frame=f)
     if rot is not None: ob.rotation_euler = [math.radians(v) for v in rot]; ob.keyframe_insert('rotation_euler', frame=f)
@@ -312,8 +321,7 @@ key(acr, 146, (0, -18, ftop), (0, 0, 0))   # stands on the foam, inside the box
 key(acr, 168, (0, -18, ftop), (0, 0, 0))
 # lid object's art is on the top already. Smooth easing
 for ob in (lid, acr):
-    if ob.animation_data and ob.animation_data.action:
-        for fc in ob.animation_data.action.fcurves:
+    for fc in fcurves(ob):
             for k in fc.keyframe_points: k.interpolation = 'BEZIER'; k.easing = 'AUTO'
 
 # ---------------------------------------------------------------- camera on a turntable rig
@@ -332,7 +340,7 @@ tgt.location = (0.06, 0, 0.06); tgt.keyframe_insert('location', frame=80)
 tgt.location = (0.03, 0, 0.11); tgt.keyframe_insert('location', frame=168)
 cam.location = (0, -0.70, 0.44); cam.keyframe_insert('location', frame=1)
 cam.location = (0, -0.86, 0.36); cam.keyframe_insert('location', frame=168)
-for fc in rig.animation_data.action.fcurves:
+for fc in fcurves(rig):
     for k in fc.keyframe_points: k.interpolation = 'BEZIER'
 
 # ---------------------------------------------------------------- render settings
