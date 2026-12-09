@@ -9,8 +9,36 @@ for n in ['lid_top.jpg', 'lid_side_n.jpg', 'lid_side_s.jpg', 'lid_side_w.jpg', '
     if not os.path.exists(p): urllib.request.urlretrieve(RAW + n, p)
 
 # ---------------------------------------------------------------- reset
-bpy.ops.wm.read_homefile(use_empty=True)
 sc = bpy.context.scene
+for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
+for coll in (bpy.data.meshes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.actions):
+    for d in list(coll): coll.remove(d)
+for im in list(bpy.data.images): bpy.data.images.remove(im)
+
+def mk(name, bm, link=True):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me)
+    if link: sc.collection.objects.link(ob)
+    return ob
+def cube(name, sx, sy, sz, loc=(0, 0, 0)):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts: v.co = Vector((v.co.x * sx, v.co.y * sy, v.co.z * sz))
+    o = mk(name, bm); o.location = loc; return o
+def cyl(name, r, d, loc=(0, 0, 0)):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=48, radius1=r, radius2=r, depth=d)
+    o = mk(name, bm); o.location = loc; return o
+def plane(name, sx, sy):
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
+    for v in bm.verts: v.co = Vector((v.co.x * sx, v.co.y * sy, 0))
+    return mk(name, bm)
+def apply_mods(ob):
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    mats = list(ob.data.materials)
+    ob.modifiers.clear(); ob.data = me
+    if not me.materials:
+        for m in mats: me.materials.append(m)
 sc.unit_settings.system = 'METRIC'; sc.unit_settings.length_unit = 'MILLIMETERS'
 M = 0.001  # mm -> m
 
@@ -171,9 +199,7 @@ for p in me.polygons:
 
 # ---------------------------------------------------------------- foam insert with the pocket
 FW, FL = BW - 2 * T - 1, BL - 2 * T - 1
-bpy.ops.mesh.primitive_cube_add(size=1)
-foam = bpy.context.object; foam.name = 'Foam'
-foam.scale = (FW * M, FL * M, FOAM_H * M); bpy.ops.object.transform_apply(scale=True)
+foam = cube('Foam', FW * M, FL * M, FOAM_H * M)
 foam.location = (0, 0, (T + FOAM_H / 2) * M)
 foam.data.materials.append(MF)
 ftop = T + FOAM_H
@@ -185,30 +211,25 @@ pl_y = y0 + KH - SLOT_D + AH / 2
 blk_floor = ftop - KD - 1      # block lies on its 30 mm side
 pl_floor = blk_floor + (KD - AT) / 2
 def cutter(sx, sy, sz, loc, cyl=False):
-    if cyl: bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=sx / 2 * M, depth=sz * M)
-    else:
-        bpy.ops.mesh.primitive_cube_add(size=1); bpy.context.object.scale = (sx * M, sy * M, sz * M); bpy.ops.object.transform_apply(scale=True)
-    c = bpy.context.object; c.location = [v * M for v in loc]; c.display_type = 'WIRE'; c.hide_render = True
+    c = globals()['cyl']('cut', sx / 2 * M, sz * M) if cyl else cube('cut', sx * M, sy * M, sz * M)
+    c.location = [v * M for v in loc]; c.display_type = 'WIRE'; c.hide_render = True
     mod = foam.modifiers.new('cut', 'BOOLEAN'); mod.object = c; mod.operation = 'DIFFERENCE'; mod.solver = 'EXACT'
     return c
 cuts = [cutter(KW + 2, KH + 2, 60, (0, blk_y, blk_floor + 30)),
         cutter(AW + 2, AH - SLOT_D + 1, 60, (0, pl_y + SLOT_D / 2, pl_floor + 30)),
         cutter(26, 0, 60, (-(AW / 2 + 1), pl_y + 10, pl_floor + 30), cyl=True),
         cutter(26, 0, 60, ((AW / 2 + 1), pl_y + 10, pl_floor + 30), cyl=True)]
-bpy.context.view_layer.objects.active = foam
-for m in list(foam.modifiers): bpy.ops.object.modifier_apply(modifier=m.name)
+apply_mods(foam)
 for c in cuts: bpy.data.objects.remove(c, do_unlink=True)
 add_mod_bevel(foam, 0.8, 2)
 foam.parent = base
 
 # ---------------------------------------------------------------- acrylic: block + plate (assembled, standing, origin at block bottom)
 acr = bpy.data.objects.new('Acrylic', None); sc.collection.objects.link(acr)
-bpy.ops.mesh.primitive_cube_add(size=1); blk = bpy.context.object; blk.name = 'AcrylicBase'
-blk.scale = (KW * M, KD * M, KH * M); bpy.ops.object.transform_apply(scale=True); blk.location = (0, 0, KH / 2 * M)
-bpy.ops.mesh.primitive_cube_add(size=1); sl = bpy.context.object
-sl.scale = ((AW + 0.4) * M, (AT + 0.2) * M, SLOT_D * 2 * M); bpy.ops.object.transform_apply(scale=True); sl.location = (0, 0, KH * M)
+blk = cube('AcrylicBase', KW * M, KD * M, KH * M, (0, 0, KH / 2 * M))
+sl = cube('slot', (AW + 0.4) * M, (AT + 0.2) * M, SLOT_D * 2 * M, (0, 0, KH * M))
 mod = blk.modifiers.new('slot', 'BOOLEAN'); mod.object = sl; mod.operation = 'DIFFERENCE'; mod.solver = 'EXACT'
-bpy.context.view_layer.objects.active = blk; bpy.ops.object.modifier_apply(modifier='slot'); bpy.data.objects.remove(sl, do_unlink=True)
+apply_mods(blk); bpy.data.objects.remove(sl, do_unlink=True)
 add_mod_bevel(blk, 1.2, 4); blk.data.materials.append(MA); blk.parent = acr
 
 # plate with rounded corners: rounded rect in XZ, extruded along Y
@@ -222,15 +243,12 @@ bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 plate = new_obj('AcrylicPlate', bm, [MA]); plate.location = (0, 0, (KH - SLOT_D) * M); plate.parent = acr
 add_mod_bevel(plate, 0.6, 3)
 # printed face (front, -Y), slightly proud of the plate
-bpy.ops.mesh.primitive_plane_add(size=1); dec = bpy.context.object; dec.name = 'AcrylicPrint'
-dec.scale = (AW * M, AH * M, 1); bpy.ops.object.transform_apply(scale=True)
+dec = plane('AcrylicPrint', AW * M, AH * M)
 dec.rotation_euler = (math.radians(90), 0, 0); dec.location = (0, (-AT / 2 - 0.05) * M, ((KH - SLOT_D) + AH / 2) * M)
 dec.data.materials.append(MPR); dec.parent = acr
 
 # ---------------------------------------------------------------- staging: table, backdrop, lights, world
-bpy.ops.mesh.primitive_plane_add(size=1); floor = bpy.context.object; floor.name = 'Cyc'
-me = floor.data
-bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm, geom=bm.verts, context='VERTS')
+bm = bmesh.new()
 # seamless sweep: flat floor -> curve -> wall at the back (+Y)
 prof = [(-3.0, 0)] + [(0.9 + 0.5 * math.sin(math.radians(a)), 0.5 - 0.5 * math.cos(math.radians(a))) for a in range(0, 91, 6)] + [(1.4, 2.5)]
 rows = []
@@ -239,7 +257,7 @@ for x in (-3.0, 3.0):
 for i in range(len(prof) - 1):
     bm.faces.new([rows[0][i], rows[1][i], rows[1][i + 1], rows[0][i + 1]])
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-bm.to_mesh(me); bm.free()
+floor = mk('Cyc', bm); me = floor.data
 for p in me.polygons: p.use_smooth = True
 cm = bpy.data.materials.new('Cyc'); cm.use_nodes = True; cb = cm.node_tree.nodes['Principled BSDF']
 cb.inputs['Base Color'].default_value = (0.032, 0.026, 0.021, 1); cb.inputs['Roughness'].default_value = 0.42
