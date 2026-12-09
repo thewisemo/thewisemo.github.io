@@ -268,10 +268,10 @@ def area(name, loc, size, energy, color, target=(0, 0, 0.06), shape='RECTANGLE',
     o = bpy.data.objects.new(name, L); sc.collection.objects.link(o); o.location = loc
     d = Vector(target) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     return o
-area('Key', (-0.55, -0.45, 0.75), 0.9, 260, (1.0, 0.93, 0.84), sy=0.6)
-area('Rim', (0.35, 0.65, 0.42), 0.5, 220, (1.0, 0.78, 0.48), sy=0.12, target=(0, 0, 0.12))
-area('Fill', (0.7, -0.5, 0.25), 0.8, 45, (0.85, 0.9, 1.0))
-area('Top', (0, 0.05, 1.1), 0.35, 80, (1, 0.96, 0.9))
+area('Key', (-0.55, -0.45, 0.75), 0.9, 22, (1.0, 0.93, 0.84), sy=0.6)
+area('Rim', (0.35, 0.65, 0.42), 0.5, 60, (1.0, 0.78, 0.48), sy=0.12, target=(0, 0, 0.12))
+area('Fill', (0.7, -0.5, 0.25), 0.8, 6, (0.85, 0.9, 1.0))
+area('Top', (0, 0.05, 1.1), 0.35, 10, (1, 0.96, 0.9))
 
 w = sc.world or bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True
 bg = w.node_tree.nodes['Background']
@@ -283,7 +283,7 @@ try:
     w.node_tree.links.new(et.outputs['Color'], bg.inputs['Color'])
 except Exception as e:
     bg.inputs['Color'].default_value = (0.02, 0.018, 0.015, 1)
-bg.inputs['Strength'].default_value = 0.18
+bg.inputs['Strength'].default_value = 0.04
 
 # ---------------------------------------------------------------- animation
 FPS = 24; sc.render.fps = FPS
@@ -346,7 +346,10 @@ for fc in fcurves(rig):
 # ---------------------------------------------------------------- render settings
 r = sc.render; r.resolution_x, r.resolution_y = 1600, 1000; r.resolution_percentage = 100
 r.film_transparent = False
-sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.name for i in bpy.types.ColorManagedViewSettings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
-try: sc.view_settings.look = 'AgX - Medium High Contrast'
-except Exception: pass
+sc.view_settings.view_transform = 'AgX'
+sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.view_settings.exposure = -2.1
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'GPU'; sc.cycles.samples = 40; sc.cycles.use_denoising = True
+# final pass in the saved .blend also fixed: single-material slots on the acrylic block + foam, UVs on the print plane,
+# a non-metallic gold for the UV print, and re-timed camera keys (see kidana-hardcover-box.blend)
 result = {'ok': True, 'objects': [o.name for o in sc.objects]}
