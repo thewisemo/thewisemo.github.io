@@ -131,11 +131,14 @@ model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:tra
 @media (min-width:821px){.shot.tall{aspect-ratio:auto}}
 .shot.wide{aspect-ratio:3/2}
 .shot figcaption{position:absolute;right:14px;bottom:14px;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.45);padding:7px 13px;border-radius:12px;backdrop-filter:blur(4px)}
-.dir-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-details{flex:1 1 320px;border-radius:16px;padding:0 16px;background:rgba(255,255,255,.9)}
-summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14.5px;color:#2B1A12}
+.dir-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media (max-width:560px){.dir-foot{grid-template-columns:1fr}}
+.dir-foot details[open]{grid-column:1/-1}
+details{border-radius:16px;padding:0 16px;background:rgba(255,255,255,.9)}
+summary{min-height:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;font-size:16px;color:#2B1A12;list-style:none}
+summary::-webkit-details-marker{display:none}
 details img{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 16px}
-.pick{flex:0 1 320px;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:16px;background:var(--btn);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;transition:background .15s,transform .15s}
+.pick{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:16px;background:var(--btn);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;transition:background .15s,transform .15s}
 .t2 .pick{color:#B5000D}
 .pick:hover{background:var(--btnh);transform:translateY(-2px)}
 /* FOOTER */
@@ -147,7 +150,13 @@ details img{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0
 /* NEW HERO + IMPROVE + ARCHIVE */
 .hero2{background:radial-gradient(70% 55% at 50% 42%,#FFFBD8 0%,#FFF6B0 70%)}
 .hero2 .nlg{width:min(820px,88vw);height:auto;display:block;overflow:visible}
-.hero2 .hero-in{justify-content:flex-start;padding-top:clamp(28px,7vh,80px)}
+.hero2{min-height:min(100svh,860px)}
+.hero2 .hero-in{justify-content:center;padding-top:clamp(20px,5vh,60px);padding-bottom:clamp(170px,26vw,330px)}
+@media (max-width:640px){.hero2{min-height:auto}.hero2 .hero-in{padding-top:56px;padding-bottom:calc(38vw + 70px)}}
+.contact{background:#FFF6B0;padding:clamp(44px,7vw,72px) 16px}
+.contact-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.c-intro{margin:0;font-size:clamp(16px,2vw,19px);line-height:1.9;color:#4A3420}
+.contact .wa{background:#3B1A0E;animation:none;margin:0}.contact .wa:hover{background:#22100A}
 .nlg.anim{animation:write 1.8s cubic-bezier(.4,0,.2,1) .2s both}
 @keyframes write{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 .hero2 .intro{color:#4A3420}
@@ -203,7 +212,7 @@ details img{display:block;width:100%;height:auto;border-radius:10px;margin:4px 0
 <main class="app" id="app"></main>
 <script>
 (function(){
-  const SALT='tKHfSGF0yxWcaj1yP5fftg==', IT=250000;
+  const SALT='9mozTy+c7zzvRCaTLP3Btw==', IT=250000;
   const b64=(s)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   async function keyFrom(pw){
     const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
