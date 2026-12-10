@@ -71,8 +71,8 @@ h1,h2,h3,p{margin:0}
 .dw svg{width:100%;height:auto;color:var(--gold);direction:ltr;margin:auto}
 .dw:last-child svg{max-width:250px}
 .dw figcaption{color:var(--mute);font-size:.82rem;text-align:center}
-.dw .pp{fill:#5f3b31;stroke:#7d5444;stroke-width:1}
-.dw .pp.dk{fill:#46291f}
+.dw .pp{fill:#f3e9dc;stroke:#fff;stroke-width:1}
+.dw .pp.dk{fill:#cfc4b6}
 .dw .ac{fill:rgba(200,225,235,.08);stroke:#d9eef5;stroke-width:1.1}
 .dw .ho{fill:var(--bg2);stroke:#d9eef5;stroke-width:1}
 .dw .wb{fill:#ecebe8;stroke:#fff;stroke-width:1}
