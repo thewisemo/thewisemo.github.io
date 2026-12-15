@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سمو النخيل · معاينة العلب</title>
+<meta name="description" content="معاينة ثلاثية الأبعاد لخيارات علب سمو النخيل ورينج الألوان">
+<link rel="icon" href="assets/momen-logo.svg" type="image/svg+xml">
+<meta property="og:title" content="سمو النخيل · معاينة العلب">
+<meta property="og:description" content="3 خيارات تصميم × 6 ألوان · حامل بحبل ودرج داخلي">
+<meta property="og:image" content="https://thewisemo.github.io/smoo-boxes/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4ECDA; --paper:#FBF7EE; --brown:#3B2519; --brown2:#2A1A11; --gold:#C9A45C; --gold2:#E3C27A;
+  --wine:#7A1F2E; --ink:#2A1A11; --muted:#8a7660; --line:rgba(59,37,25,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{display:grid;grid-template-columns:360px 1fr;grid-template-rows:64px 1fr;height:100dvh}
+/* header : option-1 identity (brown + gold) */
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 22px;background:var(--brown);color:var(--gold2);position:relative;z-index:3}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 24px)}
+header .logo{width:34px;height:36px;color:var(--gold2)}
+header h1{font-size:17px;font-weight:600;letter-spacing:.2px}
+header h1 small{display:block;font-size:11px;font-weight:400;color:#cdb58a;opacity:.85}
+header .sp{flex:1}
+header .pill{font-size:12px;border:1px solid rgba(227,194,122,.45);padding:6px 12px;border-radius:99px;color:#e9d6a8}
+/* side panel */
+aside{grid-column:1;grid-row:2;background:var(--paper);border-inline-start:1px solid var(--line);overflow:auto;padding:22px 20px 18px;display:flex;flex-direction:column;gap:22px;z-index:2}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:start;transition:.2s}
+.opt:hover{border-color:rgba(122,31,46,.35)}
+.opt.on{border-color:var(--wine);box-shadow:0 0 0 3px rgba(122,31,46,.12)}
+.opt canvas{width:96px;height:71px;border-radius:8px;display:block;background:#eee}
+.opt b{display:block;font-size:15px}
+.opt span{font-size:12px;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(6,40px);justify-content:space-between;gap:8px}
+.chip{aspect-ratio:1;border-radius:50%;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .15s}
+.chip:hover{transform:scale(1.08)}
+.chip.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--wine)}
+.chip i{position:absolute;inset:22% 22% auto auto;width:28%;height:28%;border-radius:50%}
+.cname{margin-top:10px;font-size:13px;color:var(--ink)}
+.cname em{font-style:normal;color:var(--muted);font-size:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center;justify-content:center;transition:.2s}
+.btn:hover{border-color:var(--wine);color:var(--wine)}
+.btn.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn.wide{grid-column:1/-1}
+.btn svg{width:16px;height:16px}
+.spec{font-size:12px;color:var(--muted);line-height:1.9;border-top:1px dashed var(--line);padding-top:14px}
+.spec b{color:var(--ink);font-weight:600}
+footer{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer .sig img{height:40px;width:auto;display:block}
+header .me img{height:24px;width:auto;display:block;opacity:.95}
+footer .mm{font-weight:700;color:var(--wine);font-size:14px}
+/* viewer : option-3 identity (engraved lines, wine) */
+main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
+  radial-gradient(ellipse 70% 60% at 50% 58%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+  repeating-linear-gradient(0deg,rgba(122,31,46,.07) 0 1px,transparent 1px 7px),var(--cream)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;inset:auto 0 18px 0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.hud .tag{pointer-events:auto;background:rgba(251,247,238,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:12px;color:var(--muted)}
+.title{position:absolute;top:18px;inset-inline-start:22px;pointer-events:none}
+.title h2{font-size:26px;font-weight:700;color:var(--wine);line-height:1.2}
+.title p{font-size:13px;color:var(--muted)}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:var(--cream);z-index:5;transition:opacity .5s}
+.load.hide{opacity:0;pointer-events:none}
+.load div{width:44px;height:44px;border-radius:50%;border:3px solid rgba(122,31,46,.15);border-top-color:var(--wine);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:860px){
+  body{overflow:auto} header .me img{height:20px}
+  .app{grid-template-columns:1fr;grid-template-rows:56px 58dvh auto;height:auto}
+  header{padding:0 14px} header .pill{display:none}
+  main{grid-column:1;grid-row:2;position:sticky;top:0;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.08)} aside{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line)}
+  .title h2{font-size:20px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="logo" id="hlogo"></span>
+    <h1>سمو النخيل<small>معاينة علب الهدايا · ثلاثي الأبعاد</small></h1>
+    <span class="sp"></span>
+    <span class="pill">250 × 185 × 55 مم · حامل بحبل + درج داخلي</span>
+    <a class="me" href="https://thewisemo.github.io/" aria-label="مؤمن الرفاعي"><img src="assets/momen-logo.svg" alt="" width="62" height="25"></a>
+  </header>
+
+  <main>
+    <canvas id="cv" aria-label="معاينة ثلاثية الأبعاد للعلبة"></canvas>
+    <div class="title"><h2 id="t-name">الخيار الأول</h2><p id="t-sub"></p></div>
+    <div class="hud"><span class="tag">اسحب للتدوير · عجلة الماوس أو إصبعين للتقريب</span></div>
+    <div class="load" id="load"><div></div></div>
+  </main>
+
+  <aside>
+    <section>
+      <div class="lbl">الخيارات</div>
+      <div class="opts" id="opts"></div>
+    </section>
+    <section>
+      <div class="lbl">رينج الألوان · 6 ألوان</div>
+      <div class="chips" id="chips"></div>
+      <div class="cname" id="cname"></div>
+    </section>
+    <section>
+      <div class="lbl">المعاينة</div>
+      <div class="acts">
+        <button class="btn wide" id="b-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 12h5M18 9l3 3-3 3"/></svg><span>اسحب العلبة الداخلية</span></button>
+        <button class="btn" id="b-range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="5" height="10"/><rect x="9.5" y="7" width="5" height="10"/><rect x="17" y="7" width="5" height="10"/></svg>الرينج كامل</button>
+        <button class="btn" id="b-spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>دوران تلقائي</button>
+        <button class="btn" id="b-front">أمامي</button>
+        <button class="btn" id="b-34">زاوية ¾</button>
+      </div>
+    </section>
+    <div class="spec" id="spec"></div>
+    <footer>
+      <a href="https://thewisemo.github.io/" class="sig"><img src="assets/momen-logo.svg" alt="مؤمن الرفاعي" width="100" height="40"></a>
+      <div>تصميم وإعداد<br><span class="mm">مؤمن الرفاعي</span></div>
+    </footer>
+  </aside>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- data ---------- */
+const GOLD='#E3C27A', PAPER='#FBFAF6';
+const OPTIONS=[
+ {id:1,name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج · حبرين',plates:['o1_base.webp','o1_gold.webp'],
+  inks:'حبرين سبوت: لون المنتج + ذهبي',
+  colors:[['شوكولاتة','#3B2519'],['عنابي','#5E1A26'],['حساوي','#24392E'],['كحلي','#1E2A44'],['برقوقي','#40223A'],['فحمي','#262423']].map(([n,c])=>({n,c,inks:[c,GOLD],body:c}))},
+ {id:2,name:'الخيار الثاني · خوص',sub:'نسيج الخوص مع شريط السفيفة · ثلاث أحبار',plates:['o2_base.webp','o2_dark.webp','o2_gold.webp'],
+  inks:'3 أحبار سبوت: لون المنتج + درجة أغمق + ذهبي',
+  colors:[['أخضر','#2E5E49','#2A4739'],['عنابي','#7A2A36','#511A24'],['كحلي','#2D4467','#1C2B45'],['بني','#6A4530','#40281B'],['فيروزي','#24615F','#163F3E'],['بنفسجي','#5A3555','#391F37']].map(([n,c,d])=>({n,c,inks:[c,d,GOLD],body:c}))},
+ {id:3,name:'الخيار الثالث · نقش',sub:'نخلة بأسلوب نقش العملات · حبر واحد على ورق أبيض',plates:['o3_ink.png'],
+  inks:'حبر سبوت واحد على كرتون أبيض',
+  colors:[['عنابي','#7A1F2E'],['أخضر','#2B4A3A'],['كحلي','#1F2E52'],['بني','#4A2C21'],['فيروزي','#1B5653'],['ذهبي داكن','#8E6420']].map(([n,c])=>({n,c,inks:[c],body:c,paper:true}))},
+];
+const W=25,H=18.5,D=5.5,T=.12; // cm
+
+/* ---------- plates -> textures ---------- */
+const plateCache={};
+function loadImg(src){return new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src='plates/'+src;});}
+async function plates(opt,scale=1){
+  const k=opt.id+'@'+scale; if(plateCache[k]) return plateCache[k];
+  const imgs=await Promise.all(opt.plates.map(loadImg));
+  const w=Math.round(imgs[0].width*scale),h=Math.round(imgs[0].height*scale);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
+  const data=imgs.map(im=>{x.clearRect(0,0,w,h);x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;const a=new Uint8Array(w*h);for(let i=0;i<a.length;i++)a[i]=d[i*4];return a;});
+  return plateCache[k]={w,h,data};
+}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function compose(p,inks,paper=PAPER){
+  const c=document.createElement('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');
+  const im=x.createImageData(p.w,p.h),o=im.data,pp=hex(paper),ik=inks.map(hex);
+  for(let i=0,n=p.w*p.h;i<n;i++){let r=pp[0],g=pp[1],b=pp[2];
+    for(let k=0;k<ik.length;k++){const cv=p.data[k][i];if(!cv)continue;const f=cv/255;
+      r*=1-f*(1-ik[k][0]/255);g*=1-f*(1-ik[k][1]/255);b*=1-f*(1-ik[k][2]/255);}
+    const j=i*4;o[j]=r;o[j+1]=g;o[j+2]=b;o[j+3]=255;}
+  x.putImageData(im,0,0);return c;
+}
+const texCache={};
+async function faceTex(opt,col){
+  const k=opt.id+col.c; if(texCache[k]) return texCache[k];
+  const p=await plates(opt);const t=new THREE.CanvasTexture(compose(p,col.inks));
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;
+  return texCache[k]=t;
+}
+
+/* ---------- renderer / scene ---------- */
+const cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=.95;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const camera=new THREE.PerspectiveCamera(30,1,.5,800);
+const controls=new OrbitControls(camera,cv);controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=25;controls.maxDistance=260;controls.maxPolarAngle=Math.PI*.49;controls.target.set(0,H*.55,0);
+const sun=new THREE.DirectionalLight(0xfff4e2,1.6);sun.position.set(-30,60,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-110,right:110,top:60,bottom:-60,near:1,far:200});sun.shadow.bias=-.0004;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xfffaf0,0x8a6f55,.4));
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+/* rope texture */
+function ropeTex(){const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');
+  x.fillStyle='#d9bd7c';x.fillRect(0,0,64,64);x.strokeStyle='#a9883f';x.lineWidth=9;
+  for(let i=-64;i<128;i+=21){x.beginPath();x.moveTo(i,0);x.lineTo(i+64,64);x.stroke();}
+  x.strokeStyle='rgba(255,240,200,.6)';x.lineWidth=3;for(let i=-60;i<128;i+=21){x.beginPath();x.moveTo(i,0);x.lineTo(i+64,64);x.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(70,1);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const ROPE=new THREE.MeshStandardMaterial({map:ropeTex(),roughness:.75});
+/* shrink-wrap wrinkle bump */
+function wrinkle(){const s=256,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,s,s);
+  for(let i=0;i<140;i++){x.strokeStyle=`rgba(${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()<.5?255:0},.10)`;x.lineWidth=1+Math.random()*3;x.beginPath();
+    const a=Math.random()*s,b=Math.random()*s;x.moveTo(a,b);x.bezierCurveTo(a+Math.random()*80-40,b+Math.random()*80-40,a+Math.random()*80-40,b+Math.random()*80-40,a+Math.random()*120-60,b+Math.random()*120-60);x.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const WR=wrinkle();
+const SHRINK=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.22,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.05,bumpMap:WR,bumpScale:.6,envMapIntensity:1.6,depthWrite:false,side:THREE.DoubleSide});
+
+function panel(w,h,d,mats){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats);m.castShadow=true;m.receiveShadow=true;return m;}
+async function buildBox(opt,col){
+  const g=new THREE.Group();
+  const face=await faceTex(opt,col);
+  const outer=new THREE.MeshStandardMaterial({color:opt.id==3?PAPER:col.body,roughness:.62});
+  const inner=new THREE.MeshStandardMaterial({color:col.body,roughness:.8});
+  const faceM=new THREE.MeshStandardMaterial({map:face,roughness:.55});
+  // sleeve: front/back carry the artwork, top/bottom plain; ends open (drawer slides out)
+  // BoxGeometry material order: +x,-x,+y,-y,+z,-z
+  const front=panel(W,H,T,[outer,outer,outer,outer,faceM,inner]);front.position.set(0,H/2,D/2-T/2);
+  const back=panel(W,H,T,[outer,outer,outer,outer,inner,faceM]);back.position.set(0,H/2,-D/2+T/2);
+  const top=panel(W,T,D-2*T,[outer,outer,outer,inner,outer,outer]);top.position.set(0,H-T/2,0);
+  const bot=panel(W,T,D-2*T,[outer,outer,inner,outer,outer,outer]);bot.position.set(0,T/2,0);
+  g.add(front,back,top,bot);
+  // rope handles (two loops, front and back edge of the top)
+  for(const z of [D/2-1.1,-D/2+1.1]){
+    const pts=[[-4.6,H-.1,z],[-4.9,H+3.5,z*.8],[-2.8,H+10,z*.35],[0,H+11.2,0],[2.8,H+10,-z*.35*-1],[4.9,H+3.5,z*.8],[4.6,H-.1,z]].map(p=>new THREE.Vector3(...p));
+    const r=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.28,10),ROPE);r.castShadow=true;g.add(r);
+    for(const x of [-4.6,4.6]){const e=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,8,20),new THREE.MeshStandardMaterial({color:0xC9A45C,metalness:.8,roughness:.3}));e.rotation.x=Math.PI/2;e.position.set(x,H+.01,z);g.add(e);}
+  }
+  // inner drawer, same colour as the carrier, shrink-wrapped
+  const dw=new THREE.Group();
+  const iw=W-.35,ih=H-2*T-.25,id=D-2*T-.2;
+  const tray=new THREE.Mesh(new THREE.BoxGeometry(iw,ih,id),inner);tray.castShadow=true;tray.receiveShadow=true;
+  const film=new THREE.Mesh(new THREE.BoxGeometry(iw+.08,ih+.08,id+.08),SHRINK);film.renderOrder=2;
+  // little seal band on the film ends
+  const seal=new THREE.Mesh(new THREE.BoxGeometry(.35,ih+.1,id+.1),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.35,roughness:.2,depthWrite:false}));seal.position.x=iw/2-.2;
+  dw.add(tray,film,seal);dw.position.set(0,H/2,0);g.add(dw);
+  g.userData={drawer:dw,open:0,target:0};
+  return g;
+}
+
+/* ---------- state ---------- */
+const state={opt:0,col:0,range:false,spin:false};
+let hero=null,rangeG=null;
+const $=id=>document.getElementById(id);
+function setCam(pos,tgt,instant){camAnim={p:new THREE.Vector3(...pos),t:new THREE.Vector3(...tgt),k:instant?1:0};}
+const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]}};
+let curView='hero';
+function view(name,instant){curView=name;const v=VIEWS[name];const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
+  const dist=Math.max((v.h/2)/Math.tan(vf/2),(v.w/2)/Math.tan(hf/2))*1.3;const d=new THREE.Vector3(...v.d).normalize();
+  const c=new THREE.Vector3(...v.c);setCam(c.clone().addScaledVector(d,dist).toArray(),v.c,instant);}
+let camAnim=null;
+
+async function showHero(){
+  const opt=OPTIONS[state.opt],col=opt.colors[state.col];
+  const g=await buildBox(opt,col);
+  if(hero){const o=hero.userData.open;g.userData.open=o;g.userData.target=hero.userData.target;scene.remove(hero);}
+  hero=g;if(!state.range)scene.add(hero);
+  $('t-name').textContent=opt.name;$('t-sub').textContent=opt.sub+' · '+col.n;
+  $('cname').innerHTML=`<b>${col.n}</b> <em>${col.c.toUpperCase()}</em>`;
+  $('spec').innerHTML=`<b>الطباعة:</b> ${opt.inks}<br><b>المقاس:</b> 25 × 18.5 × 5.5 سم · الوجهين نفس التصميم<br><b>الداخلي:</b> علبة درج بنفس لون الحامل مغلّفة شرينك شفاف`;
+}
+async function showRange(){
+  const opt=OPTIONS[state.opt];
+  if(rangeG)scene.remove(rangeG);
+  const g=new THREE.Group();const n=opt.colors.length,gap=31;
+  const boxes=await Promise.all(opt.colors.map(c=>buildBox(opt,c)));
+  boxes.forEach((b,i)=>{const col=i%3,row=Math.floor(i/3);b.position.set((1-col)*gap,0,-row*32);b.rotation.y=-.12;g.add(b);});
+  rangeG=g;if(state.range)scene.add(rangeG);
+}
+function renderOpts(){
+  $('opts').innerHTML='';
+  OPTIONS.forEach((o,i)=>{const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'');
+    const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
+    const d=document.createElement('div');d.innerHTML=`<b>${o.name}</b><span>${o.sub}</span>`;b.append(d);
+    plates(o,.094).then(p=>c.getContext('2d').drawImage(compose(p,o.colors[0].inks),0,0,192,142));
+    b.onclick=()=>{if(state.opt==i)return;state.opt=i;state.col=0;renderOpts();renderChips();refresh();};
+    $('opts').append(b);});
+}
+function renderChips(){
+  const opt=OPTIONS[state.opt];$('chips').innerHTML='';
+  opt.colors.forEach((c,i)=>{const b=document.createElement('button');b.className='chip'+(i==state.col?' on':'');b.title=c.n;b.setAttribute('aria-label',c.n);
+    b.style.background=opt.id==3?`radial-gradient(circle at 50% 50%,${c.c} 0 42%,${PAPER} 44%)`:c.c;
+    if(opt.id!=3){const s=document.createElement('i');s.style.background=GOLD;b.append(s);}
+    b.onclick=()=>{state.col=i;renderChips();if(state.range){state.range=false;$('b-range').classList.remove('on');scene.remove(rangeG);}refresh(true);};
+    $('chips').append(b);});
+}
+async function refresh(keepCam){
+  await showHero();
+  if(state.range){await showRange();}
+  else if(!keepCam) view('hero');
+}
+$('b-drawer').onclick=()=>{if(!hero)return;if(state.range)toggleRange();hero.userData.target=hero.userData.target?0:1;$('b-drawer').classList.toggle('on',!!hero.userData.target);
+  $('b-drawer').querySelector('span').textContent=hero.userData.target?'أرجِع العلبة الداخلية':'اسحب العلبة الداخلية';
+  view(hero.userData.target?'drawer':'hero');};
+function toggleRange(){state.range=!state.range;if(hero&&hero.userData.target){hero.userData.target=0;$('b-drawer').classList.remove('on');$('b-drawer').querySelector('span').textContent='اسحب العلبة الداخلية';}$('b-range').classList.toggle('on',state.range);
+  if(state.range){scene.remove(hero);showRange().then(()=>{scene.add(rangeG);});view('range');}
+  else{if(rangeG)scene.remove(rangeG);scene.add(hero);view('hero');}}
+$('b-range').onclick=toggleRange;
+$('b-spin').onclick=()=>{state.spin=!state.spin;controls.autoRotate=state.spin;controls.autoRotateSpeed=1.2;$('b-spin').classList.toggle('on',state.spin);};
+$('b-front').onclick=()=>{if(state.range)toggleRange();view('front');};
+$('b-34').onclick=()=>{if(state.range)toggleRange();view('hero');};
+
+/* ---------- loop ---------- */
+function resize(){const r=cv.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();if(!camAnim)view(curView,true);}
+addEventListener('resize',resize);
+const clock=new THREE.Clock();
+function tick(){const dt=Math.min(clock.getDelta(),.05);
+  for(const g of [hero,...(rangeG?rangeG.children:[])]){if(!g)continue;const u=g.userData;u.open+=(u.target-u.open)*Math.min(1,dt*5);u.drawer.position.x=u.open*W*.62;}
+  if(camAnim){const k=camAnim.k>=1?1:Math.min(1,dt*3.2);camera.position.lerp(camAnim.p,k);controls.target.lerp(camAnim.t,k);if(camera.position.distanceTo(camAnim.p)<.05)camAnim=null;}
+  controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);}
+fetch('assets/smoo-logo.svg').then(r=>r.text()).then(s=>{$('hlogo').innerHTML=s.replace('<svg','<svg width="100%" height="100%"');});
+resize();renderOpts();renderChips();
+view('hero',true);
+await refresh();
+$('load').classList.add('hide');tick();
+</script>
+</body>
+</html>
