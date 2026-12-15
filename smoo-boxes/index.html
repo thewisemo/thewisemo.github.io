@@ -71,16 +71,40 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 .title p{font-size:13px;color:var(--muted)}
 .flat #cv,.flat .hud,.flat .acts{display:none}
 #flatimg{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:auto;height:auto;max-width:84%;max-height:calc(100% - 210px);box-shadow:0 30px 60px rgba(59,37,25,.25);border-radius:4px}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(42,26,17,.82);color:#f3e3bd;padding:16px 20px;border-radius:18px;text-align:center;pointer-events:none;transition:opacity .4s;z-index:4}
+.hint svg{width:46px;height:46px;animation:sw 1.6s ease-in-out infinite}
+.hint b{font-size:15px}.hint span{font-size:12px;opacity:.8}
+.hint.off{opacity:0}
+@keyframes sw{0%,100%{transform:translateX(-10px) rotate(-8deg)}50%{transform:translateX(10px) rotate(8deg)}}
+.short{display:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--cream);z-index:5;transition:opacity .5s}
 .load.hide{opacity:0;pointer-events:none}
 .load div{width:44px;height:44px;border-radius:50%;border:3px solid rgba(122,31,46,.15);border-top-color:var(--wine);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:860px){
-  body{overflow:auto} header .me img{height:20px}
-  .app{grid-template-columns:1fr;grid-template-rows:56px 58dvh auto;height:auto}
-  header{padding:0 14px} header .pill{display:none}
-  main{grid-column:1;grid-row:2;position:sticky;top:0;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.08)} aside{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line)}
-  .title h2{font-size:20px}
+  body{overflow:hidden}
+  .app{grid-template-columns:1fr;grid-template-rows:52px minmax(0,1fr) auto;height:100dvh}
+  header{padding:0 12px;gap:10px} header .pill{display:none} header h1{font-size:15px} header .logo{width:28px;height:30px} header .me img{height:20px}
+  main{grid-column:1;grid-row:2}
+  aside{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;overflow:visible;box-shadow:0 -8px 24px rgba(59,37,25,.10)}
+  .lbl{display:none}
+  .opts{grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{grid-template-columns:1fr;gap:4px;padding:5px;text-align:center;border-radius:12px}
+  .opt canvas{width:100%;height:auto;aspect-ratio:192/142}
+  .opt span,.opt .long{display:none}.opt .short{display:block;font-size:13px}
+  .chips{grid-template-columns:repeat(6,1fr);justify-items:center}
+  .chip{width:34px;height:34px}
+  .cname{display:none}
+  .acts{grid-template-columns:repeat(4,1fr);gap:6px}
+  .btn{flex-direction:column;gap:3px;font-size:11px;padding:8px 2px;border-radius:10px}
+  .btn.wide{grid-column:auto}
+  .btn .long{display:none}.btn .short{display:inline}
+  #b-34{display:none}
+  .spec{display:none}
+  footer{padding-top:8px;font-size:11px}footer br{display:none}footer .sig img{height:24px}footer .mm{font-size:12px}
+  .hud{display:none}.hint{display:flex}
+  .title{top:10px;inset-inline-start:14px}.title h2{font-size:18px}.title p{font-size:11px}
+  #flatimg{top:70px;max-height:calc(100% - 90px)}
 }
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
@@ -99,6 +123,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <canvas id="cv" aria-label="معاينة ثلاثية الأبعاد للعلبة"></canvas>
     <div class="title"><h2 id="t-name">الخيار الأول</h2><p id="t-sub"></p></div>
     <div class="hud"><span class="tag">اسحب للتدوير · عجلة الماوس أو إصبعين للتقريب</span></div>
+    <div class="hint" id="hint"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26V11a3 3 0 0 1 6 0v11m0-2a3 3 0 0 1 6 0v3m0-1a3 3 0 0 1 6 0v3m0 0a3 3 0 0 1 6 0v7c0 7-5 12-11 12h-3c-4 0-7-2-9-5l-6-9a3 3 0 0 1 5-3l3 3"/><path d="M6 8l-3 3 3 3M42 8l3 3-3 3" /></svg><b>حرّك العلبة بإصبعك</b><span>لف · قرّب بإصبعين · اختار من تحت</span></div>
     <div class="load" id="load"><div></div></div>
   </main>
 
@@ -115,10 +140,10 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <section>
       <div class="lbl">المعاينة</div>
       <div class="acts">
-        <button class="btn wide" id="b-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 12h5M18 9l3 3-3 3"/></svg><span>اسحب العلبة الداخلية</span></button>
+        <button class="btn wide" id="b-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 12h5M18 9l3 3-3 3"/></svg><span class="long">اسحب العلبة الداخلية</span><span class="short">افتح الدرج</span></button>
         <button class="btn" id="b-range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="5" height="10"/><rect x="9.5" y="7" width="5" height="10"/><rect x="17" y="7" width="5" height="10"/></svg>الرينج كامل</button>
         <button class="btn" id="b-spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>دوران تلقائي</button>
-        <button class="btn" id="b-front">أمامي</button>
+        <button class="btn" id="b-front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M12 10v4"/></svg>أمامي</button>
         <button class="btn" id="b-34">زاوية ¾</button>
       </div>
     </section>
@@ -138,13 +163,13 @@ import {RoomEnvironment} from './lib/RoomEnvironment.js';
 /* ---------- data ---------- */
 const GOLD='#E3C27A', PAPER='#FBFAF6';
 const OPTIONS=[
- {id:1,name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج · حبرين',plates:['o1_base.webp','o1_gold.webp'],
+ {id:1,short:'سعف',name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج · حبرين',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: لون المنتج + ذهبي',
   colors:[['شوكولاتة','#3B2519'],['عنابي','#5E1A26'],['حساوي','#24392E'],['كحلي','#1E2A44'],['برقوقي','#40223A'],['فحمي','#262423']].map(([n,c])=>({n,c,inks:[c,GOLD],body:c}))},
- {id:2,name:'الخيار الثاني · خوص',sub:'نسيج الخوص مع شريط السفيفة · ثلاث أحبار',plates:['o2_base.webp','o2_dark.webp','o2_gold.webp'],
+ {id:2,short:'خوص',name:'الخيار الثاني · خوص',sub:'نسيج الخوص مع شريط السفيفة · ثلاث أحبار',plates:['o2_base.webp','o2_dark.webp','o2_gold.webp'],
   inks:'3 أحبار سبوت: لون المنتج + درجة أغمق + ذهبي',
   colors:[['أخضر','#2E5E49','#2A4739'],['عنابي','#7A2A36','#511A24'],['كحلي','#2D4467','#1C2B45'],['بني','#6A4530','#40281B'],['فيروزي','#24615F','#163F3E'],['بنفسجي','#5A3555','#391F37']].map(([n,c,d])=>({n,c,inks:[c,d,GOLD],body:c}))},
- {id:3,name:'الخيار الثالث · نقش',sub:'نخلة بأسلوب نقش العملات · حبر واحد على ورق أبيض',plates:['o3_ink.png'],
+ {id:3,short:'نقش',name:'الخيار الثالث · نقش',sub:'نخلة بأسلوب نقش العملات · حبر واحد على ورق أبيض',plates:['o3_ink.png'],
   inks:'حبر سبوت واحد على كرتون أبيض',
   colors:[['عنابي','#7A1F2E'],['أخضر','#2B4A3A'],['كحلي','#1F2E52'],['بني','#4A2C21'],['فيروزي','#1B5653'],['ذهبي داكن','#8E6420']].map(([n,c])=>({n,c,inks:[c],body:c,paper:true}))},
 ];
@@ -251,7 +276,7 @@ function setCam(pos,tgt,instant){camAnim={p:new THREE.Vector3(...pos),t:new THRE
 const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]}};
 let curView='hero';
 function view(name,instant){curView=name;const v=VIEWS[name];const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
-  const dist=Math.max((v.h/2)/Math.tan(vf/2),(v.w/2)/Math.tan(hf/2))*1.3;const d=new THREE.Vector3(...v.d).normalize();
+  const dist=Math.max((v.h/2)/Math.tan(vf/2),(v.w/2)/Math.tan(hf/2))*(camera.aspect<1?1.0:1.3);const d=new THREE.Vector3(...v.d).normalize();
   const c=new THREE.Vector3(...v.c);setCam(c.clone().addScaledVector(d,dist).toArray(),v.c,instant);}
 let camAnim=null;
 
@@ -277,7 +302,7 @@ function renderOpts(){
   $('opts').innerHTML='';
   OPTIONS.forEach((o,i)=>{const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'');
     const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
-    const d=document.createElement('div');d.innerHTML=`<b>${o.name}</b><span>${o.sub}</span>`;b.append(d);
+    const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
     plates(o,.094).then(p=>c.getContext('2d').drawImage(compose(p,o.colors[0].inks),0,0,192,142));
     b.onclick=()=>{if(state.opt==i)return;state.opt=i;state.col=0;renderOpts();renderChips();refresh();};
     $('opts').append(b);});
@@ -296,9 +321,9 @@ async function refresh(keepCam){
   else if(!keepCam) view('hero');
 }
 $('b-drawer').onclick=()=>{if(!hero)return;if(state.range)toggleRange();hero.userData.target=hero.userData.target?0:1;$('b-drawer').classList.toggle('on',!!hero.userData.target);
-  $('b-drawer').querySelector('span').textContent=hero.userData.target?'أرجِع العلبة الداخلية':'اسحب العلبة الداخلية';
+  $('b-drawer').querySelector('.long').textContent=hero.userData.target?'أرجِع العلبة الداخلية':'اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent=hero.userData.target?'اقفل الدرج':'افتح الدرج';
   view(hero.userData.target?'drawer':'hero');};
-function toggleRange(){state.range=!state.range;if(hero&&hero.userData.target){hero.userData.target=0;$('b-drawer').classList.remove('on');$('b-drawer').querySelector('span').textContent='اسحب العلبة الداخلية';}$('b-range').classList.toggle('on',state.range);
+function toggleRange(){state.range=!state.range;if(hero&&hero.userData.target){hero.userData.target=0;$('b-drawer').classList.remove('on');$('b-drawer').querySelector('.long').textContent='اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent='افتح الدرج';}$('b-range').classList.toggle('on',state.range);
   if(state.range){scene.remove(hero);showRange().then(()=>{scene.add(rangeG);});view('range');}
   else{if(rangeG)scene.remove(rangeG);scene.add(hero);view('hero');}}
 $('b-range').onclick=toggleRange;
@@ -309,6 +334,7 @@ $('b-34').onclick=()=>{if(state.range)toggleRange();view('hero');};
 /* ---------- loop ---------- */
 function resize(){const r=cv.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();if(!camAnim)view(curView,true);}
 addEventListener('resize',resize);
+const hideHint=()=>{$('hint').classList.add('off');};cv.addEventListener('pointerdown',hideHint,{once:true});setTimeout(hideHint,7000);
 const clock=new THREE.Clock();
 function tick(){const dt=Math.min(clock.getDelta(),.05);
   for(const g of [hero,...(rangeG?rangeG.children:[])]){if(!g)continue;const u=g.userData;u.open+=(u.target-u.open)*Math.min(1,dt*5);u.drawer.position.x=u.open*W*.62;}
