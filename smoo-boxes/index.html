@@ -84,6 +84,15 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 .hint.off{opacity:0}
 @keyframes sw{0%,100%{transform:translateX(-10px) rotate(-8deg)}50%{transform:translateX(10px) rotate(8deg)}}
 .short{display:none}
+.bpanel{position:absolute;top:18px;inset-inline-end:22px;width:330px;background:rgba(251,247,238,.95);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:12px;display:none;flex-direction:column;gap:9px;box-shadow:0 10px 30px rgba(59,37,25,.12);z-index:3}
+.base .bpanel{display:flex}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#efe5cf;border-radius:10px;padding:3px;gap:3px}
+.seg button{padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--wine);color:#fff}
+.bx{font-size:12.5px;line-height:1.75;color:var(--ink)}.bx b{color:var(--wine)}
+.bx span{display:block;font-size:12px}.bx .pros{color:#2f6b45}.bx .cons{color:#9a3a2a}
+.psel{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.psel select{flex:1;font:inherit;font-size:13px;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .load{position:absolute;inset:0;display:grid;place-items:center;background:var(--cream);z-index:5;transition:opacity .5s}
 .load.hide{opacity:0;pointer-events:none}
 .load div{width:44px;height:44px;border-radius:50%;border:3px solid rgba(122,31,46,.15);border-top-color:var(--wine);animation:sp 1s linear infinite}
@@ -110,6 +119,8 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
   .spec{display:none}
   footer{padding-top:8px;font-size:11px}footer br{display:none}footer .sig img{height:18px}footer .mm{font-size:12px}
   .hud{bottom:10px}.hud .tag{display:none}.hint{display:flex}
+  .bpanel{top:8px;bottom:auto;inset-inline:8px;width:auto;padding:8px;gap:6px;border-radius:12px}.bx{font-size:11px;line-height:1.6}.bx span{font-size:10.5px}.seg button{font-size:11.5px;padding:6px 2px}
+  .base .title{display:none}
   .title{top:10px;inset-inline-start:14px}.title h2{font-size:18px}.title p{font-size:11px}
   #flatwrap{top:64px;bottom:14px;width:92%}
 }
@@ -131,6 +142,12 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <div class="title"><h2 id="t-name">الخيار الأول</h2><p id="t-sub"></p></div>
     <div class="hud"><button class="rb" id="r-right" aria-label="لف يمين">⟳</button><span class="tag">اسحب العلبة يمين وشمال للفّها</span><button class="rb" id="r-left" aria-label="لف شمال">⟲</button></div>
     <div class="hint" id="hint"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26V11a3 3 0 0 1 6 0v11m0-2a3 3 0 0 1 6 0v3m0-1a3 3 0 0 1 6 0v3m0 0a3 3 0 0 1 6 0v7c0 7-5 12-11 12h-3c-4 0-7-2-9-5l-6-9a3 3 0 0 1 5-3l3 3"/><path d="M6 8l-3 3 3 3M42 8l3 3-3 3" /></svg><b>حرّك العلبة بإصبعك</b><span>لف · قرّب بإصبعين · اختار من تحت</span></div>
+    <div class="bpanel" id="bpanel">
+      <div class="seg" id="bseg"><button data-v="A" class="on">أ · ملصق + QR</button><button data-v="B">ب · مطبوعة لكل منتج</button></div>
+      <p class="bx" data-v="A"><b>قاعدة واحدة لكل الرينج.</b> اسم المنتج والمكونات وجدول القيم والباركود على ملصق صغير لكل منتج، والـ QR يفتح صفحة القيم.<br><span class="pros">✓ لوح طباعة واحد لكل لون · ✓ تغيير القيم = ملصق جديد بس</span><span class="cons">✗ خطوة لزق الملصق في التعبئة</span></p>
+      <p class="bx" data-v="B" hidden><b>كل منتج له قاعدة مطبوعة.</b> اسم المنتج واضح، والمكونات وجدول القيم والباركود مطبوعين على العلبة نفسها.<br><span class="pros">✓ شكل أنضف من غير ملصق · ✓ جاهزة من المطبعة</span><span class="cons">✗ ملف وطباعة منفصلة لكل منتج · ✗ أي تعديل في القيم = إعادة طباعة</span></p>
+      <label class="psel">المنتج <select id="bprod"></select></label>
+    </div>
     <div class="load" id="load"><div></div></div>
   </main>
 
@@ -216,39 +233,85 @@ async function faceTex(opt,col){
 const imgCache={};function img(src){return imgCache[src]||(imgCache[src]=new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src;}));}
 function tint(im,w,h,color){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,w,h);return c;}
 const FONT='"IBM Plex Sans Arabic"';
-async function baseCanvas(opt,col){
+/* product data, from the client's current box files */
+const SHORT={serving:'حجم الحصة: قطعة (15 جم) · السعرات 41',en:'Serving 1pcs (15g) · Calories 41',rows:[['Protein','1.95%','البروتين'],['Raw Fiber','6.5–11.5%','ألياف خام'],['Calcium','0.75%','كالسيوم'],['Phosphorus','13mg','فوسفور'],['Iron','15.20%','حديد'],['Potassium','5.9%','بوتاسيوم'],['Fat','0.93%','دهون']]};
+const FULL={serving:'حجم الحصة 22 جم · السعرات 98.3',en:'Serving 22g · Calories 98.3',rows:[['Calories from fat','35.77','السعرات من الدهون'],['Total Fat','4g · 6.2%','الدهون الكلية'],['Saturated Fat','2.2g · 11.4%','الدهون المشبعة'],['Trans Fat','0g','الدهون المتحولة'],['Mono-unsat. Fat','1.3g','أحادية غير مشبعة'],['Poly-unsat. Fat','0.4g','عديدة غير مشبعة'],['Cholesterol','4.18mg · 1.3%','كوليسترول'],['Sodium','14.3mg · 0.7%','صوديوم'],['Carbohydrate','14.5g · 4.8%','الكربوهيدرات'],['Dietary Fiber','1.5g · 5.9%','الألياف الغذائية'],['Sugar','7.3g','سكر'],['Added Sugar','0.2g · 0.4%','سكر مضاف'],['Protein','1.1g · 2.2%','بروتين']]};
+const PRODUCTS=[
+ {n:'رهايف التمر',ing:'طحين أبيض فاخر - تمر - حليب بودرة - زبدة - بيض - حبة البركة - سمسم',bc:'6287020670381',nf:FULL},
+ {n:'كوكيز بالشيكولاتة البلجيكية',ing:'دقيق أبيض فاخر - فانيلا - شيكولاتة بلجيكية - زبدة - بيض - سكر بني',bc:'',nf:SHORT},
+ {n:'كوكيز حساوي',ing:'ـــ (لسه ملف المنتج ماوصلش)',bc:'',nf:null},
+ {n:'تمرية محشية بالطحينة مزينة بحبات السمسم',ing:'معجون تمر 100% - طحينة (خلاصة السمسم والفول السوداني المحمص) - حبات السمسم',bc:'6287020670398',nf:SHORT},
+ {n:'معمول تمر خلاص',ing:'دقيق أبيض فاخر - دقيق البر فاخر - معجون التمر - سمن حيواني - زيت نخيل - نكهة الزبدة - فانيلا',bc:'',nf:SHORT},
+];
+const BRAND=['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض · ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'];
+/* EAN-13 */
+function ean13(code){const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+  const G=L.map(s=>[...s].map(c=>c=='0'?'1':'0').reverse().join('')),R=L.map(s=>[...s].map(c=>c=='0'?'1':'0').join(''));
+  const P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];const d=[...code].map(Number);
+  let s='101';for(let i=1;i<7;i++)s+=(P[d[0]][i-1]=='L'?L:G)[d[i]];s+='01010';for(let i=7;i<13;i++)s+=R[d[i]];return s+'101';}
+function drawBarcode(x,X,Y,Wd,Hd,code,bar,bg,S){
+  x.fillStyle=bg;x.fillRect(X,Y,Wd,Hd);const m=(Wd-4*S)/95,bh=Hd-6.2*S;let px=X+2*S;
+  const bits=code?ean13(code):Array.from({length:95},(_,i)=>(i*7%5<2)?'1':'0').join('');
+  x.fillStyle=bar;for(let i=0;i<95;i++){if(bits[i]=='1')x.fillRect(px+i*m,Y+1.6*S,m+.3,bh+((i<3||(i>44&&i<50)||i>91)?1.5*S:0));}
+  x.direction='ltr';x.textAlign='center';x.font='500 '+2.1*S+'px '+FONT;const t=code?code[0]+'  '+code.slice(1,7)+'  '+code.slice(7):'6 287020 ______';x.fillText(t,X+Wd/2,Y+Hd-1.2*S);x.direction='rtl';}
+function wrap(x,t,maxW){const w=t.split(' ');const out=[];let l='';for(const s of w){const tt=l?l+' '+s:s;if(x.measureText(tt).width>maxW&&l){out.push(l);l=s;}else l=tt;}if(l)out.push(l);return out;}
+function nfTable(x,nf,X,Y,Wd,Hd,ink,S){
+  x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=2;x.beginPath();x.roundRect(X,Y,Wd,Hd,2*S);x.stroke();
+  x.textAlign='right';x.font='700 '+2.3*S+'px '+FONT;x.fillText('المعلومات الغذائية',X+Wd-2*S,Y+3.6*S);x.textAlign='left';x.direction='ltr';x.fillText('Nutrition Facts',X+2*S,Y+3.6*S);x.direction='rtl';
+  x.font='400 '+1.6*S+'px '+FONT;x.textAlign='center';x.fillText(nf?nf.serving+'  ·  '+nf.en:'القيم لسه ماوصلتش',X+Wd/2,Y+6.3*S);
+  x.fillRect(X+2*S,Y+7.2*S,Wd-4*S,2);if(!nf)return;
+  const rows=nf.rows,cols=2,per=Math.ceil(rows.length/cols),cw=(Wd-4*S)/cols,rh=(Hd-9.2*S)/per;x.font='400 '+Math.min(1.7*S,rh*.62)+'px '+FONT;
+  rows.forEach((r,i)=>{const c=Math.floor(i/per),k=i%per;const cx=X+Wd-2*S-c*cw,cy=Y+8.2*S+(k+.78)*rh;
+    x.textAlign='right';x.direction='rtl';x.fillText(r[2],cx-.6*S,cy);x.direction='ltr';x.textAlign='left';x.fillText(r[1],cx-cw+.8*S,cy);x.direction='rtl';
+    if(c==0&&cols>1){x.fillRect(cx-cw,Y+8*S,1,Hd-9.4*S);}});
+}
+async function baseCanvas(opt,col,variant='A',pi=0){
   await Promise.all(['700 40px','500 30px','400 24px'].map(f=>document.fonts.load(f+' '+FONT,'سمو')));
   const S=8,Wp=250*S,Hp=55*S,c=document.createElement('canvas');c.width=Wp;c.height=Hp;const x=c.getContext('2d');
-  const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:GOLD, onInk=opt.id==3?PAPER:col.c;
+  const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:GOLD, onInk=opt.id==3?PAPER:col.c, pr=PRODUCTS[pi];
   x.fillStyle=bg;x.fillRect(0,0,Wp,Hp);
   x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(4*S,4*S,Wp-8*S,Hp-8*S);x.lineWidth=1.2;x.strokeRect(5.2*S,5.2*S,Wp-10.4*S,Hp-10.4*S);
-  // logo (client lockup, no "basma")
-  const lg=await img('assets/client-logo.svg');const lh=30*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
-  x.fillStyle=ink;x.fillRect(Wp-11*S-lw-7*S,14*S,1.5,Hp-28*S);
-  // brand info
-  x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';x.fillStyle=ink;let tx=Wp-11*S-lw-13*S;
-  x.font='700 '+4.6*S+'px '+FONT;x.fillText('سمو النخيل · حلويات التمر',tx,16*S);
-  x.font='400 '+2.9*S+'px '+FONT;
-  ['يُحفظ في مكان بارد وجاف بعيداً عن الشمس','المكونات والقيم الغذائية: امسح الكود','الصانع · العنوان · السجل التجاري: ــــــــــ','خدمة العملاء · حسابات التواصل: ــــــــــ'].forEach((t,i)=>x.fillText(t,tx,23.5*S+i*5.6*S));
-  // QR on a solid ink square, modules knocked out to the board colour (dark-on-light, scans reliably)
-  const qr=await img('assets/qr-nutrition.png');const qs=28*S,qx=88*S,qy=(Hp-qs)/2-2.5*S;
-  x.fillStyle=ink;x.fillRect(qx-2.2*S,qy-2.2*S,qs+4.4*S,qs+4.4*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
-  x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.6*S+'px '+FONT;x.fillText('القيم الغذائية',qx+qs/2,qy+qs+6.2*S);
-  // sticker zone: product name, weight, barcode, dates, nutrition table (per product)
-  const zx=10*S,zy=9*S,zw=70*S,zh=Hp-18*S;
-  x.setLineDash([2*S,1.4*S]);x.strokeStyle=ink;x.lineWidth=2.4;x.beginPath();x.roundRect(zx,zy,zw,zh,2.5*S);x.stroke();x.setLineDash([]);
-  const lx=zx+2.5*S,ly=zy+2.5*S,lw2=zw-5*S,lh2=zh-5*S;x.fillStyle='#fff';x.beginPath();x.roundRect(lx,ly,lw2,lh2,1.5*S);x.fill();
-  x.fillStyle='#1a1a1a';x.textAlign='right';x.font='700 '+3.6*S+'px '+FONT;x.fillText('اسم المنتج',lx+lw2-3*S,ly+6.5*S);
-  x.font='400 '+2.3*S+'px '+FONT;['الوزن الصافي: ـــ جم','الإنتاج / الانتهاء: ـــ','المكونات + جدول القيم'].forEach((t,i)=>x.fillText(t,lx+lw2-3*S,ly+11.5*S+i*4*S));
-  // sample barcode
-  let bx=lx+3*S;const by=ly+4*S,bh=17*S;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  x.fillStyle='#1a1a1a';x.fillRect(bx,by,2,bh+2*S);bx+=5;while(bx<lx+31*S){const w=1+Math.floor(rnd()*3)*2;x.fillRect(bx,by,w,bh);bx+=w+2+Math.floor(rnd()*3)*2;}
-  x.direction='ltr';x.textAlign='center';x.font='400 '+2.2*S+'px '+FONT;x.fillText('6 28xxxx xxxxxx',lx+17*S,by+bh+3.2*S);
-  x.direction='rtl';x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.4*S+'px '+FONT;x.fillText('ملصق المنتج',zx+zw/2,zy+zh+3.4*S);
+  const lg=await img('assets/client-logo.svg'),qr=await img('assets/qr-nutrition.png');
+  x.direction='rtl';x.textBaseline='alphabetic';
+  if(variant=='A'){
+    const lh=28*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
+    x.fillStyle=ink;x.fillRect(Wp-11*S-lw-6*S,13*S,1.5,Hp-26*S);
+    const tx=Wp-11*S-lw-11*S;x.textAlign='right';
+    x.font='700 '+3.8*S+'px '+FONT;x.fillText('سمو النخيل · حلويات التمر',tx,15.5*S);
+    x.font='400 '+2.2*S+'px '+FONT;['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض','ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'].forEach((t,i)=>x.fillText(t,tx,21*S+i*4.1*S));
+    const qs=26*S,qx=92*S,qy=(Hp-qs)/2-2.5*S;
+    x.fillStyle=ink;x.fillRect(qx-2*S,qy-2*S,qs+4*S,qs+4*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
+    x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.3*S+'px '+FONT;x.fillText('المكونات والقيم الغذائية',qx+qs/2,qy+qs+5.8*S);
+    // sticker zone + sample sticker (black print on white label)
+    const zx=9*S,zy=8*S,zw=76*S,zh=Hp-17*S;
+    x.setLineDash([2*S,1.4*S]);x.strokeStyle=ink;x.lineWidth=2.4;x.beginPath();x.roundRect(zx,zy,zw,zh,2.5*S);x.stroke();x.setLineDash([]);
+    const lx=zx+2*S,ly=zy+2*S,lw2=zw-4*S,lh2=zh-4*S;x.fillStyle='#fff';x.beginPath();x.roundRect(lx,ly,lw2,lh2,1.5*S);x.fill();
+    x.fillStyle='#1a1a1a';x.textAlign='right';x.font='700 '+2.8*S+'px '+FONT;const nl=wrap(x,pr.n,lw2-30*S);nl.slice(0,2).forEach((t,i)=>x.fillText(t,lx+lw2-2*S,ly+4.4*S+i*3.4*S));
+    x.font='400 '+1.55*S+'px '+FONT;wrap(x,'المكونات: '+pr.ing,lw2-30*S).slice(0,3).forEach((t,i)=>x.fillText(t,lx+lw2-2*S,ly+5*S+nl.slice(0,2).length*3.4*S+i*2.2*S));
+    x.font='400 '+1.5*S+'px '+FONT;x.fillText('الوزن الصافي ـــ · الإنتاج / الانتهاء ـــ',lx+lw2-2*S,ly+lh2-9.6*S);
+    // mini nutrition strip
+    x.strokeStyle='#1a1a1a';x.lineWidth=1;x.strokeRect(lx+28*S,ly+lh2-8*S,lw2-30*S,6.4*S);x.font='600 '+1.45*S+'px '+FONT;x.fillText('القيم الغذائية · Nutrition Facts',lx+lw2-3*S,ly+lh2-5.6*S);
+    x.font='400 '+1.3*S+'px '+FONT;x.fillText(pr.nf?pr.nf.rows.slice(0,3).map(r=>r[2]+' '+r[1]).join('  ·  '):'ـــ',lx+lw2-3*S,ly+lh2-3*S);
+    drawBarcode(x,lx+1.5*S,ly+2*S,25*S,lh2-4*S,pr.bc,'#1a1a1a','#fff',S);
+    x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.2*S+'px '+FONT;x.fillText('ملصق المنتج',zx+zw/2,zy+zh+3.3*S);
+  }else{
+    const lh=22*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-10*S-lw,(Hp-lh)/2);
+    x.fillStyle=ink;x.fillRect(Wp-10*S-lw-4.5*S,11*S,1.5,Hp-22*S);
+    const tx=Wp-10*S-lw-9*S,cw=60*S;x.textAlign='right';x.fillStyle=ink;
+    x.font='700 '+4.2*S+'px '+FONT;const nl=wrap(x,pr.n,cw);if(nl.length>1)x.font='700 '+3.5*S+'px '+FONT;const nl2=wrap(x,pr.n,cw).slice(0,2);
+    nl2.forEach((t,i)=>x.fillText(t,tx,13.5*S+i*4.4*S));let y=13.5*S+nl2.length*4.4*S+.6*S;
+    x.font='600 '+1.9*S+'px '+FONT;x.fillText('المكونات',tx,y);y+=2.7*S;x.font='400 '+1.75*S+'px '+FONT;
+    wrap(x,pr.ing,cw).slice(0,3).forEach(t=>{x.fillText(t,tx,y);y+=2.5*S;});
+    x.font='400 '+1.6*S+'px '+FONT;const by=Hp-9.5*S;[BRAND[0]+' · '+BRAND[1].split(' · ')[0],BRAND[1].split(' · ')[1]+' · '+BRAND[2]].forEach((t,i)=>x.fillText(t,tx,by-3.4*S+i*2.4*S));
+    nfTable(x,pr.nf,62*S,8*S,73*S,Hp-16*S,ink,S);
+    const qs=17*S,qx=9.5*S,qy=9*S;x.fillStyle=ink;x.fillRect(qx-1.4*S,qy-1.4*S,qs+2.8*S,qs+2.8*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
+    x.fillStyle=ink;x.textAlign='center';x.font='500 '+1.6*S+'px '+FONT;x.fillText('امسح للتفاصيل',qx+qs/2,qy+qs+4.3*S);
+    drawBarcode(x,31*S,9*S,27*S,Hp-18*S,pr.bc,opt.id==3?'#1a1a1a':col.c,opt.id==3?'#fff':ink,S);
+  }
   return c;
 }
-const baseCache={};
-async function baseTex(opt,col){const k=opt.id+col.c;if(baseCache[k])return baseCache[k];const t=new THREE.CanvasTexture(await baseCanvas(opt,col));
+const baseCache={};window.__base=(o,c,v,p)=>baseCanvas(OPTIONS[o],OPTIONS[o].colors[c],v,p).then(cv=>cv.toDataURL());
+async function baseTex(opt,col){const k=opt.id+col.c+state.baseV+state.prod;if(baseCache[k])return baseCache[k];const t=new THREE.CanvasTexture(await baseCanvas(opt,col,state.baseV,state.prod));
   t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return baseCache[k]=t;}
 
 /* ---------- renderer / scene ---------- */
@@ -319,11 +382,11 @@ async function buildBox(opt,col){
 }
 
 /* ---------- state ---------- */
-const state={opt:0,col:0,range:false,spin:false};
+const state={opt:0,col:0,range:false,spin:false,baseV:'A',prod:0};
 let hero=null,rangeG=null;
 const $=id=>document.getElementById(id);
 function setCam(pos,tgt,instant){camAnim={p:new THREE.Vector3(...pos),t:new THREE.Vector3(...tgt),k:instant?1:0};}
-const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]},base:{w:31,h:10,c:[0,D/2+.3,0],d:[0,.34,1]}};
+const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]},base:{w:31,h:10,c:[0,D/2+(innerWidth<860?2.2:.3),0],d:[0,.34,1]}};
 let curView='hero';
 function view(name,instant){curView=name;const v=VIEWS[name];const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
   const dist=Math.max((v.h/2)/Math.tan(vf/2),(v.w/2)/Math.tan(hf/2))*(camera.aspect<1?1.0:1.3);const d=new THREE.Vector3(...v.d).normalize();
@@ -332,7 +395,7 @@ let camAnim=null;
 
 async function showHero(){
   const opt=OPTIONS[state.opt],col=opt.colors[state.col];
-  if(FLAT){const p=await plates(opt,.5);const c=compose(p,col.inks);c.className='fi';const b=await baseCanvas(opt,col);b.className='fb';document.getElementById('flatwrap')?.remove();const w=document.createElement('div');w.id='flatwrap';w.append(c,b);document.querySelector('main').append(w);}
+  if(FLAT){const p=await plates(opt,.5);const c=compose(p,col.inks);c.className='fi';const b=await baseCanvas(opt,col,state.baseV,state.prod);b.className='fb';document.getElementById('flatwrap')?.remove();const w=document.createElement('div');w.id='flatwrap';w.append(c,b);document.querySelector('main').append(w);}
   const g=await buildBox(opt,col);
   if(hero){const o=hero.userData.open;g.userData.open=o;g.userData.target=hero.userData.target;stage.remove(hero);}
   hero=g;if(!state.range)stage.add(hero);
@@ -368,7 +431,7 @@ function renderChips(){
 async function refresh(keepCam){
   await showHero();
   if(state.range){await showRange();}
-  else if(!keepCam) view('hero');
+  else if(!keepCam) view(rot.tf?'base':'hero');
 }
 $('b-drawer').onclick=()=>{if(!hero)return;if(rot.tf)setBase(false);if(state.range)toggleRange();hero.userData.target=hero.userData.target?0:1;$('b-drawer').classList.toggle('on',!!hero.userData.target);
   $('b-drawer').querySelector('.long').textContent=hero.userData.target?'أرجِع العلبة الداخلية':'اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent=hero.userData.target?'اقفل الدرج':'افتح الدرج';
@@ -377,7 +440,10 @@ function toggleRange(){state.range=!state.range;if(rot.tf)setBase(false);if(hero
   rot.ty=0;rot.tp=0;if(state.range){stage.remove(hero);showRange().then(()=>{stage.add(rangeG);});view('range');}
   else{if(rangeG)stage.remove(rangeG);stage.add(hero);view('hero');}}
 $('b-range').onclick=toggleRange;
-function setBase(on){rot.tf=on?1:0;$('b-base').classList.toggle('on',on);$('t-sub').dataset.base=on?1:'';updSub();}
+$('bprod').innerHTML=PRODUCTS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+$('bprod').onchange=e=>{state.prod=+e.target.value;showHero();};
+document.querySelectorAll('#bseg button').forEach(b=>b.onclick=()=>{state.baseV=b.dataset.v;document.querySelectorAll('#bseg button').forEach(o=>o.classList.toggle('on',o==b));document.querySelectorAll('.bx').forEach(p=>p.hidden=p.dataset.v!=state.baseV);showHero();});
+function setBase(on){rot.tf=on?1:0;document.body.classList.toggle('base',on);$('b-base').classList.toggle('on',on);$('t-sub').dataset.base=on?1:'';updSub();}
 function updSub(){const opt=OPTIONS[state.opt],col=opt.colors[state.col];$('t-sub').textContent=rot.tf?'القاعدة · تصميم واحد لكل الرينج · ملصق المنتج + الباركود + كود القيم الغذائية':opt.sub+' · '+col.n;}
 $('b-base').onclick=()=>{const on=!rot.tf;if(on){if(state.range)toggleRange();if(hero&&hero.userData.target)$('b-drawer').click();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;}setBase(on);view(on?'base':'hero');};
 $('b-spin').onclick=()=>{state.spin=!state.spin;$('b-spin').classList.toggle('on',state.spin);};

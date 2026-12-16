@@ -37,22 +37,27 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
   <footer>سمو النخيل</footer>
 </div>
 <script>
-// Values are placeholders until the lab analysis is supplied by the client.
-const ROWS=[['الطاقة','kcal'],['الدهون الكلية','g'],['الدهون المشبعة','g',1],['الدهون المتحولة','g',1],['الكوليسترول','mg'],['الصوديوم','mg'],['الكربوهيدرات الكلية','g'],['الألياف الغذائية','g',1],['السكريات الكلية','g',1],['السكريات المضافة','g',1],['البروتين','g']];
+// Data copied from the client's current box files.
+const SHORT={serving:'حجم الحصة: قطعة (15 جم) · السعرات لكل حصة 41',rows:[['البروتين','Protein','1.95%'],['ألياف خام','Raw Fiber','6.5% - 11.5%'],['كالسيوم','Calcium','0.75%'],['فوسفور','Phosphorus','13mg'],['حديد','Iron','15.20%'],['بوتاسيوم','Potassium','5.9%'],['دهون','Fat','0.93%']]};
+const FULL={serving:'حجم الحصة 22 جم · السعرات 98.3 · السعرات من الدهون 35.77',rows:[['الدهون الكلية','Total Fat','4 جم · 6.2%'],['الدهون المشبعة','Saturated Fat','2.2 جم · 11.4%',1],['الدهون المتحولة','Trans Fat','0 جم',1],['دهون أحادية غير مشبعة','Mono-unsaturated Fat','1.3 جم',1],['دهون عديدة غير مشبعة','Poly-unsaturated Fat','0.4 جم',1],['كوليسترول','Cholesterol','4.18 ملجم · 1.3%'],['صوديوم','Sodium','14.3 ملجم · 0.7%'],['الكربوهيدرات','Carbohydrate','14.5 جم · 4.8%'],['الألياف الغذائية','Dietary Fiber','1.5 جم · 5.9%',1],['سكر','Sugar','7.3 جم',1],['سكر مضاف','Added Sugar','0.2 جم · 0.4%',1],['بروتين','Protein','1.1 جم · 2.2%']]};
 const P=[
- {n:'رهايف خفايف'},{n:'كوكيز شوكولاته'},{n:'كوكيز حساوي'},{n:'تمرية بطحينة'},{n:'معمول تمر'}
+ {n:'رهايف التمر',ing:'طحين أبيض فاخر - تمر - حليب بودرة - زبدة - بيض - حبة البركة - سمسم',nf:FULL},
+ {n:'كوكيز بالشيكولاتة البلجيكية',ing:'دقيق أبيض فاخر - فانيلا - شيكولاتة بلجيكية - زبدة - بيض - سكر بني',nf:SHORT},
+ {n:'كوكيز حساوي',ing:'ـــ',nf:null},
+ {n:'تمرية محشية بالطحينة مزينة بحبات السمسم',ing:'معجون تمر 100% - طحينة (خلاصة السمسم والفول السوداني المحمص) - حبات السمسم',nf:SHORT},
+ {n:'معمول تمر خلاص',ing:'دقيق أبيض فاخر - دقيق البر فاخر - معجون التمر - سمن حيواني - زيت نخيل - نكهة الزبدة - فانيلا',nf:SHORT},
 ];
 let cur=Math.max(0,Math.min(P.length-1,(+new URLSearchParams(location.search).get('p')||1)-1));
 function draw(){
   tabs.innerHTML='';P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.className=i==cur?'on':'';b.onclick=()=>{cur=i;history.replaceState(null,'','?p='+(i+1));draw();};tabs.append(b);});
-  const p=P[cur];
-  card.innerHTML=`<h2>${p.n}</h2><div class="per">حجم الحصة: ـــ جم · عدد الحصص في العبوة: ـــ</div>
-  <table><thead><tr><th>العنصر</th><th>لكل 100 جم</th><th>لكل حصة</th></tr></thead><tbody>
-  ${ROWS.map(r=>`<tr class="${r[2]?'sub':''}"><td>${r[0]}</td><td>ـــ ${r[1]}</td><td>ـــ ${r[1]}</td></tr>`).join('')}
-  </tbody></table>
-  <h3>المكونات</h3><div class="txt">ـــ</div>
-  <h3>مسببات الحساسية</h3><div class="txt">ـــ</div>
-  <div class="note">القيم هتتضاف بعد التحليل المعملي للمنتج.</div>`;
+  const p=P[cur],nf=p.nf;
+  card.innerHTML=`<h2>${p.n}</h2><div class="per">${nf?nf.serving:'القيم هتتضاف قريب'}</div>
+  ${nf?`<table><thead><tr><th>العنصر</th><th>Nutrition Facts</th><th>القيمة</th></tr></thead><tbody>
+  ${nf.rows.map(r=>`<tr class="${r[3]?'sub':''}"><td>${r[0]}</td><td dir="ltr" style="text-align:start;color:#8a7660;font-size:12px">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}
+  </tbody></table>`:''}
+  <h3>المكونات</h3><div class="txt">${p.ing}</div>
+  <h3>الحفظ</h3><div class="txt">يحفظ في مكان بارد وجاف</div>
+  <div class="note">إنتاج مصنع سمو النخيل للصناعة · المملكة العربية السعودية - الرياض · ترخيص صناعي 451110130098<br><a href="https://smooalnakhel.com" style="color:#7A1F2E">smooalnakhel.com</a> · @smooalnakhel</div>`;
 }
 draw();
 fetch('../assets/client-logo-cc.svg').then(r=>r.text()).then(s=>lg.innerHTML=s);
