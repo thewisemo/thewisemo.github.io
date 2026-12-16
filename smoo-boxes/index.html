@@ -405,8 +405,8 @@ async function buildBox(opt,col){
   // rope handles (two loops, front and back edge of the top)
   for(const z of [D/2-1.1,-D/2+1.1]){
     const pts=[[-4.6,H-.1,z],[-4.9,H+3.5,z*.8],[-2.8,H+10,z*.35],[0,H+11.2,0],[2.8,H+10,-z*.35*-1],[4.9,H+3.5,z*.8],[4.6,H-.1,z]].map(p=>new THREE.Vector3(...p));
-    const r=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.28,10),ROPE);r.castShadow=true;g.add(r);
-    for(const x of [-4.6,4.6]){const e=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,8,20),EYE);e.rotation.x=Math.PI/2;e.position.set(x,H+.01,z);g.add(e);}
+    const r=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.17,10),ROPE);r.castShadow=true;g.add(r);
+    for(const x of [-4.6,4.6]){const e=new THREE.Mesh(new THREE.TorusGeometry(.3,.08,8,20),EYE);e.rotation.x=Math.PI/2;e.position.set(x,H+.01,z);g.add(e);}
   }
   // inner drawer, same colour as the carrier, shrink-wrapped
   const dw=new THREE.Group();
@@ -494,10 +494,10 @@ function setBase(on){rot.tf=on?1:0;document.body.classList.toggle('base',on);$('
 function updSub(){const opt=OPTIONS[state.opt],col=opt.colors[state.col];$('t-sub').textContent=rot.tf?'القاعدة · تصميم واحد لكل الرينج · ملصق المنتج + الباركود + كود القيم الغذائية':opt.sub+' · '+col.n;}
 $('b-base').onclick=()=>{const on=!rot.tf;if(on){if(state.range)toggleRange();if(hero&&hero.userData.target)$('b-drawer').click();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;}setBase(on);view(on?'base':'hero');};
 $('b-spin').onclick=()=>{state.spin=!state.spin;$('b-spin').classList.toggle('on',state.spin);};
-$('r-left').onclick=()=>{rot.ty-=Math.PI/4;};$('r-right').onclick=()=>{rot.ty+=Math.PI/4;};
+$('r-left').onclick=()=>{rot.ty+=Math.PI/4;};$('r-right').onclick=()=>{rot.ty-=Math.PI/4;};
 {let drag=null;const pts=new Map();
  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,1);if(pts.size==1){drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);}else drag=null;});
- cv.addEventListener('pointermove',e=>{if(!drag||pts.size>1)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rot.ty+=dx*0.01;rot.tp=Math.max(-.3,Math.min(.45,rot.tp+dy*0.005));if(state.spin){state.spin=false;$('b-spin').classList.remove('on');}});
+ cv.addEventListener('pointermove',e=>{if(!drag||pts.size>1)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rot.ty-=dx*0.01;rot.tp=Math.max(-.3,Math.min(.45,rot.tp+dy*0.005));if(state.spin){state.spin=false;$('b-spin').classList.remove('on');}});
  const up=e=>{pts.delete(e.pointerId);drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
 $('b-front').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('front');};
 $('b-34').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('hero');};
