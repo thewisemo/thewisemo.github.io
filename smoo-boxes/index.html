@@ -165,13 +165,13 @@ import {RoomEnvironment} from './lib/RoomEnvironment.js';
 /* ---------- data ---------- */
 const GOLD='#E3C27A', PAPER='#FBFAF6';
 const OPTIONS=[
- {id:1,short:'سعف',name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج · حبرين',plates:['o1_base.webp','o1_gold.webp'],
+ {id:1,short:'سعف',name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: لون المنتج + ذهبي',
   colors:[['شوكولاتة','#3B2519'],['عنابي','#5E1A26'],['حساوي','#24392E'],['كحلي','#1E2A44'],['برقوقي','#40223A'],['فحمي','#262423']].map(([n,c])=>({n,c,inks:[c,GOLD],body:c}))},
- {id:2,short:'خوص',name:'الخيار الثاني · خوص',sub:'نسيج الخوص مع شريط السفيفة · ثلاث أحبار',plates:['o2_base.webp','o2_dark.webp','o2_gold.webp'],
+ {id:2,short:'خوص',name:'الخيار الثاني · خوص',sub:'نسيج الخوص مع شريط السفيفة',plates:['o2_base.webp','o2_dark.webp','o2_gold.webp'],
   inks:'3 أحبار سبوت: لون المنتج + درجة أغمق + ذهبي',
   colors:[['أخضر','#2E5E49','#2A4739'],['عنابي','#7A2A36','#511A24'],['كحلي','#2D4467','#1C2B45'],['بني','#6A4530','#40281B'],['فيروزي','#24615F','#163F3E'],['بنفسجي','#5A3555','#391F37']].map(([n,c,d])=>({n,c,inks:[c,d,GOLD],body:c}))},
- {id:3,short:'نقش',name:'الخيار الثالث · نقش',sub:'نخلة بأسلوب نقش العملات · حبر واحد على ورق أبيض',plates:['o3_ink.png'],
+ {id:3,short:'نقش',name:'الخيار الثالث · نقش',sub:'نخلة مرسومة بأسلوب نقش العملات',plates:['o3_ink.png'],
   inks:'حبر سبوت واحد على كرتون أبيض',
   colors:[['عنابي','#7A1F2E'],['أخضر','#2B4A3A'],['كحلي','#1F2E52'],['بني','#4A2C21'],['فيروزي','#1B5653'],['ذهبي داكن','#8E6420']].map(([n,c])=>({n,c,inks:[c],body:c,paper:true}))},
 ];
@@ -292,7 +292,7 @@ async function showHero(){
   hero=g;if(!state.range)stage.add(hero);
   $('t-name').textContent=opt.name;$('t-sub').textContent=opt.sub+' · '+col.n;
   $('cname').innerHTML=`<b>${col.n}</b> <em>${col.c.toUpperCase()}</em>`;
-  $('spec').innerHTML=`<b>الطباعة:</b> ${opt.inks}<br><b>المقاس:</b> 25 × 18.5 × 5.5 سم · الوجهين نفس التصميم<br><b>الداخلي:</b> علبة درج بنفس لون الحامل مغلّفة شرينك شفاف`;
+  $('spec').innerHTML=`<b>المقاس:</b> 25 × 18.5 × 5.5 سم · الوجهين نفس التصميم<br><b>الداخلي:</b> علبة درج بنفس لون الحامل مغلّفة شرينك شفاف`;
 }
 async function showRange(){
   const opt=OPTIONS[state.opt];
