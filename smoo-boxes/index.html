@@ -202,7 +202,7 @@ const W=25,H=18.5,D=5.5,T=.12; // cm
 
 /* ---------- plates -> textures ---------- */
 const plateCache={};
-function loadImg(src){return new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src='plates/'+src;});}
+function loadImg(src){return new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src='plates/'+src+'?v=3';});}
 async function plates(opt,scale=1){
   const k=opt.id+'@'+scale; if(plateCache[k]) return plateCache[k];
   const imgs=await Promise.all(opt.plates.map(loadImg));
@@ -271,7 +271,7 @@ async function baseCanvas(opt,col,variant='A',pi=0){
   const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:GOLD, onInk=opt.id==3?PAPER:col.c, pr=PRODUCTS[pi];
   x.fillStyle=bg;x.fillRect(0,0,Wp,Hp);
   x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(4*S,4*S,Wp-8*S,Hp-8*S);x.lineWidth=1.2;x.strokeRect(5.2*S,5.2*S,Wp-10.4*S,Hp-10.4*S);
-  const lg=await img('assets/client-logo.svg'),qr=await img('assets/qr-nutrition.png');
+  const lg=await img('assets/client-logo.svg?v=3'),qr=await img('assets/qr-nutrition.png?v=3');
   x.direction='rtl';x.textBaseline='alphabetic';
   if(variant=='A'){
     const lh=28*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
