@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سمو النخيل · المكونات والقيم الغذائية</title>
+<link rel="icon" href="../assets/momen-logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#3B2519;--gold:#E3C27A;--wine:#7A1F2E;--cream:#F4ECDA;--paper:#FBF7EE;--muted:#8a7660;--line:rgba(59,37,25,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--cream);color:#2A1A11;min-height:100vh}
+header{background:var(--brown);color:var(--gold);padding:18px 20px 22px;text-align:center;position:relative}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:repeating-linear-gradient(90deg,#C9A45C 0 18px,transparent 18px 24px)}
+header .lg{height:56px;display:inline-block}header .lg svg{height:56px;width:auto}
+header p{font-size:13px;opacity:.85;margin-top:6px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:20px;color:var(--wine);margin-bottom:4px}.per{font-size:12px;color:var(--muted);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:start}
+td:last-child,th:last-child{text-align:end;white-space:nowrap}
+tr.sub td:first-child{padding-inline-start:18px;color:var(--muted)}
+thead th{border-bottom:3px solid #2A1A11;font-size:12px;color:var(--muted)}
+h3{font-size:14px;margin:16px 0 4px}.txt{font-size:14px;line-height:1.8;color:#4a3a2e}
+.note{margin-top:14px;font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:10px}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<header><span class="lg" id="lg"></span><p>المكونات والقيم الغذائية</p></header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="card"></div>
+  <footer>سمو النخيل</footer>
+</div>
+<script>
+// Values are placeholders until the lab analysis is supplied by the client.
+const ROWS=[['الطاقة','kcal'],['الدهون الكلية','g'],['الدهون المشبعة','g',1],['الدهون المتحولة','g',1],['الكوليسترول','mg'],['الصوديوم','mg'],['الكربوهيدرات الكلية','g'],['الألياف الغذائية','g',1],['السكريات الكلية','g',1],['السكريات المضافة','g',1],['البروتين','g']];
+const P=[
+ {n:'رهايف خفايف'},{n:'كوكيز شوكولاته'},{n:'كوكيز حساوي'},{n:'تمرية بطحينة'},{n:'معمول تمر'}
+];
+let cur=Math.max(0,Math.min(P.length-1,(+new URLSearchParams(location.search).get('p')||1)-1));
+function draw(){
+  tabs.innerHTML='';P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.className=i==cur?'on':'';b.onclick=()=>{cur=i;history.replaceState(null,'','?p='+(i+1));draw();};tabs.append(b);});
+  const p=P[cur];
+  card.innerHTML=`<h2>${p.n}</h2><div class="per">حجم الحصة: ـــ جم · عدد الحصص في العبوة: ـــ</div>
+  <table><thead><tr><th>العنصر</th><th>لكل 100 جم</th><th>لكل حصة</th></tr></thead><tbody>
+  ${ROWS.map(r=>`<tr class="${r[2]?'sub':''}"><td>${r[0]}</td><td>ـــ ${r[1]}</td><td>ـــ ${r[1]}</td></tr>`).join('')}
+  </tbody></table>
+  <h3>المكونات</h3><div class="txt">ـــ</div>
+  <h3>مسببات الحساسية</h3><div class="txt">ـــ</div>
+  <div class="note">القيم هتتضاف بعد التحليل المعملي للمنتج.</div>`;
+}
+draw();
+fetch('../assets/client-logo-cc.svg').then(r=>r.text()).then(s=>lg.innerHTML=s);
+</script>
+</body>
+</html>

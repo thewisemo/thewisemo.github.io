@@ -25,7 +25,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* header : option-1 identity (brown + gold) */
 header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 22px;background:var(--brown);color:var(--gold2);position:relative;z-index:3}
 header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 24px)}
-header .logo{width:34px;height:36px;color:var(--gold2)}
+header .logo{width:62px;height:38px;color:var(--gold2);display:block}
+header .logo svg{display:block}
+header .vr{width:1px;height:30px;background:rgba(227,194,122,.35)}
 header h1{font-size:17px;font-weight:600;letter-spacing:.2px}
 header h1 small{display:block;font-size:11px;font-weight:400;color:#cdb58a;opacity:.85}
 header .sp{flex:1}
@@ -73,7 +75,9 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 .title h2{font-size:26px;font-weight:700;color:var(--wine);line-height:1.2}
 .title p{font-size:13px;color:var(--muted)}
 .flat #cv,.flat .hud,.flat .acts{display:none}
-#flatimg{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:auto;height:auto;max-width:84%;max-height:calc(100% - 210px);box-shadow:0 30px 60px rgba(59,37,25,.25);border-radius:4px}
+#flatwrap{position:absolute;top:130px;bottom:30px;left:50%;transform:translateX(-50%);width:84%;display:flex;flex-direction:column;align-items:center;gap:14px}
+#flatwrap canvas{min-height:0;max-width:100%;width:auto;height:auto;box-shadow:0 30px 60px rgba(59,37,25,.25);border-radius:4px}
+#flatwrap .fi{max-height:72%}#flatwrap .fb{max-height:20%}
 .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(42,26,17,.82);color:#f3e3bd;padding:16px 20px;border-radius:18px;text-align:center;pointer-events:none;transition:opacity .4s;z-index:4}
 .hint svg{width:46px;height:46px;animation:sw 1.6s ease-in-out infinite}
 .hint b{font-size:15px}.hint span{font-size:12px;opacity:.8}
@@ -87,7 +91,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 @media (max-width:860px){
   body{overflow:hidden}
   .app{grid-template-columns:1fr;grid-template-rows:52px minmax(0,1fr) auto;height:100dvh}
-  header{padding:0 12px;gap:10px} header .pill{display:none} header h1{font-size:15px} header .logo{width:28px;height:30px} header .me img{height:20px}
+  header{padding:0 12px;gap:10px} header .pill{display:none} header h1{font-size:15px} header .logo{width:48px;height:30px} header .me img{height:20px}
   main{grid-column:1;grid-row:2}
   aside{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;overflow:visible;box-shadow:0 -8px 24px rgba(59,37,25,.10)}
   .lbl{display:none}
@@ -98,7 +102,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
   .chips{grid-template-columns:repeat(6,1fr);justify-items:center}
   .chip{width:34px;height:34px}
   .cname{display:none}
-  .acts{grid-template-columns:repeat(4,1fr);gap:6px}
+  .acts{grid-template-columns:repeat(5,1fr);gap:5px}
   .btn{flex-direction:column;gap:3px;font-size:11px;padding:8px 2px;border-radius:10px}
   .btn.wide{grid-column:auto}
   .btn .long{display:none}.btn .short{display:inline}
@@ -107,7 +111,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
   footer{padding-top:8px;font-size:11px}footer br{display:none}footer .sig img{height:18px}footer .mm{font-size:12px}
   .hud{bottom:10px}.hud .tag{display:none}.hint{display:flex}
   .title{top:10px;inset-inline-start:14px}.title h2{font-size:18px}.title p{font-size:11px}
-  #flatimg{top:70px;max-height:calc(100% - 90px)}
+  #flatwrap{top:64px;bottom:14px;width:92%}
 }
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
@@ -116,7 +120,8 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 <div class="app">
   <header>
     <span class="logo" id="hlogo"></span>
-    <h1>سمو النخيل<small>معاينة علب الهدايا · ثلاثي الأبعاد</small></h1>
+    <span class="vr"></span>
+    <h1>معاينة علب الهدايا<small>ثلاثي الأبعاد · 3 خيارات × 6 ألوان</small></h1>
     <span class="sp"></span>
     <span class="pill">250 × 185 × 55 مم · حامل بحبل + درج داخلي</span>
   </header>
@@ -147,6 +152,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
         <button class="btn" id="b-spin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>دوران تلقائي</button>
         <button class="btn" id="b-front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M12 10v4"/></svg>أمامي</button>
         <button class="btn" id="b-34">زاوية ¾</button>
+        <button class="btn wide" id="b-base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 13h2M10 13h1M13 13h1M16 13h2M12 3v4M9 5l3 3 3-3"/></svg><span class="long">اقلب العلبة · القاعدة والباركود</span><span class="short">القاعدة</span></button>
       </div>
     </section>
     <div class="spec" id="spec"></div>
@@ -206,6 +212,45 @@ async function faceTex(opt,col){
   return texCache[k]=t;
 }
 
+/* ---------- base (bottom panel 250×55 mm): one design for the whole range ---------- */
+const imgCache={};function img(src){return imgCache[src]||(imgCache[src]=new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src;}));}
+function tint(im,w,h,color){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,w,h);return c;}
+const FONT='"IBM Plex Sans Arabic"';
+async function baseCanvas(opt,col){
+  await Promise.all(['700 40px','500 30px','400 24px'].map(f=>document.fonts.load(f+' '+FONT,'سمو')));
+  const S=8,Wp=250*S,Hp=55*S,c=document.createElement('canvas');c.width=Wp;c.height=Hp;const x=c.getContext('2d');
+  const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:GOLD, onInk=opt.id==3?PAPER:col.c;
+  x.fillStyle=bg;x.fillRect(0,0,Wp,Hp);
+  x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(4*S,4*S,Wp-8*S,Hp-8*S);x.lineWidth=1.2;x.strokeRect(5.2*S,5.2*S,Wp-10.4*S,Hp-10.4*S);
+  // logo (client lockup, no "basma")
+  const lg=await img('assets/client-logo.svg');const lh=30*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
+  x.fillStyle=ink;x.fillRect(Wp-11*S-lw-7*S,14*S,1.5,Hp-28*S);
+  // brand info
+  x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';x.fillStyle=ink;let tx=Wp-11*S-lw-13*S;
+  x.font='700 '+4.6*S+'px '+FONT;x.fillText('سمو النخيل · حلويات التمر',tx,16*S);
+  x.font='400 '+2.9*S+'px '+FONT;
+  ['يُحفظ في مكان بارد وجاف بعيداً عن الشمس','المكونات والقيم الغذائية: امسح الكود','الصانع · العنوان · السجل التجاري: ــــــــــ','خدمة العملاء · حسابات التواصل: ــــــــــ'].forEach((t,i)=>x.fillText(t,tx,23.5*S+i*5.6*S));
+  // QR on a solid ink square, modules knocked out to the board colour (dark-on-light, scans reliably)
+  const qr=await img('assets/qr-nutrition.png');const qs=28*S,qx=88*S,qy=(Hp-qs)/2-2.5*S;
+  x.fillStyle=ink;x.fillRect(qx-2.2*S,qy-2.2*S,qs+4.4*S,qs+4.4*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
+  x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.6*S+'px '+FONT;x.fillText('القيم الغذائية',qx+qs/2,qy+qs+6.2*S);
+  // sticker zone: product name, weight, barcode, dates, nutrition table (per product)
+  const zx=10*S,zy=9*S,zw=70*S,zh=Hp-18*S;
+  x.setLineDash([2*S,1.4*S]);x.strokeStyle=ink;x.lineWidth=2.4;x.beginPath();x.roundRect(zx,zy,zw,zh,2.5*S);x.stroke();x.setLineDash([]);
+  const lx=zx+2.5*S,ly=zy+2.5*S,lw2=zw-5*S,lh2=zh-5*S;x.fillStyle='#fff';x.beginPath();x.roundRect(lx,ly,lw2,lh2,1.5*S);x.fill();
+  x.fillStyle='#1a1a1a';x.textAlign='right';x.font='700 '+3.6*S+'px '+FONT;x.fillText('اسم المنتج',lx+lw2-3*S,ly+6.5*S);
+  x.font='400 '+2.3*S+'px '+FONT;['الوزن الصافي: ـــ جم','الإنتاج / الانتهاء: ـــ','المكونات + جدول القيم'].forEach((t,i)=>x.fillText(t,lx+lw2-3*S,ly+11.5*S+i*4*S));
+  // sample barcode
+  let bx=lx+3*S;const by=ly+4*S,bh=17*S;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  x.fillStyle='#1a1a1a';x.fillRect(bx,by,2,bh+2*S);bx+=5;while(bx<lx+31*S){const w=1+Math.floor(rnd()*3)*2;x.fillRect(bx,by,w,bh);bx+=w+2+Math.floor(rnd()*3)*2;}
+  x.direction='ltr';x.textAlign='center';x.font='400 '+2.2*S+'px '+FONT;x.fillText('6 28xxxx xxxxxx',lx+17*S,by+bh+3.2*S);
+  x.direction='rtl';x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.4*S+'px '+FONT;x.fillText('ملصق المنتج',zx+zw/2,zy+zh+3.4*S);
+  return c;
+}
+const baseCache={};
+async function baseTex(opt,col){const k=opt.id+col.c;if(baseCache[k])return baseCache[k];const t=new THREE.CanvasTexture(await baseCanvas(opt,col));
+  t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return baseCache[k]=t;}
+
 /* ---------- renderer / scene ---------- */
 const cv=document.getElementById('cv');
 let renderer=null;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){console.warn('WebGL unavailable',e);}
@@ -217,7 +262,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 if(!FLAT){scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.45;}
 const stage=new THREE.Group();scene.add(stage);
-const rot={yaw:0,pitch:0,ty:0,tp:0};
+const rot={yaw:0,pitch:0,ty:0,tp:0,flip:0,tf:0};stage.rotation.order='YXZ';
 const camera=new THREE.PerspectiveCamera(30,1,.5,800);
 const controls=new OrbitControls(camera,cv);controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=25;controls.maxDistance=260;controls.maxPolarAngle=Math.PI*.49;controls.target.set(0,H*.55,0);controls.enableRotate=false;controls.enablePan=false;controls.touches={ONE:null,TWO:THREE.TOUCH.DOLLY_PAN};
 const sun=new THREE.DirectionalLight(0xfff4e2,1.15);sun.position.set(-30,60,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
@@ -247,12 +292,13 @@ async function buildBox(opt,col){
   const outer=new THREE.MeshStandardMaterial({color:opt.id==3?PAPER:col.body,roughness:.88});
   const inner=new THREE.MeshStandardMaterial({color:col.body,roughness:.8});
   const faceM=new THREE.MeshStandardMaterial({map:face,roughness:.9});
+  const baseM=new THREE.MeshStandardMaterial({map:await baseTex(opt,col),roughness:.9});
   // sleeve: front/back carry the artwork, top/bottom plain; ends open (drawer slides out)
   // BoxGeometry material order: +x,-x,+y,-y,+z,-z
   const front=panel(W,H,T,[outer,outer,outer,outer,faceM,inner]);front.position.set(0,H/2,D/2-T/2);
   const back=panel(W,H,T,[outer,outer,outer,outer,inner,faceM]);back.position.set(0,H/2,-D/2+T/2);
   const top=panel(W,T,D-2*T,[outer,outer,outer,inner,outer,outer]);top.position.set(0,H-T/2,0);
-  const bot=panel(W,T,D-2*T,[outer,outer,inner,outer,outer,outer]);bot.position.set(0,T/2,0);
+  const bot=panel(W,T,D,[outer,outer,inner,baseM,outer,outer]);bot.position.set(0,T/2,0);
   g.add(front,back,top,bot);
   // rope handles (two loops, front and back edge of the top)
   for(const z of [D/2-1.1,-D/2+1.1]){
@@ -277,7 +323,7 @@ const state={opt:0,col:0,range:false,spin:false};
 let hero=null,rangeG=null;
 const $=id=>document.getElementById(id);
 function setCam(pos,tgt,instant){camAnim={p:new THREE.Vector3(...pos),t:new THREE.Vector3(...tgt),k:instant?1:0};}
-const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]}};
+const VIEWS={hero:{w:30,h:33,c:[0,15,0],d:[-.52,.36,.78]},front:{w:30,h:33,c:[0,15,0],d:[0,.06,1]},drawer:{w:46,h:33,c:[8,14,0],d:[-.3,.42,.86]},range:{w:100,h:62,c:[0,14,-12],d:[-.18,.55,.82]},base:{w:31,h:10,c:[0,D/2+.3,0],d:[0,.34,1]}};
 let curView='hero';
 function view(name,instant){curView=name;const v=VIEWS[name];const vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*camera.aspect);
   const dist=Math.max((v.h/2)/Math.tan(vf/2),(v.w/2)/Math.tan(hf/2))*(camera.aspect<1?1.0:1.3);const d=new THREE.Vector3(...v.d).normalize();
@@ -286,11 +332,11 @@ let camAnim=null;
 
 async function showHero(){
   const opt=OPTIONS[state.opt],col=opt.colors[state.col];
-  if(FLAT){const p=await plates(opt,.5);const c=compose(p,col.inks);c.id='flatimg';document.getElementById('flatimg')?.remove();document.querySelector('main').append(c);}
+  if(FLAT){const p=await plates(opt,.5);const c=compose(p,col.inks);c.className='fi';const b=await baseCanvas(opt,col);b.className='fb';document.getElementById('flatwrap')?.remove();const w=document.createElement('div');w.id='flatwrap';w.append(c,b);document.querySelector('main').append(w);}
   const g=await buildBox(opt,col);
   if(hero){const o=hero.userData.open;g.userData.open=o;g.userData.target=hero.userData.target;stage.remove(hero);}
   hero=g;if(!state.range)stage.add(hero);
-  $('t-name').textContent=opt.name;$('t-sub').textContent=opt.sub+' · '+col.n;
+  $('t-name').textContent=opt.name;updSub();
   $('cname').innerHTML=`<b>${col.n}</b> <em>${col.c.toUpperCase()}</em>`;
   $('spec').innerHTML=`<b>المقاس:</b> 25 × 18.5 × 5.5 سم · الوجهين نفس التصميم<br><b>الداخلي:</b> علبة درج بنفس لون الحامل مغلّفة شرينك شفاف`;
 }
@@ -324,21 +370,24 @@ async function refresh(keepCam){
   if(state.range){await showRange();}
   else if(!keepCam) view('hero');
 }
-$('b-drawer').onclick=()=>{if(!hero)return;if(state.range)toggleRange();hero.userData.target=hero.userData.target?0:1;$('b-drawer').classList.toggle('on',!!hero.userData.target);
+$('b-drawer').onclick=()=>{if(!hero)return;if(rot.tf)setBase(false);if(state.range)toggleRange();hero.userData.target=hero.userData.target?0:1;$('b-drawer').classList.toggle('on',!!hero.userData.target);
   $('b-drawer').querySelector('.long').textContent=hero.userData.target?'أرجِع العلبة الداخلية':'اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent=hero.userData.target?'اقفل الدرج':'افتح الدرج';
   view(hero.userData.target?'drawer':'hero');};
-function toggleRange(){state.range=!state.range;if(hero&&hero.userData.target){hero.userData.target=0;$('b-drawer').classList.remove('on');$('b-drawer').querySelector('.long').textContent='اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent='افتح الدرج';}$('b-range').classList.toggle('on',state.range);
+function toggleRange(){state.range=!state.range;if(rot.tf)setBase(false);if(hero&&hero.userData.target){hero.userData.target=0;$('b-drawer').classList.remove('on');$('b-drawer').querySelector('.long').textContent='اسحب العلبة الداخلية';$('b-drawer').querySelector('.short').textContent='افتح الدرج';}$('b-range').classList.toggle('on',state.range);
   rot.ty=0;rot.tp=0;if(state.range){stage.remove(hero);showRange().then(()=>{stage.add(rangeG);});view('range');}
   else{if(rangeG)stage.remove(rangeG);stage.add(hero);view('hero');}}
 $('b-range').onclick=toggleRange;
+function setBase(on){rot.tf=on?1:0;$('b-base').classList.toggle('on',on);$('t-sub').dataset.base=on?1:'';updSub();}
+function updSub(){const opt=OPTIONS[state.opt],col=opt.colors[state.col];$('t-sub').textContent=rot.tf?'القاعدة · تصميم واحد لكل الرينج · ملصق المنتج + الباركود + كود القيم الغذائية':opt.sub+' · '+col.n;}
+$('b-base').onclick=()=>{const on=!rot.tf;if(on){if(state.range)toggleRange();if(hero&&hero.userData.target)$('b-drawer').click();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;}setBase(on);view(on?'base':'hero');};
 $('b-spin').onclick=()=>{state.spin=!state.spin;$('b-spin').classList.toggle('on',state.spin);};
 $('r-left').onclick=()=>{rot.ty-=Math.PI/4;};$('r-right').onclick=()=>{rot.ty+=Math.PI/4;};
 {let drag=null;const pts=new Map();
  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,1);if(pts.size==1){drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);}else drag=null;});
  cv.addEventListener('pointermove',e=>{if(!drag||pts.size>1)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rot.ty+=dx*0.01;rot.tp=Math.max(-.3,Math.min(.45,rot.tp+dy*0.005));if(state.spin){state.spin=false;$('b-spin').classList.remove('on');}});
  const up=e=>{pts.delete(e.pointerId);drag=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
-$('b-front').onclick=()=>{if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('front');};
-$('b-34').onclick=()=>{if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('hero');};
+$('b-front').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('front');};
+$('b-34').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('hero');};
 
 /* ---------- loop ---------- */
 function resize(){const r=cv.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();if(!camAnim)view(curView,true);}
@@ -348,10 +397,10 @@ const clock=new THREE.Clock();
 function tick(){const dt=Math.min(clock.getDelta(),.05);
   for(const g of [hero,...(rangeG?rangeG.children:[])]){if(!g)continue;const u=g.userData;u.open+=(u.target-u.open)*Math.min(1,dt*5);u.drawer.position.x=u.open*W*.62;}
   if(state.spin)rot.ty+=dt*.6;
-  const kk=Math.min(1,dt*8);rot.yaw+=(rot.ty-rot.yaw)*kk;rot.pitch+=(rot.tp-rot.pitch)*kk;stage.rotation.y=rot.yaw;stage.rotation.x=rot.pitch*0.5;
+  const kk=Math.min(1,dt*8);rot.yaw+=(rot.ty-rot.yaw)*kk;rot.pitch+=(rot.tp-rot.pitch)*kk;rot.flip+=(rot.tf-rot.flip)*Math.min(1,dt*4);stage.rotation.y=rot.yaw;stage.rotation.x=rot.pitch*0.5-rot.flip*Math.PI/2;stage.position.set(0,rot.flip*D/2,rot.flip*H/2);
   if(camAnim){const k=camAnim.k>=1?1:Math.min(1,dt*3.2);camera.position.lerp(camAnim.p,k);controls.target.lerp(camAnim.t,k);if(camera.position.distanceTo(camAnim.p)<.05)camAnim=null;}
   controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);}
-fetch('assets/smoo-logo.svg').then(r=>r.text()).then(s=>{$('hlogo').innerHTML=s.replace('<svg','<svg width="100%" height="100%"');});
+fetch('assets/client-logo-cc.svg').then(r=>r.text()).then(s=>{$('hlogo').innerHTML=s.replace('<svg','<svg width="100%" height="100%"');});
 resize();renderOpts();renderChips();
 view('hero',true);
 await refresh();
