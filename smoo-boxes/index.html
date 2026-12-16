@@ -456,8 +456,8 @@ $('b-front').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Mat
 $('b-34').onclick=()=>{setBase(false);if(state.range)toggleRange();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;view('hero');};
 
 /* ---------- loop ---------- */
-function resize(){const r=cv.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();if(!camAnim)view(curView,true);}
-addEventListener('resize',resize);
+function resize(){const r=cv.parentElement.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();if(!camAnim)view(curView,true);}
+addEventListener('resize',resize);new ResizeObserver(()=>resize()).observe(cv.parentElement);document.fonts.ready.then(resize);
 const hideHint=()=>{$('hint').classList.add('off');};cv.addEventListener('pointerdown',hideHint,{once:true});setTimeout(hideHint,7000);
 const clock=new THREE.Clock();
 function tick(){const dt=Math.min(clock.getDelta(),.05);
