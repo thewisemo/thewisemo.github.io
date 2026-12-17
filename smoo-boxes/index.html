@@ -195,7 +195,7 @@ import {RoomEnvironment} from './lib/RoomEnvironment.js';
 
 /* ---------- chosen option download (set once the client picks) ----------
    CHOSEN = {opt:N, file:'download/<zip>', label:'...'} or an array of those -> button shows only on those options (4 = سعف فاتح درجة غامقة, 5 = سعف فاتح ذهبي غامق) */
-const CHOSEN=null;
+const CHOSEN=[{opt:4,file:'download/Smoo_Sa3af_DeepTone_print.zip',label:'تحميل ملفات الطباعة'}];
 function updDL(){const a=$('dl');const C=Array.isArray(CHOSEN)?CHOSEN.find(c=>c.opt===OPTIONS[state.opt].id):(CHOSEN&&CHOSEN.opt===OPTIONS[state.opt].id?CHOSEN:null);if(!C){a.hidden=true;return;}const CH=C;
   a.href=CH.file;a.hidden=false;$('dl-t').textContent=CH.label||'تحميل ملفات الطباعة';}
 /* ---------- data ---------- */
