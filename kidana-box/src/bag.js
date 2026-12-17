@@ -63,6 +63,11 @@ export function surf(u, h, open, raw = false) {
   return { x, y, z, nx, nz };
 }
 
+export const BED = 31.2, fit = (t) => ({ x: mix(.56, 1, t), y: mix(.76, 1, t), z: mix(.56, 1, t) });   // the bed shrinks with the neck so nothing can cross the cloth
+export function pellets(q) {
+  let s = 11; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [], r0 = q ? .3 : .37, n = q ? 3000 : 1700, a = 10.5, b = 4.2;
+  for (let i = 0; i < n; i++) { const t = R() * 6.2832, d = Math.sqrt(R()), x = Math.cos(t) * d * a, z = Math.sin(t) * d * b, y = BED - R() * 1.5 - .7 * d * d + .35 * Math.sin(x * .9) * Math.cos(z * 1.3), r = r0 * (.82 + R() * .36); out.push({ x, y, z, r, k: R() }); } return out;
+}
 function sheet(U, V) {
   const idx = []; for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) { const a = j * (U + 1) + i, b = a + 1, c = a + U + 1, d = c + 1; idx.push(a, b, d, a, d, c); } return idx;
 }
@@ -110,13 +115,12 @@ export function buildBag(tex, q) {
     for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .05 + .02 * (i % 5), q = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V3(Math.cos(a) * r, -.35, Math.sin(a) * r), V3(Math.cos(a) * .16, -.8, Math.sin(a) * .13), V3(Math.cos(a) * .34, -1.3 - .06 * (i % 4), Math.sin(a) * .16)), 6, .034, 5), rope); q.castShadow = true; g.add(q); }
     group.add(g); knots.push({ g, a: ends[0][0], b: ends[0][1] });
   }
-  // ---- shredded kraft filling, only seen when the mouth opens
-  const F = q ? 620 : 340, sg = new THREE.PlaneGeometry(4.2, .3, 22, 1), sp = sg.attributes.position; for (let i = 0; i < sp.count; i++) { const x = sp.getX(i); sp.setZ(i, Math.abs(((x * 2.2 + 50) % 1) - .5) * .5); sp.setY(i, sp.getY(i) + .25 * Math.sin(x * 1.1)); } sg.computeVertexNormals();
-  const fill = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, side: THREE.DoubleSide }), F), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), cA = new THREE.Color('#d9b98a'), cB = new THREE.Color('#b98f5c'), cc = new THREE.Color(); let s = 11; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < F; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * .8, y = 25.5 + R() * 4 - r * 1.5; E.set(R() * 1.6 - .8 - 1.2, R() * 6.28, R() * 1.4 - .7); Q.setFromEuler(E); M.compose(V3(Math.cos(a) * r * 10.4, y, Math.sin(a) * r * 3.9), Q, V3(.8 + R() * .3, 1, 1)); fill.setMatrixAt(i, M); fill.setColorAt(i, cc.copy(cA).lerp(cB, R())); }
-  fill.receiveShadow = true; group.add(fill);
+  // ---- foam pellets: the calendar sits buried in them and comes up through the bed
+  const pel = pellets(q), bed = new THREE.Group(), geoP = new THREE.IcosahedronGeometry(1, q ? 2 : 1), matP = new THREE.MeshStandardMaterial({ color: '#fff', roughness: .85 }), M = new THREE.Matrix4(), cc = new THREE.Color();
+  const inst = (list) => { const o = new THREE.InstancedMesh(geoP, matP, list.length); list.forEach((p, i) => { M.makeScale(p.r, p.r, p.r).setPosition(p.x, p.y, p.z); o.setMatrixAt(i, M); o.setColorAt(i, cc.setHSL(.1, .32, .9 + p.k * .07)); }); o.receiveShadow = true; o.frustumCulled = false; bed.add(o); return o; };
+  inst(pel); group.add(bed);
 
-  const set = (t) => { for (const o of morph) o.morphTargetInfluences[0] = t; for (const k of knots) k.g.position.lerpVectors(k.a, k.b, t).add(V3(0, -.25, .02)); fill.visible = t > .04; };
+  const set = (t) => { for (const o of morph) o.morphTargetInfluences[0] = t; for (const k of knots) k.g.position.lerpVectors(k.a, k.b, t).add(V3(0, -.25, .02)); bed.visible = t > .04; const f = fit(t); bed.scale.set(f.x, f.y, f.z); };
   for (const o of morph) o.updateMorphTargets(); set(0);
   return { group, set };
 }

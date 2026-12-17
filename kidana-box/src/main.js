@@ -32,7 +32,7 @@ const contact = (w, d, o) => { const c = document.createElement('canvas'); c.wid
 
 // ---------------------------------------------------------------- textures
 const tl = new THREE.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy(); let done = 0, need = 0;
-const T = (u, srgb = true, rep) => new Promise((r) => { need++; tl.load('tex/' + u + '?v=2', (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } done++; $('#bar').style.transform = `scaleX(${done / need})`; r(t); }, undefined, () => { done++; r(null); }); });
+const T = (u, srgb = true, rep) => new Promise((r) => { need++; tl.load('tex/' + u + '?v=3', (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } done++; $('#bar').style.transform = `scaleX(${done / need})`; r(t); }, undefined, () => { done++; r(null); }); });
 function ropeTex() { // two-ply braid, drawn once
   const W = 128, H = 64, c = document.createElement('canvas'), n = document.createElement('canvas'); c.width = n.width = W; c.height = n.height = H; const x = c.getContext('2d'), y = n.getContext('2d'), a = x.createImageData(W, H), b = y.createImageData(W, H), h = (i, j) => { const u = i / W, v = j / H, p = Math.abs(Math.sin(Math.PI * (4 * u + 2 * v))), q = Math.abs(Math.sin(Math.PI * (4 * u - 2 * v))); return Math.max(p * (Math.floor(4 * u - 2 * v) & 1 ? 1 : .7), q * (Math.floor(4 * u + 2 * v) & 1 ? .7 : 1)); };
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = (j * W + i) * 4, v = h(i, j), dx = h(i + 1, j) - h(i - 1, j), dy = h(i, j + 1) - h(i, j - 1), s = .62 + .38 * v; a.data.set([240 * s, 224 * s, 194 * s, 255], k); b.data.set([128 - dx * 150, 128 + dy * 150, 235, 255], k); }
@@ -63,8 +63,8 @@ const flips = cal => cal.leaves.forEach((l) => cal.layout(l, clamp(S.flip - l.i)
 
 async function openBag() {
   if (S.busy) return; S.busy = true; ui(); const p = spots();
-  camTo([0, 20, 0], fit(p.D0 * 1.18), .1, .42, 1500); await tween(1300, (k) => { S.open = k; place(); });
-  const D1 = fit(p.D0) * 1.42; camTo([0, 30, 0], D1, .05, .2, 1250).then(() => camTo(p.T, fit(p.D), p.az, p.el, 1900)); await tween(3300, (k) => { S.out = k; place(); }, (t) => t);
+  camTo([0, 22, 0], fit(p.D0 * 1.12), .12, .86, 1500); await tween(1300, (k) => { S.open = k; place(); });
+  const D1 = fit(p.D0) * 1.42; camTo([0, 29, 0], D1, .05, .34, 1500).then(() => camTo(p.T, fit(p.D), p.az, p.el, 1900)); await tween(3300, (k) => { S.out = k; place(); }, (t) => t);
   stage.classList.add('out'); await tween(1200, (k) => { S.open = 1 - k; place(); }); S.busy = false; ui();
 }
 async function closeBag() {
@@ -98,7 +98,7 @@ cv.addEventListener('pointerup', (e) => {
 });
 
 // ---------------------------------------------------------------- dimensions: thin lines projected to SVG
-const D = { bag: [[[-13.2, .1, 5], [-13.2, 34.9, 5], 'القماش 39'], [[-11.9, -.2, 6.2], [11.9, -.2, 6.2], 'القماش 27']], cal: [[[-6.7, -.2, 2.8], [6.7, -.2, 2.8], '13.4'], [[7.6, 0, 2], [7.6, 3, 2], '3'], [[7.6, 3, 2], [7.6, 20.2, .3], '17.2'], [[-7, 3.35, 1], [-7, 19.35, 1], '16'], [[-6, 22, .3], [6, 22, .3], '12']] };
+const D = { bag: [[[-13.2, .1, 5], [-13.2, 34.9, 5], 'القماش 39'], [[-11.9, -.2, 6.2], [11.9, -.2, 6.2], 'القماش 27'], [[-10, 2.65, 4.6], [10, 2.65, 4.6], 'الطباعة 20'], [[12.6, 2.65, 4.4], [12.6, 28.6, 4.4], 'الطباعة 28']], cal: [[[-6.7, -.2, 2.8], [6.7, -.2, 2.8], '13.4'], [[7.6, 0, 2], [7.6, 3, 2], '3'], [[7.6, 3, 2], [7.6, 20.2, .3], '17.2'], [[-7, 3.35, 1], [-7, 19.35, 1], '16'], [[-6, 22, .3], [6, 22, .3], '12']] };
 const svg = $('#dims'), dl = []; for (const [w, l] of Object.entries(D)) for (const [a, b, t] of l) { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = '<line/><line/><line/><text dy=".35em"></text>'; g.lastChild.textContent = t; svg.append(g); dl.push({ w, a: new THREE.Vector3(...a), b: new THREE.Vector3(...b), g }); }
 const va = new THREE.Vector3(), vb = new THREE.Vector3();
 function dims(W, H) {
