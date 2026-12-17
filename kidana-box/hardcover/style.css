@@ -12,7 +12,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- header */
 .top{position:absolute;top:0;inset-inline:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);pointer-events:none}
 .top>*{pointer-events:auto}
-.me img{height:24px;width:auto}
+.me img{height:44px;width:auto}
 .ttl{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:.86rem;font-weight:600;letter-spacing:.01em;opacity:.85}
 .ttl i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
 
@@ -113,7 +113,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- footer */
 .foot{display:flex;justify-content:center;padding:70px var(--pad) calc(60px + env(safe-area-inset-bottom))}
-.sig img{width:120px;height:auto;opacity:.9;transition:opacity .2s}
+.sig img{width:130px;height:auto;opacity:.9;transition:opacity .2s}
 .sig:hover img{opacity:1}
 
 /* ---------- responsive */
