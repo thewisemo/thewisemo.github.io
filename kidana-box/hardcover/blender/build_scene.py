@@ -3,7 +3,7 @@ from mathutils import Vector, Matrix
 
 OUT = OUTDIR  # injected
 TEX = os.path.join(OUT, 'tex'); os.makedirs(TEX, exist_ok=True)
-RAW = 'https://raw.githubusercontent.com/thewisemo/thewisemo.github.io/main/kidana-box/tex/'
+RAW = 'https://raw.githubusercontent.com/thewisemo/thewisemo.github.io/main/kidana-box/hardcover/tex/'
 for n in ['lid_top.jpg', 'lid_side_n.jpg', 'lid_side_s.jpg', 'lid_side_w.jpg', 'lid_side_e.jpg', 'acrylic_print.png']:
     p = os.path.join(TEX, n)
     if not os.path.exists(p): urllib.request.urlretrieve(RAW + n, p)

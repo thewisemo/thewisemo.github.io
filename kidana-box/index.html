@@ -4,170 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#120c09">
-<title>علبة كدانة 2027 · هارد كفر وأكريليك</title>
-<meta name="description" content="معاينة ثلاثية الأبعاد لعلبة التقويم السنوي 2027: قاعدة وغطاء هارد كفر، حشوة فلين، ولوح أكريليك واقف على قاعدة بيضا عليها الشعار.">
-<meta property="og:title" content="علبة كدانة 2027 · هارد كفر وأكريليك">
-<meta property="og:description" content="العلبة بتتفتح، والأكريليك يطلع ويقف جواها، والكاميرا تلف حواليها.">
-<meta property="og:image" content="img/og.jpg">
-<link rel="icon" href="img/momen.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Big+Shoulders+Display:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<meta name="theme-color" content="#3a241b">
+<title>تقويم كدانة 2027 · الكيس القماش</title>
+<meta name="description" content="مجسم تفاعلي: الكيس القماش بيتفتح، والتقويم بيطلع ويقف جنبه وتقلب شهوره.">
+<meta property="og:title" content="تقويم كدانة 2027 · الكيس القماش">
+<meta property="og:description" content="افتح الكيس، طلّع التقويم، وقلّب الشهور.">
+<meta property="og:image" content="https://thewisemo.github.io/kidana-box/og.jpg">
+<link rel="icon" href="momen.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:dark;--bg:#3a241b;--ink:#f6ecdf;--soft:#d8c3ab;--gold:#d9ad6c;--line:rgba(246,236,223,.22);--pad:max(20px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.5 Plex,Tahoma,sans-serif;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#stage{position:fixed;inset:0;height:100dvh;overflow:hidden;background:var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+#gl:active{cursor:grabbing}
+#dims{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s;direction:ltr}
+#dims line{stroke:var(--gold);stroke-width:1.2}
+#dims text{fill:#fff;font:600 14px Plex,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#3a241b;stroke-width:7px;stroke-linejoin:round}
+
+.top{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(16px + env(safe-area-inset-top)) var(--pad) 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.me{display:flex;align-items:center;gap:14px;min-height:44px}
+.me img{height:22px;display:block}
+.me span{font-size:.9rem;color:var(--soft);white-space:nowrap}
+.old{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 16px 5px 5px;border-radius:12px;background:rgba(24,13,8,.42);font-size:.88rem;transition:background .2s}
+.old:hover{background:rgba(24,13,8,.7)}
+.old img{width:52px;height:34px;object-fit:cover;border-radius:8px;display:block}
+
+.bar{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 var(--pad) calc(22px + env(safe-area-inset-bottom));pointer-events:none}
+.bar>*{pointer-events:auto}
+#main{justify-self:start;min-height:52px;padding:0 28px;border-radius:14px;background:var(--ink);color:#3a241b;font-weight:600;transition:opacity .3s,transform .15s}
+#main b{font-weight:600}
+#main:active{transform:scale(.97)}
+#main:disabled{opacity:.45;cursor:default}
+#nav{display:flex;align-items:center;gap:6px;opacity:0;translate:0 14px;transition:opacity .5s,translate .5s;visibility:hidden}
+.out #nav{opacity:1;translate:0 0;visibility:visible}
+#nav button{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;transition:background .2s,opacity .2s}
+#nav button:hover:not(:disabled){background:rgba(246,236,223,.12)}
+#nav button:disabled{opacity:.25;cursor:default}
+.who{width:132px;text-align:center;line-height:1.25}
+.who b{display:block;font-weight:600;font-size:1.25rem}
+.who small{display:block;direction:ltr;color:var(--soft);font-size:.82rem;font-variant-numeric:tabular-nums}
+.tools{justify-self:end;display:flex;gap:4px}
+.tools button{min-height:52px;padding:0 14px;border-radius:14px;display:flex;align-items:center;gap:9px;font-size:.92rem;transition:background .2s}
+.tools b{font-weight:400;white-space:nowrap}
+.tools button:hover{background:rgba(246,236,223,.12)}
+.tools button[aria-pressed=true]{background:rgba(217,173,108,.24);color:#fff}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--bg);transition:opacity .9s,visibility 0s .9s}
+.load p{color:var(--soft)}
+.load i{display:block;width:180px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.load i b{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .25s}
+.ready .load{opacity:0;visibility:hidden}
+.no{display:none}
+.nogl .load i,.nogl .wait{display:none}
+.nogl .no{display:block;text-align:center;max-width:34ch}
+.hint{position:absolute;inset-inline:0;bottom:calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:.9rem;pointer-events:none;transition:opacity .5s}
+.touched .hint,.out .hint{opacity:0}
+#stage.fsx .top,#stage:fullscreen .top{opacity:0;pointer-events:none}
+#stage.fsx .top *,#stage:fullscreen .top *{pointer-events:none}
+
+@media (max-width:960px) and (max-aspect-ratio:1/1){
+  .bar{grid-template-columns:auto 1fr;gap:10px 8px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  #nav{grid-area:1/1/2/3;justify-self:center}
+  #main{grid-row:2}.tools{grid-row:2}
+  #main{padding:0 20px}
+  .tools{gap:0}
+  .tools button{padding:0 10px}
+  .me span{display:none}
+  .hint{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media (max-width:420px),(max-width:960px) and (min-aspect-ratio:1/1){.tools button{width:48px;justify-content:center;padding:0}.tools b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.me span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
 </head>
 <body>
+<main id="stage">
+  <canvas id="gl" aria-label="مجسم الكيس والتقويم. اسحب للف، واضغط على الكيس يتفتح، وعلى التقويم يتقلب"></canvas>
+  <svg id="dims" aria-hidden="true"></svg>
 
-<header class="top">
-  <a class="me" href="https://thewisemo.github.io/" aria-label="مؤمن الرفاعي"><img src="img/momen.svg" alt="" width="62" height="25"></a>
-  <span class="ttl">كدانة <i></i> التقويم السنوي 2027م</span>
-</header>
+  <header class="top">
+    <a class="me" href="https://thewisemo.github.io/" aria-label="مؤمن الرفاعي"><img src="momen.svg" alt="" width="55" height="22"><span>تقويم كدانة 2027</span></a>
+    <a class="old" href="hardcover/"><span>العلبة الهاردكفر</span><img src="hardcover/img/hero_closed.webp" alt=""></a>
+  </header>
 
-<main>
-  <!-- ===================== the film ===================== -->
-  <section class="film" id="film">
-    <div class="stage" id="stage">
-      <canvas id="seq" width="1920" height="1200" aria-label="العلبة: اضغط للتشغيل أو اسحب بصباعك"></canvas>
-      <img class="poster" src="img/poster.jpg" alt="علبة كدانة الهارد كفر مقفولة">
-      <div class="veil"></div>
-      <p class="phase" id="phase">مقفولة</p>
-      <div class="ctrl">
-        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5.5v13l10.5-6.5z"/></svg><span id="playTxt">افتح العلبة</span></button>
-        <div class="track" aria-hidden="true"><i id="prog"></i><b data-p=".07"></b><b data-p=".30"></b><b data-p=".55"></b><b data-p=".64"></b></div>
-        <button class="fs" id="fs" type="button" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      </div>
-      <p class="drag" id="drag">اسحب بصباعك يمين وشمال</p>
-      <div class="load"><i id="loadBar"></i></div>
+  <p class="hint">اسحب بصباعك تلف حواليه</p>
+
+  <div class="bar">
+    <button id="main" type="button"><b>افتح الكيس</b></button>
+    <div id="nav" role="group" aria-label="تقليب التقويم">
+      <button id="prev" type="button" aria-label="الشهر اللي قبله"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="who" aria-live="polite"><b id="name">الغلاف</b><small id="count">2027</small></p>
+      <button id="next" type="button" aria-label="الشهر اللي بعده"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
-  </section>
-
-  <!-- ===================== intro ===================== -->
-  <section class="intro wrap">
-    <div class="lead">
-      <p class="kick">علبة هدية · التقويم السنوي</p>
-      <h1>هارد كفر بغطاء حر،<br>وجواها لوح أكريليك واقف على قاعدة بيضا بالشعار.</h1>
+    <div class="tools">
+      <button id="turn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 12c0-2.8 3.8-5 8.5-5s8.5 2.2 8.5 5-3.8 5-8.5 5H9"/><path d="M12 13.8 8.8 17l3.2 3.2"/></svg><b>الضهر</b></button>
+      <button id="dimb" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M3 8.5h18v7H3zM7 8.5v3M11 8.5v4M15 8.5v3M19 8.5v4"/></svg><b>المقاسات</b></button>
+      <button id="fs" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><b>ملء الشاشة</b></button>
     </div>
-    <ul class="facts">
-      <li><b class="n">19.5 <small>×</small> 25.3</b><span>مقاس العلبة من بره (سم)</span></li>
-      <li><b class="n">0.3</b><span>اللي باين من القاعدة تحت الغطا (سم)</span></li>
-      <li><b class="n">19.5</b><span>ارتفاع الأكريليك وهو واقف (سم)</span></li>
-    </ul>
-  </section>
+  </div>
 
-  <!-- ===================== sizes ===================== -->
-  <section class="sizes wrap" id="sizes">
-    <header class="sh"><h2>المقاسات</h2><p>كل الأرقام بالسنتيمتر</p></header>
-
-    <div class="drawings">
-      <figure class="dw">
-        <svg viewBox="0 0 520 250" role="img" aria-label="العلبة مقفولة من الجنب">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-          <g transform="translate(70,40)">
-            <rect class="pp dk" x="4" y="3" width="372" height="75"/>
-            <rect class="pp" x="0" y="0" width="380" height="73.5"/>
-            <line class="dl" x1="0" y1="110" x2="380" y2="110" marker-start="url(#ar)" marker-end="url(#ar)"/>
-            <text class="dn" x="190" y="136">25.3</text>
-            <line class="dl" x1="-20" y1="0" x2="-20" y2="73.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
-            <text class="dn" x="-42" y="43">4.9</text>
-            <line class="dl" x1="400" y1="3" x2="400" y2="78" marker-start="url(#ar)" marker-end="url(#ar)"/>
-            <text class="dn" x="424" y="46">5</text>
-            <path class="cl" d="M330 77 L352 168"/>
-            <text class="dt g" x="352" y="186">0.3 باين من القاعدة</text>
-          </g>
-        </svg>
-        <figcaption>العلبة مقفولة — من الجنب</figcaption>
-      </figure>
-      <figure class="dw">
-        <svg viewBox="0 0 250 280" role="img" aria-label="الأكريليك واقف على قاعدته">
-          <defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-          <g transform="translate(60,14) scale(.9)">
-            <rect class="ac" x="9.5" y="10" width="129" height="165" rx="5"/>
-            <circle class="ho" cx="24.5" cy="22" r="2.5"/><circle class="ho" cx="123.5" cy="22" r="2.5"/>
-            <rect class="wb" x="0" y="165" width="148" height="40" rx="2"/>
-            <rect class="lg" x="34" y="180" width="80" height="10" rx="2"/>
-            <line class="dl" x1="-16" y1="10" x2="-16" y2="175" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-            <text class="dn" x="-38" y="98">16.5</text>
-            <line class="dl" x1="162" y1="165" x2="162" y2="205" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-            <text class="dn" x="178" y="190">4</text>
-            <line class="dl" x1="9.5" y1="222" x2="138.5" y2="222" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-            <text class="dn" x="74" y="244">12.9</text>
-            <line class="dl" x1="0" y1="262" x2="148" y2="262" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-            <text class="dn" x="74" y="284">14.8</text>
-          </g>
-        </svg>
-        <figcaption>الأكريليك واقف — من قدّام</figcaption>
-      </figure>
-    </div>
-
-    <div class="specs">
-      <article>
-        <h3><span>01</span>القاعدة</h3>
-        <dl>
-          <div><dt>المقاس من بره</dt><dd><b>19 × 24.8</b></dd></div>
-          <div><dt>الارتفاع</dt><dd><b>5</b></dd></div>
-          <div><dt>الخامة</dt><dd>كرتون رمادي 0.2 ملبّس ورق مطبوع</dd></div>
-        </dl>
-      </article>
-      <article>
-        <h3><span>02</span>الغطاء</h3>
-        <dl>
-          <div><dt>المقاس من بره</dt><dd><b>19.5 × 25.3</b></dd></div>
-          <div><dt>الارتفاع</dt><dd><b>4.9</b></dd></div>
-          <div><dt>الباين من القاعدة</dt><dd><b>0.3</b> وبيتعدّل</dd></div>
-          <div><dt>اللعب حوالين القاعدة</dt><dd><b>0.05</b> من كل جنب</dd></div>
-        </dl>
-      </article>
-      <article>
-        <h3><span>03</span>حشوة الفلين</h3>
-        <dl>
-          <div><dt>المقاس</dt><dd><b>18.5 × 24.3</b></dd></div>
-          <div><dt>السُمك</dt><dd><b>4</b></dd></div>
-          <div><dt>التفريغ</dt><dd>شكل اللوح نايم على قاعدته + <b>0.1</b> سماح</dd></div>
-          <div><dt>فتحات الصوابع</dt><dd>دايرتين، قطر <b>2.6</b></dd></div>
-        </dl>
-      </article>
-      <article class="cl1">
-        <h3><span>04</span>لوح الأكريليك</h3>
-        <dl>
-          <div><dt>المقاس</dt><dd><b>12.9 × 16.5</b></dd></div>
-          <div><dt>السُمك</dt><dd><b>0.5</b> شفاف</dd></div>
-          <div><dt>الزوايا</dt><dd>مدوّرة، نص قطر <b>0.5</b></dd></div>
-          <div><dt>ثقبين التعليق</dt><dd>قطر <b>0.5</b> · بعد <b>1.5</b> من الجنب و<b>1.2</b> من فوق</dd></div>
-        </dl>
-      </article>
-      <article class="cl2">
-        <h3><span>05</span>قاعدة الأكريليك</h3>
-        <dl>
-          <div><dt>المقاس</dt><dd><b>14.8 × 3</b></dd></div>
-          <div><dt>الارتفاع</dt><dd><b>4</b></dd></div>
-          <div><dt>الخامة</dt><dd>أكريليك أبيض، والشعار مطبوع ع الوش</dd></div>
-          <div><dt>مجرى التثبيت</dt><dd><b>12.94 × 0.52</b> بعمق <b>1</b></dd></div>
-        </dl>
-      </article>
-      <article class="tot">
-        <h3><span>=</span>وهو واقف</h3>
-        <p class="big n">19.5</p>
-        <p>4 قاعدة + 16.5 لوح − 1 داخلين في المجرى.</p>
-        <p class="nb">المجرى بيكبر مع سُمك اللوح: لوح 0.5 ← مجرى 0.52، لوح 0.8 ← مجرى 0.82.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===================== shots ===================== -->
-  <section class="shots wrap" id="shots">
-    <header class="sh"><h2>لقطات</h2><p>رندر بنفس المقاسات والخامات</p></header>
-    <div class="grid">
-      <figure class="a"><img loading="lazy" src="img/hero_open.webp" alt="العلبة مفتوحة والأكريليك واقف جواها والغطا جنبها"><figcaption>مفتوحة — الأكريليك واقف جوه العلبة</figcaption></figure>
-      <figure class="b"><img loading="lazy" src="img/detail_base.webp" alt="قاعدة الأكريليك البيضا والشعار عليها"><figcaption>القاعدة البيضا بالشعار</figcaption></figure>
-      <figure class="c"><img loading="lazy" src="img/top_insert.webp" alt="الحشوة من فوق والأكريليك نايم جواها"><figcaption>من فوق: اللوح نايم في الحشوة</figcaption></figure>
-      <figure class="d"><img loading="lazy" src="img/hero_closed.webp" alt="العلبة مقفولة"><figcaption>مقفولة — 0.3 سم بس باين من القاعدة</figcaption></figure>
-    </div>
-  </section>
+  <div class="load"><p class="wait">بنجهز الكيس</p><i><b id="bar"></b></i>
+    <p class="no">المتصفح ده مش بيدعم العرض المجسم. جرب من Chrome أو Safari محدّث، أو شوف <a href="hardcover/" style="text-decoration:underline">صفحة العلبة</a>.</p></div>
 </main>
-
-<footer class="foot">
-  <a href="https://thewisemo.github.io/" class="sig"><img src="img/momen.svg" alt="مؤمن الرفاعي" width="120" height="48"></a>
-</footer>
-
-<script src="app.js?v=3"></script>
+<script type="module" src="app.js?v=1"></script>
 </body>
 </html>
