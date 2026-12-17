@@ -92,7 +92,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 .seg button{padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--wine);color:#fff}
 .oldtg{width:100%;padding:9px;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);background:transparent}
-.opt.chosen{border-color:#2f6b45;position:relative}.opt.chosen::after{content:'اختيار العميل';position:absolute;top:-9px;inset-inline-start:12px;background:#2f6b45;color:#fff;font-size:10.5px;padding:2px 8px;border-radius:99px}
+.opt.chosen{border-color:#2f6b45;position:relative}.opt.chosen::after{content:'اختياركم';position:absolute;top:-9px;inset-inline-start:12px;background:#2f6b45;color:#fff;font-size:10.5px;padding:2px 8px;border-radius:99px}
 .bx.chx{display:none}.bpanel.ch .bx.chx{display:block}.bpanel.ch .bx[data-v]{display:none}
 .opt.chosen .oldtg{}
 .bx{font-size:12.5px;line-height:1.75;color:var(--ink)}.bx b{color:var(--wine)}
@@ -483,7 +483,7 @@ function renderOpts(){
     const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
     const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.chosen?'✓':o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
     plates(o,.094).then(p=>c.getContext('2d').drawImage(compose(p,o.colors[0].inks),0,0,192,142));
-    b.onclick=()=>{if(state.opt==i)return;state.opt=i;state.col=0;renderOpts();renderChips();syncBase();refresh();updDL();};
+    b.onclick=()=>{if(state.opt==i)return;const keep=OPTIONS[state.opt].chosen&&o.chosen;state.opt=i;if(!keep||state.col>=o.colors.length)state.col=0;renderOpts();renderChips();syncBase();refresh();updDL();};
     $('opts').append(b);});
 }
 function renderChips(){
