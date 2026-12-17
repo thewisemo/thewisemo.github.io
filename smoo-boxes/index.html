@@ -91,6 +91,10 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#efe5cf;border-radius:10px;padding:3px;gap:3px}
 .seg button{padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--wine);color:#fff}
+.oldtg{width:100%;padding:9px;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);background:transparent}
+.opt.chosen{border-color:#2f6b45;position:relative}.opt.chosen::after{content:'اختيار العميل';position:absolute;top:-9px;inset-inline-start:12px;background:#2f6b45;color:#fff;font-size:10.5px;padding:2px 8px;border-radius:99px}
+.bx.chx{display:none}.bpanel.ch .bx.chx{display:block}.bpanel.ch .bx[data-v]{display:none}
+.opt.chosen .oldtg{}
 .bx{font-size:12.5px;line-height:1.75;color:var(--ink)}.bx b{color:var(--wine)}
 .bx span{display:block;font-size:12px}.bx .pros{color:#2f6b45}.bx .cons{color:#9a3a2a}
 .psel{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
@@ -106,7 +110,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
   main{grid-column:1;grid-row:2}
   aside{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;overflow:visible;box-shadow:0 -8px 24px rgba(59,37,25,.10)}
   .lbl{display:none}
-  .opts{grid-template-columns:repeat(3,1fr);gap:8px}
+  .opts{grid-template-columns:repeat(3,1fr);gap:8px}.opt.chosen{grid-column:span 2;grid-template-columns:1fr 1fr;align-items:center}.opt.chosen .short{display:block}.oldtg{font-size:11px;padding:4px}.opt.chosen::after{top:-7px;font-size:9.5px}
   .opt{grid-template-columns:1fr;gap:4px;padding:5px;text-align:center;border-radius:12px}
   .opt canvas{width:100%;height:auto;aspect-ratio:192/142}
   .opt span,.opt .long{display:none}.opt .short{display:block;font-size:13px}
@@ -135,7 +139,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <span class="logo" id="hlogo"></span>
     <span class="sp"></span>
     <span class="pill">250 × 185 × 55 مم · حامل بحبل + درج داخلي</span>
-    <h1>معاينة علب الهدايا<small>3 خيارات × 6 ألوان</small></h1>
+    <h1>معاينة علب الهدايا<small>الخيار المعتمد · سعف · 6 ألوان فاتحة</small></h1>
   </header>
 
   <main>
@@ -147,6 +151,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
       <div class="seg" id="bseg"><button data-v="A" class="on">أ · ملصق + QR</button><button data-v="B">ب · مطبوعة لكل منتج</button></div>
       <p class="bx" data-v="A"><b>قاعدة واحدة لكل الرينج.</b> اسم المنتج والمكونات وجدول القيم والباركود على ملصق صغير لكل منتج، والـ QR يفتح صفحة القيم.<br><span class="pros">✓ لوح طباعة واحد لكل لون · ✓ تغيير القيم = ملصق جديد بس</span><span class="cons">✗ خطوة لزق الملصق في التعبئة</span></p>
       <p class="bx" data-v="B" hidden><b>كل منتج له قاعدة مطبوعة.</b> اسم المنتج واضح، والمكونات وجدول القيم والباركود مطبوعين على العلبة نفسها.<br><span class="pros">✓ شكل أنضف من غير ملصق · ✓ جاهزة من المطبعة</span><span class="cons">✗ ملف وطباعة منفصلة لكل منتج · ✗ أي تعديل في القيم = إعادة طباعة</span></p>
+      <p class="bx chx"><b>قاعدة واحدة لكل الرينج.</b> مكان مخصص لملصق المنتج (الاسم، المكونات، القيم الغذائية، الباركود)، والـ QR يفتح متجر سمو النخيل. أسماء المنتجات الخمسة مكتوبة تحت اسم البراند.</p>
       <label class="psel">المنتج <select id="bprod"></select></label>
     </div>
     <div class="load" id="load"><div></div></div>
@@ -154,7 +159,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 
   <aside>
     <section>
-      <div class="lbl">الخيارات</div>
+      <div class="lbl">الخيار المعتمد</div>
       <div class="opts" id="opts"></div>
     </section>
     <section>
@@ -195,7 +200,11 @@ function updDL(){const a=$('dl');if(!CHOSEN||OPTIONS[state.opt].id!==CHOSEN.opt)
   a.href=CHOSEN.file;a.hidden=false;$('dl-t').textContent=CHOSEN.label||'تحميل ملفات الطباعة';}
 /* ---------- data ---------- */
 const GOLD='#E3C27A', PAPER='#FBFAF6';
+const LIGHT=[['كريمي','#EFE4CC','#8C6A2E'],['رملي','#E6D3B0','#7A5A2A'],['فستقي','#D9E0C4','#4E6338'],['سماوي','#D3E1E6','#2F5866'],['وردي','#EED8D2','#8A3E3A'],['لافندر','#DED6E6','#5A4470']];
 const OPTIONS=[
+ {id:4,chosen:true,light:true,short:'سعف',name:'سعف · الرينج الفاتح',sub:'اختيار العميل · سعف بدرجة غامقة من نفس اللون',plates:['o1_base.webp','o1_gold.webp'],
+  inks:'حبرين سبوت: اللون الفاتح + درجته الغامقة',
+  colors:LIGHT.map(([n,c,d])=>({n,c,inks:[c,d],body:c,acc:d}))},
  {id:1,short:'سعف',name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: لون المنتج + ذهبي',
   colors:[['شوكولاتة','#3B2519'],['عنابي','#5E1A26'],['حساوي','#24392E'],['كحلي','#1E2A44'],['برقوقي','#40223A'],['فحمي','#262423']].map(([n,c])=>({n,c,inks:[c,GOLD],body:c}))},
@@ -276,20 +285,21 @@ function nfTable(x,nf,X,Y,Wd,Hd,ink,S){
 async function baseCanvas(opt,col,variant='A',pi=0){
   await Promise.all(['700 40px','500 30px','400 24px'].map(f=>document.fonts.load(f+' '+FONT,'سمو')));
   const S=8,Wp=250*S,Hp=55*S,c=document.createElement('canvas');c.width=Wp;c.height=Hp;const x=c.getContext('2d');
-  const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:GOLD, onInk=opt.id==3?PAPER:col.c, pr=PRODUCTS[pi];
+  const bg=opt.id==3?PAPER:col.c, ink=opt.id==3?col.c:(opt.light?col.acc:GOLD), onInk=opt.id==3?PAPER:col.c, pr=PRODUCTS[pi];
   x.fillStyle=bg;x.fillRect(0,0,Wp,Hp);
   x.strokeStyle=ink;x.lineWidth=3;x.strokeRect(4*S,4*S,Wp-8*S,Hp-8*S);x.lineWidth=1.2;x.strokeRect(5.2*S,5.2*S,Wp-10.4*S,Hp-10.4*S);
-  const lg=await img('assets/client-logo.svg?v=6'),qr=await img('assets/qr-nutrition.png?v=6');
+  const lg=await img('assets/client-logo.svg?v=6'),qr=await img(opt.chosen?'assets/qr-store.png?v=1':'assets/qr-nutrition.png?v=6');
   x.direction='rtl';x.textBaseline='alphabetic';
   if(variant=='A'){
     const lh=28*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
     x.fillStyle=ink;x.fillRect(Wp-11*S-lw-6*S,13*S,1.5,Hp-26*S);
     const tx=Wp-11*S-lw-11*S;x.textAlign='right';
     x.font='700 '+3.8*S+'px '+FONT;x.fillText('سمو النخيل · حلويات التمر',tx,15.5*S);
-    x.font='400 '+2.2*S+'px '+FONT;['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض','ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'].forEach((t,i)=>x.fillText(t,tx,21*S+i*4.1*S));
+    let by0=21*S;if(opt.chosen){const pl='رهايف خفايف · كوكيز شوكولاته · كوكيز حساوي · تمرية بطحينة · معمول تمر';let fs=2.5;x.font='500 '+fs*S+'px '+FONT;const mw=tx-122*S;while(x.measureText(pl).width>mw&&fs>1.6){fs-=.05;x.font='500 '+fs*S+'px '+FONT;}x.fillText(pl,tx,20.6*S);by0=25.2*S;}
+    x.font='400 '+2.2*S+'px '+FONT;['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض','ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'].forEach((t,i)=>x.fillText(t,tx,by0+i*(opt.chosen?3.75:4.1)*S));
     const qs=26*S,qx=92*S,qy=(Hp-qs)/2-2.5*S;
     x.fillStyle=ink;x.fillRect(qx-2*S,qy-2*S,qs+4*S,qs+4*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
-    x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.3*S+'px '+FONT;x.fillText('المكونات والقيم الغذائية',qx+qs/2,qy+qs+5.8*S);
+    x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.3*S+'px '+FONT;x.fillText(opt.chosen?'تسوّق من متجرنا':'المكونات والقيم الغذائية',qx+qs/2,qy+qs+5.8*S);
     // sticker zone + sample sticker (black print on white label)
     const zx=9*S,zy=8*S,zw=76*S,zh=Hp-17*S;
     x.setLineDash([2*S,1.4*S]);x.strokeStyle=ink;x.lineWidth=2.4;x.beginPath();x.roundRect(zx,zy,zw,zh,2.5*S);x.stroke();x.setLineDash([]);
@@ -301,7 +311,7 @@ async function baseCanvas(opt,col,variant='A',pi=0){
     x.strokeStyle='#1a1a1a';x.lineWidth=1;x.strokeRect(lx+28*S,ly+lh2-8*S,lw2-30*S,6.4*S);x.font='600 '+1.45*S+'px '+FONT;x.fillText('القيم الغذائية · Nutrition Facts',lx+lw2-3*S,ly+lh2-5.6*S);
     x.font='400 '+1.3*S+'px '+FONT;x.fillText(pr.nf?pr.nf.rows.slice(0,3).map(r=>r[2]+' '+r[1]).join('  ·  '):'ـــ',lx+lw2-3*S,ly+lh2-3*S);
     drawBarcode(x,lx+1.5*S,ly+2*S,25*S,lh2-4*S,pr.bc,'#1a1a1a','#fff',S);
-    x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.2*S+'px '+FONT;x.fillText('ملصق المنتج',zx+zw/2,zy+zh+3.3*S);
+    if(!opt.chosen){x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.2*S+'px '+FONT;x.fillText('ملصق المنتج',zx+zw/2,zy+zh+3.3*S);}
   }else{
     const lh=22*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-10*S-lw,(Hp-lh)/2);
     x.fillStyle=ink;x.fillRect(Wp-10*S-lw-4.5*S,11*S,1.5,Hp-22*S);
@@ -362,7 +372,7 @@ function paperBump(){const s=512,c=document.createElement('canvas');c.width=c.he
 const PB=paperBump();
 /* ink finish: printed gold ink gets a soft satin sheen, the rest stays matte */
 const finCache={};
-async function finishTex(opt){if(opt.id in finCache)return finCache[opt.id];
+async function finishTex(opt){if(opt.light)return null;if(opt.id in finCache)return finCache[opt.id];
   const gi=opt.plates.findIndex(n=>n.includes('gold'));if(gi<0)return finCache[opt.id]=null;
   const p=await plates(opt,.5);const c=document.createElement('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');const im=x.createImageData(p.w,p.h),o=im.data,g=p.data[gi];
   for(let i=0;i<g.length;i++){const f=g[i]/255;o[i*4]=0;o[i*4+1]=255*(.8-.42*f);o[i*4+2]=255*(.42*f);o[i*4+3]=255;}
@@ -458,20 +468,24 @@ async function showRange(){
   boxes.forEach((b,i)=>{const col=i%3,row=Math.floor(i/3);b.position.set((1-col)*gap,0,-row*32);b.rotation.y=-.12;g.add(b);});
   rangeG=g;if(state.range)stage.add(rangeG);
 }
+let showOld=false;
 function renderOpts(){
   $('opts').innerHTML='';
-  OPTIONS.forEach((o,i)=>{const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'');
+  OPTIONS.forEach((o,i)=>{
+    if(i==1){const t=document.createElement('button');t.className='oldtg';t.textContent=showOld?'إخفاء الخيارات السابقة ▴':'الخيارات السابقة (3) ▾';t.onclick=()=>{showOld=!showOld;renderOpts();};$('opts').append(t);}
+    if(!o.chosen&&!showOld&&i!=state.opt)return;
+    const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'')+(o.chosen?' chosen':'');
     const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
-    const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
+    const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.chosen?'✓':o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
     plates(o,.094).then(p=>c.getContext('2d').drawImage(compose(p,o.colors[0].inks),0,0,192,142));
-    b.onclick=()=>{if(state.opt==i)return;state.opt=i;state.col=0;renderOpts();renderChips();refresh();updDL();};
+    b.onclick=()=>{if(state.opt==i)return;state.opt=i;state.col=0;renderOpts();renderChips();syncBase();refresh();updDL();};
     $('opts').append(b);});
 }
 function renderChips(){
   const opt=OPTIONS[state.opt];$('chips').innerHTML='';
   opt.colors.forEach((c,i)=>{const b=document.createElement('button');b.className='chip'+(i==state.col?' on':'');b.title=c.n;b.setAttribute('aria-label',c.n);
     b.style.background=opt.id==3?`radial-gradient(circle at 50% 50%,${c.c} 0 42%,${PAPER} 44%)`:c.c;
-    if(opt.id!=3){const s=document.createElement('i');s.style.background=GOLD;b.append(s);}
+    if(opt.id!=3){const s=document.createElement('i');s.style.background=c.acc||GOLD;b.append(s);}
     b.onclick=()=>{state.col=i;renderChips();if(state.range){state.range=false;$('b-range').classList.remove('on');stage.remove(rangeG);stage.add(hero);}refresh(true);};
     $('chips').append(b);});
 }
@@ -490,8 +504,9 @@ $('b-range').onclick=toggleRange;
 $('bprod').innerHTML=PRODUCTS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
 $('bprod').onchange=e=>{state.prod=+e.target.value;showHero();};
 document.querySelectorAll('#bseg button').forEach(b=>b.onclick=()=>{state.baseV=b.dataset.v;document.querySelectorAll('#bseg button').forEach(o=>o.classList.toggle('on',o==b));document.querySelectorAll('.bx').forEach(p=>p.hidden=p.dataset.v!=state.baseV);showHero();});
+function syncBase(){const ch=OPTIONS[state.opt].chosen;$('bseg').style.display=ch?'none':'';$('bpanel').classList.toggle('ch',!!ch);if(ch&&state.baseV!='A'){state.baseV='A';document.querySelectorAll('#bseg button').forEach(o=>o.classList.toggle('on',o.dataset.v=='A'));document.querySelectorAll('.bx').forEach(p=>p.hidden=p.dataset.v!='A');}}
 function setBase(on){rot.tf=on?1:0;document.body.classList.toggle('base',on);$('b-base').classList.toggle('on',on);$('t-sub').dataset.base=on?1:'';updSub();}
-function updSub(){const opt=OPTIONS[state.opt],col=opt.colors[state.col];$('t-sub').textContent=rot.tf?'القاعدة · تصميم واحد لكل الرينج · ملصق المنتج + الباركود + كود القيم الغذائية':opt.sub+' · '+col.n;}
+function updSub(){const opt=OPTIONS[state.opt],col=opt.colors[state.col];$('t-sub').textContent=rot.tf?(opt.chosen?'القاعدة · تصميم واحد لكل الرينج · مكان ملصق المنتج + QR المتجر':'القاعدة · تصميم واحد لكل الرينج · ملصق المنتج + الباركود + كود القيم الغذائية'):opt.sub+' · '+col.n;}
 $('b-base').onclick=()=>{const on=!rot.tf;if(on){if(state.range)toggleRange();if(hero&&hero.userData.target)$('b-drawer').click();rot.ty=Math.round(rot.ty/(2*Math.PI))*2*Math.PI;rot.tp=0;}setBase(on);view(on?'base':'hero');};
 $('b-spin').onclick=()=>{state.spin=!state.spin;$('b-spin').classList.toggle('on',state.spin);};
 $('r-left').onclick=()=>{rot.ty+=Math.PI/4;};$('r-right').onclick=()=>{rot.ty-=Math.PI/4;};
@@ -515,7 +530,7 @@ function tick(){const dt=Math.min(clock.getDelta(),.05);
   if(camAnim){const k=camAnim.k>=1?1:Math.min(1,dt*3.2);camera.position.lerp(camAnim.p,k);controls.target.lerp(camAnim.t,k);if(camera.position.distanceTo(camAnim.p)<.05)camAnim=null;}
   controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);}
 fetch('assets/client-logo-cc.svg').then(r=>r.text()).then(s=>{$('hlogo').innerHTML=s.replace('<svg','<svg width="100%" height="100%"');});
-resize();renderOpts();renderChips();updDL();
+resize();renderOpts();renderChips();syncBase();updDL();
 view('hero',true);
 await refresh();
 $('load').classList.add('hide');tick();
