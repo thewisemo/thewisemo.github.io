@@ -1,6 +1,6 @@
 // Linen drawstring bag: one parametric sheet, two sculpted states (closed / open) blended on the GPU with morph targets.
 import * as THREE from 'three';
-export const BAG = { w: 20, h: 32.5, cinch: 29.5 };
+export const BAG = { w: 27, h: 39, cinch: 36 };
 
 // ---- value noise
 const P = new Uint8Array(512); { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const a = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = (r() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } for (let i = 0; i < 512; i++) P[i] = a[i & 255]; }
@@ -13,8 +13,8 @@ function noise(x, y, z) {
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // ---- section profiles along the cloth length h (cm from the bottom seam): [h, y, halfWidth, halfDepth]
-const CLOSED = [[0, .12, 8.45, .14], [.9, .05, 8.7, .95], [1.7, .5, 8.75, 1.75], [2.6, 1.28, 8.72, 2.3], [4, 2.58, 8.65, 2.85], [8, 6.42, 8.5, 3.85], [12, 10.35, 8.35, 4.25], [18, 16.20, 8.1, 4.3], [22, 20.00, 7.45, 3.95], [25, 22.60, 6.0, 3.3], [27.2, 24.30, 4.05, 2.5], [28.6, 25.40, 2.3, 1.7], [29.5, 26.20, 1.6, 1.3], [30.4, 27.00, 2.0, 1.6], [31.4, 27.90, 3.0, 2.35], [32.5, 28.70, 3.85, 3.0]];
-const OPEN = [[0, .12, 8.45, .14], [.9, .05, 8.7, .95], [1.7, .5, 8.75, 1.75], [2.6, 1.28, 8.72, 2.3], [4, 2.58, 8.65, 2.85], [8, 6.42, 8.5, 3.85], [12, 10.35, 8.35, 4.25], [18, 16.30, 8.2, 4.35], [22, 20.20, 8.2, 4.4], [25, 23.10, 8.25, 4.45], [27.2, 25.20, 8.3, 4.5], [28.6, 26.50, 8.35, 4.55], [29.5, 27.40, 8.35, 4.6], [30.4, 28.20, 8.4, 4.7], [31.4, 29.20, 8.55, 4.9], [32.5, 30.10, 8.85, 5.2]];
+const CLOSED = [[0, .1, 11.6, .12], [.6, .05, 11.9, .6], [1.2, .5, 12, 1.0], [2.5, 1.72, 12, 1.5], [4, 3.12, 11.95, 2.2], [7, 5.95, 11.85, 3.45], [11, 9.75, 11.7, 4.55], [14, 12.6, 11.6, 4.9], [19, 17.2, 11.35, 4.95], [24, 22.0, 10.4, 4.45], [28, 25.6, 8.5, 3.7], [31.5, 28.6, 5.95, 2.85], [34, 30.6, 3.5, 2.1], [35.1, 31.5, 2.35, 1.7], [36, 32.3, 1.8, 1.45], [37, 33.2, 2.15, 1.7], [38, 34.1, 3.05, 2.35], [39, 34.9, 3.9, 3.0]];
+const OPEN = [[0, .1, 11.6, .12], [.6, .05, 11.9, .6], [1.2, .5, 12, 1.0], [2.5, 1.72, 12, 1.5], [4, 3.12, 11.95, 2.2], [7, 5.95, 11.85, 3.45], [11, 9.75, 11.7, 4.55], [14, 12.6, 11.6, 4.9], [19, 17.2, 11.55, 5.1], [24, 22.1, 11.55, 5.15], [28, 26.0, 11.55, 5.15], [31.5, 29.4, 11.55, 5.15], [34, 31.9, 11.6, 5.15], [35.1, 33.0, 11.6, 5.15], [36, 33.9, 11.6, 5.2], [37, 34.8, 11.65, 5.25], [38, 35.8, 11.8, 5.4], [39, 36.7, 12.1, 5.7]];
 function sample(T, h) {
   let i = 0; while (i < T.length - 2 && h > T[i + 1][0]) i++;
   const a = T[Math.max(0, i - 1)], b = T[i], c = T[i + 1], d = T[Math.min(T.length - 1, i + 2)], L = c[0] - b[0], t = (h - b[0]) / L, o = [];
@@ -35,28 +35,28 @@ const angleAt = (a, b, e, u) => { const { L, N } = arc(a, b, e), t = (((u % 1) +
 
 /** surface point. u: 0→.5 front (left→right), .5→1 back. open: 0|1. raw: no pleats */
 export function surf(u, h, open, raw = false) {
-  const [y0, a, b] = sample(open ? OPEN : CLOSED, h), e = mix(2.55, 2.1, sm(16, 27, h));
+  const [y0, a, b] = sample(open ? OPEN : CLOSED, h), e = mix(2.55, 2.1, sm(18, 33, h));
   const t = angleAt(a, Math.max(b, .02), e, u), c = Math.cos(t), s = Math.sin(t);
   let x = -a * Math.sign(c) * Math.abs(c) ** (2 / e), z = b * Math.sign(s) * Math.abs(s) ** (2 / e), y = y0;
   let nx = -c / a, nz = s / Math.max(b, .25); const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl;
   if (!raw) {
-    const w = 2 * Math.PI * u, px = -Math.cos(w) * 3.2, pz = Math.sin(w) * 3.2; let d = 0;
-    const ph = 15 * w + 1.5 * Math.sin(3 * w + .6) + 1.1 * Math.sin(5 * w + 2.1), ph2 = 8 * w + 1.7 * Math.sin(2 * w + 1.2) + .9 * Math.sin(3 * w);
+    const w = 2 * Math.PI * u, px = -Math.cos(w) * 4.3, pz = Math.sin(w) * 4.3; let d = 0;
+    const ph = 19 * w + 1.5 * Math.sin(3 * w + .6) + 1.1 * Math.sin(5 * w + 2.1), ph2 = 10 * w + 1.7 * Math.sin(2 * w + 1.2) + .9 * Math.sin(3 * w);
     const pl = (q) => { const v = Math.cos(q); return Math.sign(v) * Math.abs(v) ** .8; };
     // stuffed body: soft lumps from the filling + long diagonal drags
-    const body = sm(1, 6, h) * (1 - sm(25, 29, h) * (open ? .4 : 1));
+    const body = sm(1, 6, h) * (1 - sm(31, 35.5, h) * (open ? .4 : 1));
     d += body * (.34 * noise(px * .55, h * .13, pz * .55) + .16 * noise(px * 1.25 + 9, h * .26, pz * 1.25) + .05 * noise(px * 3 + 4, h * .7, pz * 3));
     const rid = 1 - Math.abs(noise(px * .9 + h * .05, h * .085 + 3, pz * .9)); d += body * .1 * (rid ** 6);
     // creases where the base folds
     d -= sm(6, 2.6, h) * sm(.4, 1.8, h) * .13 * Math.max(0, pl(ph2 + h * .5));
-    const chan = sm(28.5, 28.95, h) * (1 - sm(30.15, 30.6, h)); d += chan * (open ? .16 : .3);
+    const chan = sm(35, 35.4, h) * (1 - sm(36.7, 37.1, h)); d += chan * (open ? .16 : .3);
     if (!open) {
-      const near = Math.exp(-Math.pow((h - 29.5) / 2.0, 2)), below = sm(17.5, 28.2, h) * (h < 29.5 ? 1 : 0), above = sm(29.7, 32.5, h);
-      d += .34 * near * pl(ph) + .5 * below * (1 - near) * mix(pl(ph2), pl(ph), sm(23, 28.5, h)) * sm(17.5, 26, h);
+      const near = Math.exp(-Math.pow((h - 36) / 2.2, 2)), below = sm(20, 34.7, h) * (h < 36 ? 1 : 0), above = sm(36.2, 39, h);
+      d += .34 * near * pl(ph) + .62 * below * (1 - near) * mix(pl(ph2), pl(ph), sm(28, 35, h)) * sm(19, 30, h);
       d += above * (.95 * pl(ph2 + .5) + .35 * pl(ph)); y += above * (.28 * Math.cos(ph2 + 1) + .18 * noise(px * 1.4, 4, pz * 1.4));
     } else {
-      d += sm(20, 29.5, h) * (.26 * Math.sin(ph2) + .16 * noise(px * 1.1, h * .3, pz * 1.1)) + Math.exp(-Math.pow((h - 29.5) / .7, 2)) * .13 * pl(ph * 1.6);
-      y += sm(26, 32.5, h) * (.35 * noise(px * .8, 2, pz * .8) - .35 * Math.cos(2 * w) ** 2);
+      d += sm(24, 36, h) * (.3 * Math.sin(ph2) + .16 * noise(px * 1.1, h * .3, pz * 1.1)) + Math.exp(-Math.pow((h - 36) / .7, 2)) * .13 * pl(ph * 1.6);
+      y += sm(31, 39, h) * (.45 * noise(px * .8, 2, pz * .8) - .35 * Math.cos(2 * w) ** 2);
     }
     if (h < 3.2) d *= .25 + .75 * h / 3.2; x += nx * d; z += nz * d; if (h > 1 && h < 4) y = Math.max(.03, y);
   }
@@ -77,7 +77,7 @@ function normals(p, idx, U, V) {
   return n;
 }
 export function buildBag(tex, q) {
-  const U = q ? 420 : 260, V = q ? 230 : 150, group = new THREE.Group(), idx = sheet(U, V);
+  const U = q ? 480 : 300, V = q ? 260 : 170, group = new THREE.Group(), idx = sheet(U, V);
   const us = (i) => i / U, pc = state(U, V, 0, us), po = state(U, V, 1, us), nc = normals(pc, idx, U, V), no = normals(po, idx, U, V);
   // front and back share vertices positions but carry their own print → two index ranges, uv.x doubled
   const uv = new Float32Array((U + 1) * (V + 1) * 2); let k = 0; for (let j = 0; j <= V; j++) for (let i = 0; i <= U; i++) { uv[k++] = us(i) * 2; uv[k++] = j / V; }
@@ -100,9 +100,9 @@ export function buildBag(tex, q) {
     const U0 = side ? .5 : 0, dir = side ? -1 : 1, X = side ? 1 : -1, ends = [];
     for (const k of [0, 1]) {
       const path = (open) => {
-        const s = surf(U0, 29.5, open, true), o = open ? .2 : .36, j = k ? .34 : 0, p = [V3(s.x - X * .25, s.y + (k ? -.16 : .16), k ? .16 : -.16), V3(s.x + X * (o + .25), s.y + (k ? -.2 : .12), k ? .28 : -.04), V3(s.x + X * (o + .72), s.y - .75 - j * .4, .45 + j * .8)];
-        const route = open ? [[.012, 26.2, .5], [.022, 23, .4], [.032, 20, .4], [.038, 17.4, .42], [.04, 15.8, .5]] : [[.03, 26.5, .62], [.045, 23.6, .42], [.05, 20.6, .4], [.052, 18, .42], [.052, 16.4, .5]];
-        for (const [du, h, off] of route) { const q = on(U0 + dir * (du + (k ? .0125 : -.0125) * sm(27, 24, h) * sm(15, 19, h)), h, open, off); p.push(q); } return p;
+        const s = surf(U0, 36, open, true), o = open ? .2 : .36, j = k ? .34 : 0, p = [V3(s.x - X * .25, s.y + (k ? -.16 : .16), k ? .16 : -.16), V3(s.x + X * (o + .25), s.y + (k ? -.2 : .12), k ? .28 : -.04), V3(s.x + X * (o + .72), s.y - .75 - j * .4, .45 + j * .8)];
+        const route = open ? [[.012, 34.0, .5], [.018, 32.2, .4], [.024, 30.4, .4], [.028, 28.8, .42], [.03, 27.6, .5]] : [[.034, 33.0, .62], [.05, 29.8, .42], [.055, 26.6, .4], [.057, 23.6, .42], [.057, 21.8, .5]];
+        for (const [du, h, off] of route) { const q = on(U0 + dir * (du + (k ? .0105 : -.0105) * sm(33.6, 30.5, h) * sm(open ? 27.4 : 21.4, open ? 29.5 : 25, h)), h, open, off); p.push(q); } return p;
       };
       const A = path(0), B = path(1); tube(A, B, .2, false, 110); ends.push([A.at(-1), B.at(-1)]);
     }
@@ -111,9 +111,9 @@ export function buildBag(tex, q) {
     group.add(g); knots.push({ g, a: ends[0][0], b: ends[0][1] });
   }
   // ---- shredded kraft filling, only seen when the mouth opens
-  const F = q ? 420 : 240, sg = new THREE.PlaneGeometry(4.2, .3, 22, 1), sp = sg.attributes.position; for (let i = 0; i < sp.count; i++) { const x = sp.getX(i); sp.setZ(i, Math.abs(((x * 2.2 + 50) % 1) - .5) * .5); sp.setY(i, sp.getY(i) + .25 * Math.sin(x * 1.1)); } sg.computeVertexNormals();
+  const F = q ? 620 : 340, sg = new THREE.PlaneGeometry(4.2, .3, 22, 1), sp = sg.attributes.position; for (let i = 0; i < sp.count; i++) { const x = sp.getX(i); sp.setZ(i, Math.abs(((x * 2.2 + 50) % 1) - .5) * .5); sp.setY(i, sp.getY(i) + .25 * Math.sin(x * 1.1)); } sg.computeVertexNormals();
   const fill = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, side: THREE.DoubleSide }), F), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), cA = new THREE.Color('#d9b98a'), cB = new THREE.Color('#b98f5c'), cc = new THREE.Color(); let s = 11; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < F; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * .8, y = 22.2 + R() * 3.6 - r * 1.5; E.set(R() * 1.6 - .8 - 1.2, R() * 6.28, R() * 1.4 - .7); Q.setFromEuler(E); M.compose(V3(Math.cos(a) * r * 7, y, Math.sin(a) * r * 3.3), Q, V3(.8 + R() * .3, 1, 1)); fill.setMatrixAt(i, M); fill.setColorAt(i, cc.copy(cA).lerp(cB, R())); }
+  for (let i = 0; i < F; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * .8, y = 25.5 + R() * 4 - r * 1.5; E.set(R() * 1.6 - .8 - 1.2, R() * 6.28, R() * 1.4 - .7); Q.setFromEuler(E); M.compose(V3(Math.cos(a) * r * 10.4, y, Math.sin(a) * r * 3.9), Q, V3(.8 + R() * .3, 1, 1)); fill.setMatrixAt(i, M); fill.setColorAt(i, cc.copy(cA).lerp(cB, R())); }
   fill.receiveShadow = true; group.add(fill);
 
   const set = (t) => { for (const o of morph) o.morphTargetInfluences[0] = t; for (const k of knots) k.g.position.lerpVectors(k.a, k.b, t).add(V3(0, -.25, .02)); fill.visible = t > .04; };
