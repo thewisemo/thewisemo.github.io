@@ -188,3 +188,27 @@ footer p{margin:0;font-size:15px;line-height:1.8}
 footer .credit{margin-top:48px;padding-top:24px;border-top:1px solid rgba(233,221,247,.18);justify-content:center;gap:12px;font-size:14px;color:rgba(233,221,247,.75)}
 footer .credit .sig img{width:auto;height:26px;display:block}
 footer .credit .mm{font-weight:700;color:#fff;font-size:15px}
+/* stationery flat-lay */
+.desk{position:relative;height:640px;border-radius:var(--r-lg);overflow:hidden;
+ background:radial-gradient(90% 80% at 75% 15%,#F6F2FB,#DCD3E8 70%,#CFC4DF);isolation:isolate}
+.desk::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .4 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.desk>div{position:absolute;box-shadow:0 1px 1px rgba(31,15,51,.08),0 22px 40px -14px rgba(31,15,51,.35),0 50px 90px -40px rgba(31,15,51,.3)}
+.sheet-a4{width:330px;height:466px;top:70px;left:7%;background:linear-gradient(160deg,#fff,#F7F4FA);transform:rotate(-7deg);border-radius:2px;padding:36px 34px;display:flex;flex-direction:column;gap:12px}
+.sheet-a4 img{width:46px;margin-bottom:26px}
+.sheet-a4 i{display:block;height:6px;border-radius:3px;background:#E5DEEE;width:100%}
+.sheet-a4 .dom{margin-top:auto;font:600 11px/1 "Readex Pro",sans-serif;color:var(--violet-2);letter-spacing:.04em;direction:ltr;text-align:left}
+.envb{width:440px;height:240px;top:44px;right:6%;background:linear-gradient(170deg,#4A1C82,#3E1670 60%,#33115E);transform:rotate(9deg);border-radius:4px}
+.envb .flap{position:absolute;inset:0 0 auto 0;height:62%;background:linear-gradient(180deg,#5A2898,#45197A);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.envb .seal{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A57AF5,#8E5CF0 45%,#6B3FC9);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.12)}
+.envb .seal img{width:36px}
+.envf{width:470px;height:250px;top:300px;right:16%;background:linear-gradient(165deg,#fff,#F4F0F8);transform:rotate(-4deg);border-radius:4px;overflow:hidden;padding:28px 32px}
+.envf .em{position:absolute;top:26px;right:30px;width:50px}
+.envf .from{position:absolute;top:30px;right:92px;font-size:11px;line-height:1.6;color:var(--ink-2)}
+.envf .from b{font-weight:600;color:var(--deep);direction:ltr;display:inline-block}
+.envf .to{position:absolute;bottom:62px;left:40px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.envf .to b{color:var(--ink);font-size:15px}
+.envf .band{position:absolute;inset:auto 0 0 0;height:16px;background:linear-gradient(90deg,#3E1670,#8E5CF0)}
+.cardlet{width:200px;height:116px;bottom:34px;left:27%;background:linear-gradient(150deg,#8E5CF0,#6B3FC9);border-radius:8px;transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.cardlet img{width:44px}
+.cardlet span{font:600 11px/1 "Readex Pro",sans-serif;color:#fff;letter-spacing:.06em;opacity:.9}
+@media (max-width:900px){.desk{height:520px}.sheet-a4{transform:rotate(-7deg) scale(.7);transform-origin:top left;left:2%}.envb{transform:rotate(9deg) scale(.62);transform-origin:top right;right:0}.envf{transform:rotate(-4deg) scale(.62);transform-origin:top right;top:220px;right:4%}.cardlet{transform:rotate(12deg) scale(.7);left:4%;bottom:20px}}
