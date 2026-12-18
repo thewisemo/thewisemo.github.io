@@ -154,3 +154,34 @@ footer img{width:52px}
 footer p{margin:0;font-size:15px;line-height:1.8}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* paper sketch → final */
+.sketch-sec{background:linear-gradient(180deg,#f4f0ea,#ebe5dc)}
+.sketch-row{display:grid;grid-template-columns:1.25fr auto 1fr;align-items:center;gap:clamp(20px,4vw,56px);margin-top:40px}
+.sketch-row figure{margin:0;position:relative}
+.sketch-row figcaption{margin-top:16px;font-size:14px;color:#5d5566;text-align:center}
+.paper{padding:clamp(18px,3vw,36px);border-radius:3px;transform:rotate(-2.2deg);
+ background:
+  radial-gradient(120% 90% at 30% 20%,rgba(255,252,244,.9),rgba(255,252,244,0) 60%),
+  radial-gradient(140% 120% at 50% 50%,transparent 55%,rgba(90,70,40,.16)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+  #f7f3ea;
+ box-shadow:0 1px 1px rgba(60,40,20,.12),0 18px 40px -12px rgba(60,40,20,.35),0 40px 80px -30px rgba(60,40,20,.25)}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.25),transparent 40%,rgba(0,0,0,.05) 85%)}
+.paper svg{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.paper figcaption{font-style:italic;transform:rotate(2.2deg)}
+.pen{stroke-dasharray:1;stroke-dashoffset:1}
+.shade,.guides{opacity:0}
+.sketch-row.on .guides{opacity:.55;transition:opacity .8s}
+.sketch-row.on .p1{animation:pen 2.6s cubic-bezier(.45,.1,.35,1) .3s forwards}
+.sketch-row.on .p2{animation:pen 2.4s cubic-bezier(.45,.1,.35,1) .9s forwards}
+.sketch-row.on .p3{animation:pen 2.2s cubic-bezier(.45,.1,.35,1) 1.4s forwards}
+.sketch-row.on .shade{opacity:1;transition:opacity 1.4s 2.6s}
+@keyframes pen{to{stroke-dashoffset:0}}
+.sk-arrow{color:#8a7f96;width:56px}
+.sk-arrow svg{width:100%;display:block}
+.final{background:#fff;border-radius:28px;padding:clamp(28px,4vw,52px);box-shadow:0 24px 60px -24px rgba(62,22,112,.3);opacity:0;transform:translateY(14px) scale(.97)}
+.final svg{display:block;width:100%;height:auto}
+.sketch-row.on .final{opacity:1;transform:none;transition:opacity .9s 3.6s,transform .9s cubic-bezier(.2,.8,.2,1) 3.6s}
+@media (max-width:760px){.sketch-row{grid-template-columns:1fr}.sk-arrow{transform:rotate(-90deg);margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.pen{stroke-dashoffset:0}.shade,.final{opacity:1;transform:none}}
+.sketch-sec .sizes{margin-top:56px}
