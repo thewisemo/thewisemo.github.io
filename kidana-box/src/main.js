@@ -7,7 +7,7 @@ const $ = (s) => document.querySelector(s), root = document.documentElement, sta
 const mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 720, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: location.hash === '#shot' }); } catch (e) { stage.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 2 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.03;
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 2 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .88;
 
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 1, 400), BG = new THREE.Color('#3a241b'); scene.background = BG; scene.fog = new THREE.Fog(BG, 140, 290);
 const ctl = new OrbitControls(cam, renderer.domElement); Object.assign(ctl, { enableDamping: true, dampingFactor: .07, enablePan: false, minPolarAngle: .55, maxPolarAngle: 1.52, minDistance: 26, maxDistance: 190, rotateSpeed: mobile ? .75 : .6, zoomSpeed: .7 });
@@ -32,7 +32,7 @@ const contact = (w, d, o) => { const c = document.createElement('canvas'); c.wid
 
 // ---------------------------------------------------------------- textures
 const tl = new THREE.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy(); let done = 0, need = 0;
-const T = (u, srgb = true, rep) => new Promise((r) => { need++; tl.load('tex/' + u + '?v=8', (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } done++; $('#bar').style.transform = `scaleX(${done / need})`; r(t); }, undefined, () => { done++; r(null); }); });
+const T = (u, srgb = true, rep) => new Promise((r) => { need++; tl.load('tex/' + u + '?v=9', (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } done++; $('#bar').style.transform = `scaleX(${done / need})`; r(t); }, undefined, () => { done++; r(null); }); });
 function ropeTex() { // two-ply braid, drawn once
   const W = 128, H = 64, c = document.createElement('canvas'), n = document.createElement('canvas'); c.width = n.width = W; c.height = n.height = H; const x = c.getContext('2d'), y = n.getContext('2d'), a = x.createImageData(W, H), b = y.createImageData(W, H), h = (i, j) => { const u = i / W, v = j / H, p = Math.abs(Math.sin(Math.PI * (4 * u + 2 * v))), q = Math.abs(Math.sin(Math.PI * (4 * u - 2 * v))); return Math.max(p * (Math.floor(4 * u - 2 * v) & 1 ? 1 : .7), q * (Math.floor(4 * u + 2 * v) & 1 ? .7 : 1)); };
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = (j * W + i) * 4, v = h(i, j), dx = h(i + 1, j) - h(i - 1, j), dy = h(i, j + 1) - h(i, j - 1), s = .62 + .38 * v; a.data.set([240 * s, 224 * s, 194 * s, 255], k); b.data.set([128 - dx * 150, 128 + dy * 150, 235, 255], k); }
@@ -76,7 +76,7 @@ async function closeBag() {
   camTo([0, 22, 0], fit(p.D0) * 1.5, .04, .34, 1700); await tween(3200, (k) => { S.out = 1 - k; place(); }, (t) => t); camTo(p.T0, fit(p.D0), -.3, .13, 1400); await tween(1900, (k) => { S.open = 1 - k; place(); }, soft); S.busy = false; ui();
 }
 let want = 0, run = false, near = false, rear = false;
-const view = () => { const p = spots(), q = p.cal; return S.out < .5 ? [p.T0, fit(p.D0)] : near ? [portrait() ? [q[0], 9.4, q[1]] : [q[0] * .9, 11.4, q[1]], portrait() ? fit(64) : fit(57)] : [p.T, fit(p.D)]; };
+const view = () => { const p = spots(), q = p.cal; return S.out < .5 ? [p.T0, fit(p.D0)] : near ? [portrait() ? [q[0], 7.6, q[1]] : [q[0] * .9, 11.4, q[1]], portrait() ? fit(76) : fit(57)] : [p.T, fit(p.D)]; };
 function look(n) { if (n === near || S.busy || S.out < .5) return; near = n; camTo(...view(), rear ? Math.PI : n ? (portrait() ? .06 : .16) : 0, n ? .14 : spots().el, 1300); }
 async function flipTo(n) { want = clamp(n, 0, LEAVES - 1); look(want > 0); ui(); if (run) return; run = true; while (Math.round(S.flip) !== want) { const a = Math.round(S.flip), b = a + Math.sign(want - a); await tween(Math.abs(want - a) > 2 ? 330 : 950, (k) => { S.flip = lerp(a, b, k); flips(cal); }, (t) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2); S.flip = b; } run = false; }
 
