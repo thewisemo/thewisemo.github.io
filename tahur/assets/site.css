@@ -242,3 +242,13 @@ footer .credit .mm{font-weight:700;color:#fff;font-size:15px}
 .gift svg{width:100%;height:100%;display:block}
 .gift figcaption{position:absolute;bottom:18px;right:22px;font-size:14px;color:var(--ink-2)}
 @media (max-width:900px){.gifts{grid-template-columns:1fr}}
+/* photo mockups */
+.photo{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1;background:#eee}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.wide{aspect-ratio:16/9}
+.photo figcaption{position:absolute;bottom:16px;right:16px;font-size:13px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.86);backdrop-filter:blur(6px);padding:6px 12px;border-radius:12px}
+.gifts{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.gifts{grid-template-columns:1fr}}
+.gifts{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.gifts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.gifts{grid-template-columns:1fr}}
