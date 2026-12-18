@@ -185,3 +185,6 @@ footer p{margin:0;font-size:15px;line-height:1.8}
 @media (max-width:760px){.sketch-row{grid-template-columns:1fr}.sk-arrow{transform:rotate(-90deg);margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.pen{stroke-dashoffset:0}.shade,.final{opacity:1;transform:none}}
 .sketch-sec .sizes{margin-top:56px}
+footer .credit{margin-top:48px;padding-top:24px;border-top:1px solid rgba(233,221,247,.18);justify-content:center;gap:12px;font-size:14px;color:rgba(233,221,247,.75)}
+footer .credit .sig img{width:auto;height:26px;display:block}
+footer .credit .mm{font-weight:700;color:#fff;font-size:15px}
