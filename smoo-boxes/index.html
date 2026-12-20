@@ -207,7 +207,7 @@ const DGOLD='#9C7631';
 // one colour per product (product index into PRODUCTS, name as printed on the base)
 const LIGHT=[['رملي','#E6D3B0','#7A5A2A',0,'رهايف خفايف'],['وردي','#EED8D2','#8A3E3A',1,'كوكيز شوكولاته'],['فستقي','#D9E0C4','#4E6338',2,'كوكيز حساوي'],['كريمي','#EFE4CC','#8C6A2E',3,'تمرية بطحينة'],['سماوي','#D3E1E6','#2F5866',4,'معمول تمر']];
 // client's new colour request (Dec 20): [name, ground, deep accent, ground CMYK, accent CMYK]
-const NEWC=[['أخضر بيرين فاتح','#D2ECE8','#00A99D','C16 M0 Y8 K0','C85 M5 Y45 K0'],['أخضر بيرين','#00A99D','#0E5C57','C85 M5 Y45 K0','C90 M35 Y60 K40'],['رمادي فاتح','#DADBD9','#4D5153','C3 M2 Y4 K14','C30 M20 Y15 K68'],['بني فاتح','#C9A98A','#5B3E2A','C18 M32 Y48 K5','C35 M60 Y75 K55'],['بيج فاتح','#EEE4D2','#8B6F4C','C5 M8 Y18 K0','C30 M42 Y65 K25'],['رصاصي','#A2A6A8','#3D4246','C38 M28 Y28 K8','C70 M60 Y55 K50']];
+const NEWC=[['أخضر بيرين فاتح','#D2ECE8','#00A99D','C16 M0 Y8 K0','C85 M5 Y45 K0'],['أخضر بيرين','#00A99D','#FFFFFF','C85 M5 Y45 K0','أبيض · بدون حبر (لون الكرتون)'],['رمادي فاتح','#DADBD9','#4D5153','C3 M2 Y4 K14','C30 M20 Y15 K68'],['بني فاتح','#C9A98A','#5B3E2A','C18 M32 Y48 K5','C35 M60 Y75 K55'],['بيج فاتح','#EEE4D2','#8B6F4C','C5 M8 Y18 K0','C30 M42 Y65 K25'],['رصاصي','#8E9396','#FFFFFF','C45 M33 Y32 K15','أبيض · بدون حبر (لون الكرتون)']];
 const LCM=[['C0 M8 Y23 K10','C0 M26 Y66 K52'],['C0 M9 Y12 K7','C0 M55 Y58 K46'],['C3 M0 Y12 K12','C21 M0 Y43 K61'],['C0 M5 Y15 K6','C0 M24 Y67 K45'],['C8 M2 Y0 K10','C54 M14 Y0 K60']];
 const OPTIONS=[
  {id:6,chosen:true,light:true,nw:true,short:'ألوان جديدة',name:'سعف · ألوان جديدة',sub:'ألوان مقترحة من العميل (أخضر بيرين + الرماديات والبيج)',plates:['o1_base.webp','o1_gold.webp'],
@@ -248,7 +248,8 @@ function compose(p,inks,paper=PAPER){
   const c=document.createElement('canvas');c.width=p.w;c.height=p.h;const x=c.getContext('2d');
   const im=x.createImageData(p.w,p.h),o=im.data,pp=hex(paper),ik=inks.map(hex);
   for(let i=0,n=p.w*p.h;i<n;i++){let r=pp[0],g=pp[1],b=pp[2];
-    for(let k=0;k<ik.length;k++){const cv=p.data[k][i];if(!cv)continue;const f=cv/255;
+    const ko=inks[1]==='#FFFFFF';
+    for(let k=0;k<ik.length;k++){if(ko&&k)break;let cv=p.data[k][i];if(ko)cv=cv*(1-p.data[1][i]/255);if(!cv)continue;const f=cv/255;
       r*=1-f*(1-ik[k][0]/255);g*=1-f*(1-ik[k][1]/255);b*=1-f*(1-ik[k][2]/255);}
     const j=i*4;o[j]=r;o[j+1]=g;o[j+2]=b;o[j+3]=255;}
   x.putImageData(im,0,0);return c;
