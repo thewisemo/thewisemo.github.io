@@ -49,6 +49,8 @@ aside{grid-column:1;grid-row:2;background:var(--paper);border-inline-start:1px s
 .chip i{position:absolute;inset:22% 22% auto auto;width:28%;height:28%;border-radius:50%}
 .cname{margin-top:10px;font-size:13px;color:var(--ink)}
 .cname em{font-style:normal;color:var(--muted);font-size:12px}
+.cmyk{margin-top:8px;font-size:12px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.cmyk b{display:none;width:100%;font-size:12.5px}.cmyk span{display:inline-flex;align-items:center;gap:5px}.cmyk i{width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}.cmyk code{direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px}
+.opt.chosen.nw{border-color:#00A99D}.opt.chosen.nw::after{content:'ألوان جديدة';background:#00A99D}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btn{padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center;justify-content:center;transition:.2s}
 .btn:hover{border-color:var(--wine);color:var(--wine)}
@@ -116,7 +118,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
   .opt span,.opt .long{display:none}.opt .short{display:block;font-size:13px}
   .chips{grid-template-columns:repeat(6,1fr);justify-items:center}
   .chip{width:34px;height:34px}
-  .cname{display:none}
+  .cname{display:none}.cmyk b{display:block}.cmyk{margin-top:6px;font-size:11px}
   .acts{grid-template-columns:repeat(5,1fr);gap:5px}
   .btn{flex-direction:column;gap:3px;font-size:11px;padding:8px 2px;border-radius:10px}
   .btn.wide{grid-column:auto}
@@ -139,7 +141,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <span class="logo" id="hlogo"></span>
     <span class="sp"></span>
     <span class="pill">250 × 185 × 55 مم · حامل بحبل + درج داخلي</span>
-    <h1>معاينة علب الهدايا<small>الخيار المعتمد · سعف · 5 ألوان فاتحة</small></h1>
+    <h1>معاينة علب الهدايا<small>الخيار المعتمد · سعف · ألوان جديدة مع كود CMYK</small></h1>
   </header>
 
   <main>
@@ -166,6 +168,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
       <div class="lbl" id="clbl">رينج الألوان · 6 ألوان</div>
       <div class="chips" id="chips"></div>
       <div class="cname" id="cname"></div>
+      <div class="cmyk" id="cmyk" hidden></div>
     </section>
     <section>
       <div class="lbl">المعاينة</div>
@@ -203,13 +206,19 @@ const GOLD='#E3C27A', PAPER='#FBFAF6';
 const DGOLD='#9C7631';
 // one colour per product (product index into PRODUCTS, name as printed on the base)
 const LIGHT=[['رملي','#E6D3B0','#7A5A2A',0,'رهايف خفايف'],['وردي','#EED8D2','#8A3E3A',1,'كوكيز شوكولاته'],['فستقي','#D9E0C4','#4E6338',2,'كوكيز حساوي'],['كريمي','#EFE4CC','#8C6A2E',3,'تمرية بطحينة'],['سماوي','#D3E1E6','#2F5866',4,'معمول تمر']];
+// client's new colour request (Dec 20): [name, ground, deep accent, ground CMYK, accent CMYK]
+const NEWC=[['أخضر بيرين فاتح','#D2ECE8','#00A99D','C16 M0 Y8 K0','C85 M5 Y45 K0'],['أخضر بيرين','#00A99D','#0E5C57','C85 M5 Y45 K0','C90 M35 Y60 K40'],['رمادي فاتح','#DADBD9','#4D5153','C3 M2 Y4 K14','C30 M20 Y15 K68'],['بني فاتح','#C9A98A','#5B3E2A','C18 M32 Y48 K5','C35 M60 Y75 K55'],['بيج فاتح','#EEE4D2','#8B6F4C','C5 M8 Y18 K0','C30 M42 Y65 K25'],['رصاصي','#A2A6A8','#3D4246','C38 M28 Y28 K8','C70 M60 Y55 K50']];
+const LCM=[['C0 M8 Y23 K10','C0 M26 Y66 K52'],['C0 M9 Y12 K7','C0 M55 Y58 K46'],['C3 M0 Y12 K12','C21 M0 Y43 K61'],['C0 M5 Y15 K6','C0 M24 Y67 K45'],['C8 M2 Y0 K10','C54 M14 Y0 K60']];
 const OPTIONS=[
+ {id:6,chosen:true,light:true,nw:true,short:'ألوان جديدة',name:'سعف · ألوان جديدة',sub:'ألوان مقترحة من العميل (أخضر بيرين + الرماديات والبيج)',plates:['o1_base.webp','o1_gold.webp'],
+  inks:'حبرين سبوت: لون الأرضية + درجته الغامقة',
+  colors:NEWC.map(([n,c,d,cc,cd])=>({n,c,inks:[c,d],body:c,acc:d,cm:[cc,cd]}))},
  {id:4,chosen:true,light:true,short:'درجة غامقة',name:'سعف فاتح · درجة غامقة',sub:'السعف والشعار بدرجة غامقة من نفس اللون',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: اللون الفاتح + درجته الغامقة',
-  colors:LIGHT.map(([n,c,d,pi,pn])=>({n,c,inks:[c,d],body:c,acc:d,pi,pn}))},
+  colors:LIGHT.map(([n,c,d,pi,pn],k)=>({n,c,inks:[c,d],body:c,acc:d,pi,pn,cm:LCM[k]}))},
  {id:5,chosen:true,light:true,short:'ذهبي غامق',name:'سعف فاتح · ذهبي غامق',sub:'السعف والشعار بذهبي غامق موحّد',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: اللون الفاتح + ذهبي غامق',
-  colors:LIGHT.map(([n,c,d,pi,pn])=>({n,c,inks:[c,DGOLD],body:c,acc:DGOLD,pi,pn}))},
+  colors:LIGHT.map(([n,c,d,pi,pn],k)=>({n,c,inks:[c,DGOLD],body:c,acc:DGOLD,pi,pn,cm:[LCM[k][0],'C0 M24 Y69 K39']}))},
  {id:1,short:'سعف',name:'الخيار الأول · سعف',sub:'سعف ذهبي متناثر على لون المنتج',plates:['o1_base.webp','o1_gold.webp'],
   inks:'حبرين سبوت: لون المنتج + ذهبي',
   colors:[['شوكولاتة','#3B2519'],['عنابي','#5E1A26'],['حساوي','#24392E'],['كحلي','#1E2A44'],['برقوقي','#40223A'],['فحمي','#262423']].map(([n,c])=>({n,c,inks:[c,GOLD],body:c}))},
@@ -300,9 +309,9 @@ async function baseCanvas(opt,col,variant='A',pi=0){
     const lh=28*S,lw=lh*361/220;x.drawImage(tint(lg,lw,lh,ink),Wp-11*S-lw,(Hp-lh)/2);
     x.fillStyle=ink;x.fillRect(Wp-11*S-lw-6*S,13*S,1.5,Hp-26*S);
     const tx=Wp-11*S-lw-11*S;x.textAlign='right';
-    x.font='700 '+3.8*S+'px '+FONT;x.fillText('سمو النخيل · '+(col.pn||'حلويات التمر'),tx,15.5*S);
-    let by0=21*S;if(opt.chosen&&!col.pn){const pl='رهايف خفايف · كوكيز شوكولاته · كوكيز حساوي · تمرية بطحينة · معمول تمر';let fs=2.5;x.font='500 '+fs*S+'px '+FONT;const mw=tx-122*S;while(x.measureText(pl).width>mw&&fs>1.6){fs-=.05;x.font='500 '+fs*S+'px '+FONT;}x.fillText(pl,tx,20.6*S);by0=25.2*S;}
-    x.font='400 '+2.2*S+'px '+FONT;['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض','ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'].forEach((t,i)=>x.fillText(t,tx,by0+i*(opt.chosen&&!col.pn?3.75:4.1)*S));
+    x.font='700 '+3.8*S+'px '+FONT;x.fillText(opt.nw?'سمو النخيل':'سمو النخيل · '+(col.pn||'حلويات التمر'),tx,15.5*S);
+    let by0=21*S;if(opt.chosen&&!col.pn&&!opt.nw){const pl='رهايف خفايف · كوكيز شوكولاته · كوكيز حساوي · تمرية بطحينة · معمول تمر';let fs=2.5;x.font='500 '+fs*S+'px '+FONT;const mw=tx-122*S;while(x.measureText(pl).width>mw&&fs>1.6){fs-=.05;x.font='500 '+fs*S+'px '+FONT;}x.fillText(pl,tx,20.6*S);by0=25.2*S;}
+    x.font='400 '+2.2*S+'px '+FONT;['إنتاج مصنع سمو النخيل للصناعة','المملكة العربية السعودية - الرياض','ترخيص صناعي 451110130098','smooalnakhel.com · @smooalnakhel','حاصلين على شهادة HACCP · يحفظ في مكان بارد وجاف'].forEach((t,i)=>x.fillText(t,tx,by0+i*(opt.chosen&&!col.pn&&!opt.nw?3.75:4.1)*S));
     const qs=26*S,qx=92*S,qy=(Hp-qs)/2-2.5*S;
     x.fillStyle=ink;x.fillRect(qx-2*S,qy-2*S,qs+4*S,qs+4*S);x.drawImage(tint(qr,qs,qs,onInk),qx,qy);
     x.fillStyle=ink;x.textAlign='center';x.font='500 '+2.3*S+'px '+FONT;x.fillText(opt.chosen?'تسوّق من متجرنا':'المكونات والقيم الغذائية',qx+qs/2,qy+qs+5.8*S);
@@ -463,7 +472,7 @@ async function showHero(){
   if(hero){const o=hero.userData.open;g.userData.open=o;g.userData.target=hero.userData.target;stage.remove(hero);}
   hero=g;if(!state.range)stage.add(hero);
   $('t-name').textContent=opt.name;updSub();
-  $('cname').innerHTML=col.pn?`<b>${col.pn}</b> · ${col.n} <em>${col.c.toUpperCase()}</em>`:`<b>${col.n}</b> <em>${col.c.toUpperCase()}</em>`;$('clbl').textContent=opt.chosen?'لون لكل منتج · 5 منتجات':'رينج الألوان · 6 ألوان';
+  $('cname').innerHTML=col.pn?`<b>${col.pn}</b> · ${col.n} <em>${col.c.toUpperCase()}</em>`:`<b>${col.n}</b> <em>${col.c.toUpperCase()}</em>`;$('clbl').textContent=opt.nw?'ألوان جديدة · 6 ألوان':opt.chosen?'لون لكل منتج · 5 منتجات':'رينج الألوان · 6 ألوان';$('cmyk').hidden=!col.cm;if(col.cm)$('cmyk').innerHTML=`<b>${col.n}</b><span><i style="background:${col.c}"></i>الأرضية <code>${col.cm[0]}</code></span><span><i style="background:${col.acc}"></i>السعف والشعار <code>${col.cm[1]}</code></span>`;
   $('spec').innerHTML=`<b>المقاس:</b> 25 × 18.5 × 5.5 سم · الوجهين نفس التصميم<br><b>الداخلي:</b> درج مفتوح من ناحية بحافة مقوّاة 1 سم في الداير، بنفس لون الحامل ومغلّف شرينك شفاف`;
 }
 async function showRange(){
@@ -480,7 +489,7 @@ function renderOpts(){
   OPTIONS.forEach((o,i)=>{
     if(i==OPTIONS.findIndex(o=>!o.chosen)){const t=document.createElement('button');t.className='oldtg';t.textContent=showOld?'إخفاء الخيارات السابقة ▴':'الخيارات السابقة (3) ▾';t.onclick=()=>{showOld=!showOld;renderOpts();};$('opts').append(t);}
     if(!o.chosen&&!showOld&&i!=state.opt)return;
-    const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'')+(o.chosen?' chosen':'');
+    const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'')+(o.chosen?' chosen':'')+(o.nw?' nw':'');
     const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
     const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.chosen?'✓':o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
     plates(o,.094).then(p=>c.getContext('2d').drawImage(compose(p,o.colors[0].inks),0,0,192,142));
