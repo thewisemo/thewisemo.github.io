@@ -98,7 +98,7 @@ footer img{width:150px;margin:0 auto 22px}
 .parts li{flex-direction:row-reverse}
 .tile>img.mkl{width:78%}
 
-.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:30px}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:30px}
 .faces img{width:100%;border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
 .faces figcaption{font-size:13px;color:var(--mut);margin-top:12px}
 @media (max-width:900px){.faces{grid-template-columns:minmax(0,1fr)}}
