@@ -94,18 +94,34 @@
 
 <section id="cards" class="sec">
   <div class="head"><h2>الكروت: QR واحد يفتح كل شيء</h2><p>الكارت الورقي صار خفيف: الاسم والمسمى ورقم واحد. الباقي كله في صفحة بيانات تنفتح بمسحة واحدة، وهي نفس الصفحة اللي راح تفتحها شريحة الـNFC بعدين.</p></div>
-  <div class="faces">
-    <figure><img src="assets/mockups/card-mohamed-front.jpg" alt="كارت محمد غالب الحرازي" loading="lazy"><figcaption>محمد غالب الحرازي · الرئيس التنفيذي</figcaption></figure>
-    <figure><img src="assets/mockups/card-faisal-front.jpg" alt="كارت فيصل طه الدبعي" loading="lazy"><figcaption>فيصل طه الدبعي · المدير العام</figcaption></figure>
-    <figure><img src="assets/mockups/card-mostafa-front.jpg" alt="كارت مصطفى راضي" loading="lazy"><figcaption>مصطفى راضي · مبيعات</figcaption></figure>
-    <figure><img src="assets/mockups/card-back.jpg" alt="ظهر الكارت وعليه رمز QR" loading="lazy"><figcaption>الظهر · لكل واحد رمز QR يفتح صفحته</figcaption></figure>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="new" role="tab">تصميم 2027</button>
+    <button class="tab" data-t="classic" role="tab">التصميم السابق</button>
+  </div>
+  <div class="pane" id="pane-new">
+    <div class="faces">
+      <figure><img src="assets/mockups/card-mohamed-front.jpg?v=3" alt="كارت محمد غالب الحرازي" loading="lazy"><figcaption>محمد غالب الحرازي · الرئيس التنفيذي</figcaption></figure>
+      <figure><img src="assets/mockups/card-faisal-front.jpg?v=3" alt="كارت فيصل طه الدبعي" loading="lazy"><figcaption>فيصل طه الدبعي · المدير العام</figcaption></figure>
+      <figure><img src="assets/mockups/card-mostafa-front.jpg?v=3" alt="كارت مصطفى راضي" loading="lazy"><figcaption>مصطفى راضي · مبيعات</figcaption></figure>
+      <figure><img src="assets/mockups/card-back.jpg?v=3" alt="ظهر الكارت" loading="lazy"><figcaption>الظهر · لكل واحد رمز QR يفتح صفحته</figcaption></figure>
+    </div>
+    <div class="row"><a class="btn" href="assets/print/kinda-cards-all.pdf" download>تحميل كروت 2027 للثلاثة PDF</a></div>
+  </div>
+  <div class="pane" id="pane-classic" hidden>
+    <div class="faces">
+      <figure><img src="assets/mockups/classic-mohamed-front.jpg?v=3" alt="كارت محمد غالب الحرازي" loading="lazy"><figcaption>محمد غالب الحرازي · الرئيس التنفيذي</figcaption></figure>
+      <figure><img src="assets/mockups/classic-faisal-front.jpg?v=3" alt="كارت فيصل طه الدبعي" loading="lazy"><figcaption>فيصل طه الدبعي · المدير العام</figcaption></figure>
+      <figure><img src="assets/mockups/classic-mostafa-front.jpg?v=3" alt="كارت مصطفى راضي" loading="lazy"><figcaption>مصطفى راضي · مبيعات</figcaption></figure>
+      <figure><img src="assets/mockups/classic-back.jpg?v=3" alt="ظهر الكارت" loading="lazy"><figcaption>الظهر · واحد للكل</figcaption></figure>
+    </div>
+    <div class="row"><a class="btn" href="assets/print/kinda-cards-classic-all.pdf" download>تحميل كروت التصميم السابق للثلاثة PDF</a></div>
   </div>
   <div class="row">
-    <a class="btn" href="assets/print/kinda-cards-all.pdf" download>تحميل كروت الثلاثة في ملف واحد PDF</a>
     <a class="btn ghost dk" href="c/mohamed/">صفحة بيانات محمد</a>
     <a class="btn ghost dk" href="c/faisal/">صفحة بيانات فيصل</a>
     <a class="btn ghost dk" href="c/mostafa/">صفحة بيانات مصطفى</a>
   </div>
+  <script>document.querySelectorAll('#cards .tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('#cards .tab').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('#cards .pane').forEach(function(p){p.hidden=p.id!=='pane-'+b.dataset.t})}})</script>
 </section>
 
 <section id="screen" class="sec alt">

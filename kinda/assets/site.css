@@ -102,3 +102,8 @@ footer img{width:150px;margin:0 auto 22px}
 .faces img{width:100%;border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
 .faces figcaption{font-size:13px;color:var(--mut);margin-top:12px}
 @media (max-width:900px){.faces{grid-template-columns:minmax(0,1fr)}}
+
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:rgba(17,17,17,.07);margin-bottom:28px}
+.tab{font:inherit;font-weight:700;font-size:15px;border:0;background:none;color:#111;padding:11px 24px;border-radius:999px;cursor:pointer}
+.tab.on{background:#111;color:#fff}
+.pane .row{margin-bottom:26px}
