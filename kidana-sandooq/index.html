@@ -34,6 +34,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #main{min-height:52px;padding:0 28px;border-radius:14px;background:var(--ink);color:#3a241b;font-weight:600;transition:transform .15s}
 #main:active{transform:scale(.97)}
 .tools{display:flex;gap:4px}
+.sw{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--soft)}
+.sw button{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .15s,box-shadow .2s}
+.sw button[aria-checked=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold);transform:scale(1.08)}
 .tools button{min-height:52px;padding:0 14px;border-radius:14px;display:flex;align-items:center;gap:9px;font-size:.92rem;transition:background .2s}
 .tools button:hover{background:rgba(246,236,223,.12)}
 .tools button[aria-pressed=true]{background:rgba(217,173,108,.24);color:#fff}
@@ -45,9 +48,9 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .load i{display:block;width:180px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
 .load i b{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .25s}
 .ready .load{opacity:0;visibility:hidden}
-.hint{position:absolute;inset-inline:0;bottom:calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:.9rem;pointer-events:none;transition:opacity .5s}
+.hint{position:absolute;inset-inline:0;bottom:calc(96px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:.9rem;pointer-events:none;transition:opacity .5s}
 .touched .hint{opacity:0}
-@media (max-width:700px){.tools b{display:none}.me span{display:none}.spec{font-size:.8rem}.hint{bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (max-width:700px){.bar{flex-wrap:wrap;justify-content:center}.sw span{display:none}.tools b{display:none}.me span{display:none}.spec{font-size:.8rem}.hint{bottom:calc(150px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -55,10 +58,14 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <canvas id="gl" tabindex="0" aria-label="مجسم صندوق كدانة، اسحب للف حواليه"></canvas>
 <svg id="dims" aria-hidden="true"></svg>
 <header class="top"><div class="me"><img src="kinda.png" alt="كندة"><span>صندوق كدانة</span></div></header>
-<div class="spec"><b>صندوق أكريليك أسطواني</b><span>القطر الداخلي 50 سم · الارتفاع 50 سم من غير الغطاء</span><span>فتحة الغطاء 20 × 0.5 سم</span></div>
+<div class="spec"><b>صندوق أكريليك أسطواني</b><span>القطر الداخلي 50 سم · الارتفاع 50 سم من غير الغطاء</span><span>فتحة الغطاء 20 × 0.5 سم</span><span>الغطاء بتلات ألوان من الهوية</span></div>
 <p class="hint">اسحب بصباعك تلف حواليه</p>
 <nav class="bar">
 <button id="main">افتح الغطاء</button>
+<div class="sw" role="radiogroup" aria-label="لون الغطاء"><span>لون الغطاء</span>
+<button role="radio" aria-checked="true" data-c="off" title="أوف وايت" style="--c:#F0E9DD"></button>
+<button role="radio" aria-checked="false" data-c="gold" title="ذهبي" style="--c:#B59666"></button>
+<button role="radio" aria-checked="false" data-c="grey" title="رمادي" style="--c:#4C4F53"></button></div>
 <div class="tools">
 <button id="spin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><b>لف تلقائي</b></button>
 <button id="dimb" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/></svg><b>المقاسات</b></button>
@@ -66,6 +73,6 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 </div></nav>
 <div class="load"><p>جاري تحميل المجسم</p><i><b id="pb"></b></i></div>
 </div>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
