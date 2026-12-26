@@ -8,7 +8,7 @@
 <title>يوم السعادة · كدانة</title>
 <meta property="og:title" content="يوم السعادة · كدانة">
 <meta property="og:description" content="شعار اليوم، وستيكر بوكس الساندويتش، وعربية التوزيع بالمقاسات.">
-<meta property="og:image" content="https://thewisemo.github.io/kidana-happy/og.jpg?v=1">
+<meta property="og:image" content="https://thewisemo.github.io/kidana-happy/og.jpg?v=2">
 <link rel="icon" href="favicon.png" type="image/png">
 <style>
 @font-face{font-family:Plex;src:url(../fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400;font-display:swap}
@@ -35,13 +35,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #main:active{transform:scale(.97)}
 .tools{display:flex;gap:4px}
 .acts{display:flex;gap:8px}
+.lo{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(24,13,8,.45)}.lo button{min-height:44px;padding:0 14px;border-radius:10px;font-size:.92rem}.lo button[aria-checked=true]{background:var(--gold);color:#2a1912;font-weight:600}
 .sec{min-height:52px;padding:0 18px;border-radius:14px;background:rgba(246,236,223,.12);font-weight:600;transition:background .2s,opacity .2s}
 .sec:hover{background:rgba(246,236,223,.2)}.sec:disabled{opacity:.35;cursor:default}
 .opts{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(24,13,8,.45)}
 .opts button{min-height:40px;padding:0 18px;border-radius:10px;font-size:.95rem;transition:background .2s}
 .opts button[aria-selected=true]{background:var(--ink);color:#3a241b;font-weight:600}
 .spec span.k{color:var(--gold)}
-.dl{position:absolute;top:calc(86px + env(safe-area-inset-top));inset-inline-end:var(--pad);width:190px;pointer-events:none}
+.dl{position:absolute;top:calc(84px + env(safe-area-inset-top));inset-inline-end:var(--pad);width:170px;max-height:150px;object-fit:contain;object-position:left top;pointer-events:none}
 @media (max-width:700px){.dl{width:120px;top:calc(124px + env(safe-area-inset-top))}}
 .sw{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--soft)}
 .sw button{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:transform .15s,box-shadow .2s}
@@ -68,10 +69,10 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 <svg id="dims" aria-hidden="true"></svg>
 <header class="top"><div class="me"><img src="kinda.png" alt="كندة"><span>يوم السعادة · كدانة</span></div></header>
 <div class="opts" role="tablist"><button role="tab" data-m="box" aria-selected="true">بوكس الساندويتش</button><button role="tab" data-m="cart" aria-selected="false">عربية التوزيع</button></div>
-<img class="dl" src="logo.svg" alt="يوم السعادة"><div class="spec" id="spec"></div>
+<img class="dl" id="dl" src="logoA.svg" alt="يوم السعادة"><div class="spec" id="spec"></div>
 <p class="hint">اسحب بصباعك تلف حواليه</p>
 <nav class="bar">
-<div class="acts"><button id="main">افتح البوكس</button><button id="act2" class="sec">لف حواليه</button></div>
+<div class="lo" role="radiogroup" aria-label="الشعار"><button data-l="A" aria-checked="true">شعار ١</button><button data-l="B" aria-checked="false">شعار ٢</button></div><div class="acts"><button id="main">افتح البوكس</button><button id="act2" class="sec">لف حواليه</button></div>
 
 <div class="tools">
 <button id="spin" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><b>لف تلقائي</b></button>
@@ -80,6 +81,6 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 </div></nav>
 <div class="load"><p>جاري تحميل المجسم</p><i><b id="pb"></b></i></div>
 </div>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
