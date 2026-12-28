@@ -66,7 +66,7 @@ nav [aria-pressed=true]{color:var(--gold);background:#22351d;font-weight:700}
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const items=[['all','المجموعة كاملة'],['logo','الشعار مجسم'],['card','بطاقة العمل'],['folder','حامل الأوراق'],['c4','ظرف A4'],['dl','ظرف 22×11'],['lh','ورق المراسلات']];
-const acts={card:['اقلب البطاقة','ارجع للوجه'],folder:['افتح الحامل','أغلق الحامل'],c4:['اعرض الظهر','ارجع للوجه'],dl:['اعرض الظهر واللسان','ارجع للوجه']};
+const acts={card:['اقلب البطاقة','ارجع للوجه'],folder:['افتح الحامل','أغلق الحامل'],c4:['اعرض الظهر','ارجع للوجه'],dl:['اعرض الظهر','ارجع للوجه']};
 let cur='all',gold='flat',open=0,openTo=0,yaw=0,pitch=0,vy=0,vp=0,zoom=1,touched=false,token=0,root=null,anim=null,size=[1,1],renderer;
 $('nav').innerHTML=items.map(([k,t])=>`<button id="n-${k}" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
 const fail=()=>{const m=$('msg');m.hidden=false;m.innerHTML='<div><img alt="شعار زاد التقاضي" src="t/'+gold+'-logo.jpg">العرض المجسم يحتاج متصفحًا يدعم WebGL. جرّب فتحه من Chrome أو Safari.</div>'};
@@ -91,7 +91,7 @@ const bent=(w,h,t)=>{const g=new T.PlaneGeometry(w,h,1,40),p=g.attributes.positi
  const G=new T.Group(),a=new T.Mesh(g,mat(t));a.castShadow=a.receiveShadow=true;const bm=mat(WHITE);bm.side=T.BackSide;G.add(a,new T.Mesh(g,bm));return G};
 const ease=x=>x*x*(3-2*x);
 async function envelope(n,w,h,f){
- const [a,b]=await Promise.all([tex(n),n==='c4'?WHITE:tex(n+'f')]),G=new T.Group(),body=sheet(w,h,.02,a,WHITE);G.add(body);
+ const a=await tex(n),b=WHITE,G=new T.Group(),body=sheet(w,h,.02,a,WHITE);G.add(body);
  const seam=paper({color:new T.Color('#e2dfd2').convertSRGBToLinear()});
  [-1,1].forEach(s=>{const m=new T.Mesh(new T.BoxGeometry(.012,h,.004),seam);m.position.set(s*(w/2-.16),0,-.011);G.add(m)});
  const piv=new T.Group();piv.position.set(0,h/2,-.019);const fl=sheet(w,f,.008,b,WHITE);fl.position.y=f/2;piv.add(fl);G.add(piv);piv.rotation.x=-Math.PI*.994;
