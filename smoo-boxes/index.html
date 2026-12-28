@@ -141,7 +141,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
     <span class="logo" id="hlogo"></span>
     <span class="sp"></span>
     <span class="pill">250 × 185 × 55 مم · حامل بحبل + درج داخلي</span>
-    <h1>معاينة علب الهدايا<small>الخيار المعتمد · سعف · ألوان جديدة مع كود CMYK</small></h1>
+    <h1>معاينة علب الهدايا<small>التصميم المعتمد · سعف · 5 ألوان جاهزة للطباعة</small></h1>
   </header>
 
   <main>
@@ -161,7 +161,7 @@ main{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:
 
   <aside>
     <section>
-      <div class="lbl">الخيار المعتمد · نسختين للاختيار</div>
+      <div class="lbl">التصميم المعتمد</div>
       <div class="opts" id="opts"></div>
     </section>
     <section>
@@ -493,8 +493,8 @@ let showOld=false;
 function renderOpts(){
   $('opts').innerHTML='';
   OPTIONS.forEach((o,i)=>{
-    if(i==OPTIONS.findIndex(o=>!o.chosen)){const t=document.createElement('button');t.className='oldtg';t.textContent=showOld?'إخفاء الخيارات السابقة ▴':'الخيارات السابقة (3) ▾';t.onclick=()=>{showOld=!showOld;renderOpts();};$('opts').append(t);}
-    if(!o.chosen&&!showOld&&i!=state.opt)return;
+    if(i==OPTIONS.findIndex(o=>!o.fin)){const t=document.createElement('button');t.className='oldtg';t.textContent=showOld?'إخفاء التصاميم والألوان السابقة ▴':'التصاميم والألوان السابقة ('+(OPTIONS.length-1)+') ▾';t.onclick=()=>{showOld=!showOld;renderOpts();};$('opts').append(t);}
+    if(!o.fin&&!showOld&&i!=state.opt)return;
     const b=document.createElement('button');b.className='opt'+(i==state.opt?' on':'')+(o.chosen?' chosen':'')+(o.nw?' nw':'')+(o.fin?' fin':'');
     const c=document.createElement('canvas');c.width=192;c.height=142;b.append(c);
     const d=document.createElement('div');d.innerHTML=`<b class="long">${o.name}</b><b class="short">${o.chosen?'✓':o.id} · ${o.short}</b><span>${o.sub}</span>`;b.append(d);
