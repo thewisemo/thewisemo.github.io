@@ -69,7 +69,7 @@ const items=[['all','المجموعة كاملة'],['logo','الشعار مجس�
 const acts={card:['اقلب البطاقة','ارجع للوجه'],folder:['افتح الحامل','أغلق الحامل'],c4:['اعرض الظهر','ارجع للوجه'],dl:['اعرض الظهر','ارجع للوجه']};
 let cur='all',gold='flat',open=0,openTo=0,yaw=0,pitch=0,vy=0,vp=0,zoom=1,touched=false,token=0,root=null,anim=null,size=[1,1],renderer;
 $('nav').innerHTML=items.map(([k,t])=>`<button id="n-${k}" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('');
-const fail=()=>{const m=$('msg');m.hidden=false;m.innerHTML='<div><img alt="شعار زاد التقاضي" src="t/'+gold+'-logo.jpg">العرض المجسم يحتاج متصفحًا يدعم WebGL. جرّب فتحه من Chrome أو Safari.</div>'};
+const fail=()=>{const m=$('msg');m.hidden=false;m.innerHTML='<div><img alt="شعار زاد التقاضي" src="t/'+gold+'-logo.jpg?v=3">العرض المجسم يحتاج متصفحًا يدعم WebGL. جرّب فتحه من Chrome أو Safari.</div>'};
 try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true})}catch(e){fail()}
 if(renderer){
 const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
@@ -82,7 +82,7 @@ scene.add(new T.AmbientLight(0xffffff,.5));
 const sun=new T.DirectionalLight(0xffffff,.62);sun.position.set(-3,5,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0006;
 Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.5,far:25});scene.add(sun);
 const cache={},ld=new T.TextureLoader();
-const tex=n=>{const k=gold+'-'+n;return cache[k]||(cache[k]=new Promise((r,j)=>ld.load('t/'+k+'.jpg',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());r(t)},undefined,j)).catch(e=>{delete cache[k];throw e}))};
+const tex=n=>{const k=gold+'-'+n;return cache[k]||(cache[k]=new Promise((r,j)=>ld.load('t/'+k+'.jpg?v=3',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());r(t)},undefined,j)).catch(e=>{delete cache[k];throw e}))};
 const paper=o=>new T.MeshLambertMaterial(o);
 const GREEN='#182615',WHITE='#f6f5ef';
 const mat=x=>typeof x==='string'?paper({color:new T.Color(x).convertSRGBToLinear()}):paper({map:x});
