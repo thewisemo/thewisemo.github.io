@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#cfc8be">
+<title>حافلة شركة عزام الشريف · معاينة التصميم</title>
+<meta property="og:title" content="حافلة شركة عزام الشريف · معاينة التصميم"><meta property="og:description" content="خياران لتصميم الحافلة على مجسم ثلاثي الأبعاد."><meta property="og:image" content="https://thewisemo.github.io/abn-bus/og.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexSansArabic-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#26282a;--soft:#54514c;--gold:#b4964a;--card:#f6f3ee;--p:max(18px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;color:var(--ink);font:400 16px/1.55 Plex,Tahoma,sans-serif;overscroll-behavior:none;background:#cfc8be}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#stage{position:fixed;inset:0;height:100dvh;background:linear-gradient(#ddd8d0 0,#d2ccc3 48%,#b9b1a6 62%,#c6bfb5 100%)}
+#gl,#dims{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#dims{pointer-events:none;opacity:0;transition:opacity .25s;direction:ltr}.dm #dims{opacity:1}
+#dims path{stroke:var(--ink);stroke-width:1.6;fill:none}#dims text{font:600 16px Plex;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#e9e4dc;stroke-width:8px;stroke-linejoin:round;direction:rtl}
+.top{position:absolute;inset:0 0 auto;padding:calc(16px + env(safe-area-inset-top)) var(--p) 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none}
+.top h1{font-size:1.32rem;line-height:1.35;font-weight:600}.top p{color:var(--soft);font-size:.95rem;max-width:38ch;text-wrap:pretty}
+.top img{height:40px;width:auto}
+.bar{position:absolute;inset:auto 0 0;padding:10px var(--p) calc(18px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(38,40,42,.1)}.seg button{min-height:46px;padding:0 18px;border-radius:10px}
+.op button{font-weight:600}.op [aria-checked=true]{background:var(--ink);color:#fff}.op button:disabled{opacity:.5}
+.seg button:hover:not([aria-checked=true]){background:rgba(255,255,255,.4)}
+.t{display:flex;gap:6px}.t button{min-height:46px;padding:0 15px;border-radius:12px;background:rgba(255,255,255,.55)}.t button:hover{background:#fff}.t [aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+#err{position:absolute;inset:40% 20px auto;text-align:center;font-weight:600}
+dialog{margin:auto;width:min(1080px,94vw);max-height:90dvh;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(24,22,20,.6)}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}dialog h2{font-size:1.2rem}#fx{min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fl figure{min-width:0}.fl img{width:100%;display:block;border:1px solid #d6cfc4;background:#fff}.fl figcaption{margin-top:6px;font-size:.95rem}.fl b{font-weight:600}
+@media(max-width:760px){.top h1{font-size:1.08rem}.top p{font-size:.86rem}.top img{height:32px}.bar{justify-content:stretch}.seg{width:100%}.seg button{flex:1;padding:0 4px}.t{width:100%}.t button{flex:1;padding:0 4px;font-size:.92rem}.fl{grid-template-columns:1fr}#dims text{font-size:14px}}
+@media(max-height:480px){.top p{display:none}.seg button,.t button{min-height:40px;font-size:.86rem;padding:0 10px}.seg,.t{width:auto}}
+</style></head><body>
+<main id="stage"><canvas id="gl" aria-label="مجسم الحافلة، اسحب لتدويره"></canvas><svg id="dims" aria-hidden="true"></svg>
+<header class="top"><div><h1 id="nm">المسار الذهبي</h1><p id="ds"></p></div><img src="kinda.svg" alt="كنده"></header>
+<p id="err" hidden>تعذّر تحميل المجسم. حدّث الصفحة أو افتحها في متصفح أحدث.</p>
+<nav class="bar"><div class="seg op" role="radiogroup" aria-label="التصميم"><button role="radio" data-o="1">الخيار الأول</button><button role="radio" data-o="2">الخيار الثاني</button></div>
+<div class="seg" aria-label="زاوية العرض"><button data-v="right">اليمين</button><button data-v="left">اليسار</button><button data-v="front">الأمام</button><button data-v="rear">الخلف</button></div>
+<div class="t"><button id="spin" aria-pressed="true">دوران</button><button id="dim" aria-pressed="false">المقاسات</button><button id="fl">التصميم مفرودًا</button></div></nav></main>
+<dialog id="flat" aria-labelledby="fh"><header><h2 id="fh">التصميم مفرودًا</h2><button id="fx">إغلاق</button></header><div class="fl">
+<figure><img data-f="right" alt="الجانب الأيمن"><figcaption><b>الجانب الأيمن</b> 560 × 225 سم</figcaption></figure><figure><img data-f="left" alt="الجانب الأيسر"><figcaption><b>الجانب الأيسر</b> 560 × 225 سم</figcaption></figure>
+<figure><img data-f="front" alt="الأمام"><figcaption><b>الأمام</b> 230 × 30 سم</figcaption></figure><figure><img data-f="rear" alt="الخلف"><figcaption><b>الخلف</b> 142 × 75 سم</figcaption></figure></div></dialog>
+<script type="module" src="app.js"></script></body></html>
