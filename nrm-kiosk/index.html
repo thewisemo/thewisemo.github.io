@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نورماندي — شاشة العميل عند الكاشير</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1B1918">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#1B1918;--or:#F39200;--bg:#F3F0EA;--card:#fff;--mut:#6A655F;--line:#E2DDD4;--soft:#FBF4E6;--good:#1C7A4A}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.75 Cairo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ul,ol{list-style:none}
+.w{width:min(100% - 32px,640px);margin-inline:auto}
+header{background:var(--ink);color:#fff;padding:34px 0 30px}
+header .k{display:inline-block;background:var(--or);color:var(--ink);font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px;margin-bottom:12px}
+header h1{font-size:clamp(28px,7.4vw,40px);line-height:1.3;font-weight:800}
+header p{color:#D9D4CC;margin-top:10px;font-size:17px}
+.sum{display:grid;gap:10px;margin-top:22px}.sum li{display:flex;gap:12px;align-items:flex-start;background:#2A2725;border-radius:14px;padding:12px 14px}.sum b{color:var(--or)}
+.sum i{font-style:normal;font-size:22px;line-height:1.3}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+section{padding:34px 0 8px}section>.w>h2{font-size:25px;font-weight:800;line-height:1.35}section>.w>p.lead{color:var(--mut);margin-top:6px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px}
+.step .n{display:flex;gap:10px;align-items:center;margin-bottom:6px}.step .n span{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.step h3{font-size:19px;font-weight:800;line-height:1.4}.step p{color:#3B3733}.step p+p{margin-top:8px}
+.who{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:99px;background:var(--soft);color:#8A5200;margin-inline-start:auto;white-space:nowrap}
+.who.c{background:#E9F4EE;color:var(--good)}.who.a{background:#ECEAF6;color:#4A3F99}
+.shots{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+figure{margin:0;display:grid;gap:8px;justify-items:center;width:min(100%,250px)}
+figure.tab{width:min(100%,300px)}figure.wide{width:100%}.wide .dev{border-radius:14px;padding:4px;background:var(--line);box-shadow:none}.wide .dev img{border-radius:11px;background:#fff}
+figcaption{font-size:13.5px;color:var(--mut);text-align:center;line-height:1.5}
+.dev{width:100%;border-radius:28px;padding:9px;background:#1B1918;box-shadow:0 14px 34px rgba(27,25,24,.18)}
+.tab .dev{border-radius:22px;padding:14px}
+.dev img{display:block;width:100%;height:auto;border-radius:20px;cursor:zoom-in;background:#F0EDE6}.tab .dev img{border-radius:10px}
+.pair{display:grid;gap:12px;margin-top:14px}
+.lane{border-radius:14px;padding:12px 14px;background:var(--soft)}.lane.c{background:#EEF6F1}.lane b{display:block;font-size:14px}
+.note{margin-top:12px;border-inline-start:4px solid var(--or);background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.ok li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.ok li:last-child{border:0}.ok li::before{content:"✓";color:var(--good);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
+.flow{display:grid;gap:8px;margin-top:14px;counter-reset:f}.flow li{counter-increment:f;display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.flow li::before{content:counter(f);font-weight:800;background:var(--or);color:var(--ink);min-width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;margin-top:2px}
+/* the Odoo till — a drawing, not a screenshot */
+.pos{width:100%;background:#fff;border-radius:14px;overflow:hidden;font-size:12.5px;line-height:1.5;text-align:start;direction:rtl}
+.pos .bar{background:#714B67;color:#fff;padding:7px 10px;font-weight:700;display:flex;justify-content:space-between}
+.pos .ln{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #eee}.pos .tot{display:flex;justify-content:space-between;padding:10px;font-weight:800;font-size:15px}
+.pos .cu{margin:0 10px 8px;border:1px dashed #bbb;border-radius:8px;padding:6px 8px;color:#777}.pos .pay{margin:0 10px 12px;background:#714B67;color:#fff;border-radius:8px;text-align:center;padding:9px;font-weight:700}
+.draw{font-size:12px;color:var(--mut)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;text-align:center}
+#lb{position:fixed;inset:0;background:rgba(15,14,13,.92);display:none;place-items:center;z-index:20;padding:16px;cursor:zoom-out}#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:14px}
+@media(min-width:720px){.pair{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w">
+  <span class="k">نورماندي · الهب</span>
+  <h1>📱 شاشة العميل عند الكاشير</h1>
+  <p>العميل بيكتب رقمه بنفسه، والكاشير بيشتغل عادي. أول ما الفاتورة تتقفل، العميل بيشوف نقاطه ورصيده وبياخد فاتورته على موبايله.</p>
+  <ul class="sum">
+    <li><i>👤</i><span><b>العميل:</b> رقمه، واسمه لو أول مرة، وبس. محدش بيسمع رقمه ولا بيشوفه.</span></li>
+    <li><i>🧾</i><span><b>الكاشير:</b> ولا خطوة زيادة. بيسجل ويقفل الفاتورة في أودو زي كل يوم.</span></li>
+    <li><i>⭐</i><span><b>النتيجة:</b> الفاتورة بتتسجل على رقم العميل في أودو، ونقاطه بتتحسب، وعندنا رقمه واسمه بموافقته.</span></li>
+  </ul>
+</div></header>
+<nav><div class="w"><a href="#setup">قبل الافتتاح</a><a href="#journey">خطوة بخطوة</a><a href="#phone">من موبايل العميل</a><a href="#cashier">الكاشير</a><a href="#safe">الحماية</a><a href="#need">المطلوب</a></div></nav>
+
+<section id="setup"><div class="w">
+  <h2>قبل الافتتاح — مرة واحدة</h2>
+  <p class="lead">الإدارة بتجهّز كل فرع من لوحة الهب في دقيقة.</p>
+
+  <div class="step"><div class="n"><span>١</span><h3>تشغيل الخدمة من اللوحة</h3><em class="who a">الإدارة</em></div>
+    <p>من «ضوابط نقطة البيع» زرار «الشاشات والملصقات». بنشغّل الخدمة، ونضيف شاشة لكل نقطة بيع في كل فرع. كل نقطة بيع ليها رابط خاص بيها ما بيشتغلش غير معاها.</p>
+    <div class="shots">
+      <figure class="wide"><div class="dev"><img src="img/a1-card.webp" alt="مكان الخدمة في لوحة الهب" loading="lazy"></div><figcaption>مكانها في لوحة الهب: «ضوابط نقطة البيع»</figcaption></figure>
+      <figure class="wide"><div class="dev"><img src="img/a2-modal.webp" alt="الشاشات والملصقات لكل فرع" loading="lazy"></div><figcaption>لكل فرع: رابط التابلت + الملصق + إيقاف</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step"><div class="n"><span>٢</span><h3>تابلت جنب الكاشير، أو ملصق، أو الاتنين</h3><em class="who a">الفرع</em></div>
+    <p>التابلت بيتفتح على رابط الفرع وبيفضل على أول شاشة. ولو مفيش تابلت، بنطبع الملصق ونلزقه على الكاونتر، والعميل يمسحه بكاميرا موبايله.</p>
+    <div class="shots">
+      <figure class="tab"><div class="dev"><img src="img/t0-start.webp" alt="شاشة التابلت وهي مستنية العميل" loading="lazy"></div><figcaption>التابلت مستني العميل</figcaption></figure>
+      <figure><div class="dev"><img src="img/s-sticker.webp" alt="الملصق المطبوع" loading="lazy"></div><figcaption>الملصق اللي بيتطبع</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="w">
+  <h2>خطوة بخطوة عند الكاشير</h2>
+  <p class="lead">اللي بيحصل عند العميل، واللي بيعمله الكاشير في نفس اللحظة.</p>
+
+  <div class="step"><div class="n"><span>١</span><h3>العميل بيكتب رقم موبايله</h3><em class="who c">العميل</em></div>
+    <p>العميل بيكتب رقمه على لوحة أرقام كبيرة ويدوس «التالي». ما بيقولوش بصوت عالي، والكاشير ما بيشوفوش.</p>
+    <div class="shots"><figure class="tab"><div class="dev"><img src="img/t1-phone.webp" alt="العميل بيكتب رقمه" loading="lazy"></div><figcaption>رقم العميل</figcaption></figure></div>
+    <div class="pair">
+      <div class="lane"><b>🧾 الكاشير في نفس الوقت</b>بيسجّل الأصناف في أودو زي كل يوم، أو بيبعتها جاهزة من «فاتورة للكاشير» في الهب.</div>
+    </div>
+  </div>
+
+  <div class="step"><div class="n"><span>٢</span><h3>لو أول مرة: اسمه وموافقته</h3><em class="who c">العميل</em></div>
+    <p>الرقم الجديد بس هو اللي بيتسأل عن اسمه، ولازم يعلّم على الموافقة إن رقمه واسمه يتسجلوا عشان يجمع نقاط. العميل القديم بيعدّي الخطوة دي.</p>
+    <div class="shots"><figure class="tab"><div class="dev"><img src="img/t2-name.webp" alt="اسم العميل الجديد والموافقة" loading="lazy"></div><figcaption>عميل جديد: الاسم + الموافقة</figcaption></figure></div>
+  </div>
+
+  <div class="step"><div class="n"><span>٣</span><h3>الشاشة بتستنى الفاتورة</h3><em class="who c">العميل</em></div>
+    <p>الشاشة بتقوله «الكاشير بيكمّل فاتورتك». ولحد هنا مفيش أي اسم ولا رصيد ظاهر على الشاشة.</p>
+    <div class="shots"><figure class="tab"><div class="dev"><img src="img/t3-wait.webp" alt="مستني الكاشير يقفل الفاتورة" loading="lazy"></div><figcaption>مستني الكاشير</figcaption></figure></div>
+    <div class="pair"><div class="lane"><b>🧾 الكاشير</b>بيقفل الفاتورة ويحصّل الفلوس عادي. مش محتاج يكتب رقم العميل، لأن العميل كتبه خلاص.</div></div>
+  </div>
+
+  <div class="step"><div class="n"><span>٤</span><h3>الهب بيلقط الفاتورة</h3><em class="who">الهب لوحده</em></div>
+    <p>الهب بيدوّر على أول فاتورة اتقفلت في <b>نفس نقطة البيع</b> بعد ما العميل بدأ:</p>
+    <ul class="ok" style="margin-top:6px">
+      <li><span>لو الكاشير كتب نفس الرقم على الفاتورة، بتتربط على طول.</span></li>
+      <li><span>لو الفاتورة من غير عميل، الشاشة بتسأل «دي فاتورتك؟» وبتعرض المبلغ وعدد الأصناف والساعة. العميل يقول «أيوه» أو «لأ، مش دي».</span></li>
+    </ul>
+    <div class="shots"><figure class="tab"><div class="dev"><img src="img/t4-confirm.webp" alt="دي فاتورتك؟" loading="lazy"></div><figcaption>العميل بيأكّد فاتورته</figcaption></figure></div>
+  </div>
+
+  <div class="step"><div class="n"><span>٥</span><h3>النقاط والرصيد، وفاتورته في QR</h3><em class="who c">العميل</em></div>
+    <p>الشاشة بترحّب بيه باسمه الأول وبتوريله نقاط الفاتورة دي ورصيده كله. وبيظهر له QR يمسحه بموبايله ياخد الفاتورة. بعد دقيقة، أو لما يدوس «خلصت»، التابلت بيرجع لأول شاشة للعميل اللي بعده.</p>
+    <div class="shots"><figure class="tab"><div class="dev"><img src="img/t5-done.webp" alt="النقاط والرصيد وكود الفاتورة" loading="lazy"></div><figcaption>نقاط الفاتورة + الرصيد + QR</figcaption></figure></div>
+    <p class="note">الأرقام في الصور للتوضيح بس. النقاط الحقيقية بتتحسب بقاعدة برنامج النقاط المعتمدة في الهب.</p>
+  </div>
+
+  <div class="step"><div class="n"><span>٦</span><h3>الفاتورة على موبايل العميل</h3><em class="who c">العميل</em></div>
+    <p>الـQR بيفتح صفحة الفاتورة: الفرع والتاريخ والأصناف والإجمالي والنقاط. مفيش عليها رقم موبايل ولا اسم. ومنها زرار يدخل بيه حسابه بكود بيوصل له، عشان يشوف كل نقاطه ومشترياته.</p>
+    <div class="shots"><figure><div class="dev"><img src="img/r-receipt.webp" alt="صفحة الفاتورة على الموبايل" loading="lazy"></div><figcaption>صفحة الفاتورة</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section id="phone"><div class="w">
+  <h2>لو مفيش تابلت: من موبايل العميل</h2>
+  <p class="lead">نفس الخطوات بالظبط، بس العميل بيمسح الملصق بموبايله.</p>
+  <ol class="flow">
+    <li>بيمسح الملصق اللي على الكاونتر بكاميرا موبايله.</li>
+    <li>بيكتب رقمه (واسمه لو أول مرة) على موبايله.</li>
+    <li>الكاشير بيقفل الفاتورة عادي.</li>
+    <li>نقاطه ورصيده بيظهروا على موبايله، ومعاهم زرار «افتح فاتورتك».</li>
+  </ol>
+  <div class="shots">
+    <figure><div class="dev"><img src="img/p1-phone.webp" alt="الرقم من موبايل العميل" loading="lazy"></div><figcaption>بعد ما يمسح الملصق</figcaption></figure>
+    <figure><div class="dev"><img src="img/p2-done.webp" alt="النقاط على موبايل العميل" loading="lazy"></div><figcaption>بعد ما الفاتورة تتقفل</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="cashier"><div class="w">
+  <h2>الكاشير: بيعمل إيه بالظبط؟</h2>
+  <p class="lead">نفس شغله، ومفيش شاشة جديدة يتعلمها.</p>
+  <ol class="flow">
+    <li>العميل يقول «عايز أجمع نقاط»، والكاشير يشاور له على التابلت أو الملصق.</li>
+    <li>يسجّل الأصناف في أودو زي ما هو، أو يبعتها جاهزة من «فاتورة للكاشير» في الهب (عشان العروض).</li>
+    <li>يقفل الفاتورة ويحصّل الفلوس عادي.</li>
+    <li>خلاص. الهب بيكمّل الباقي لوحده.</li>
+  </ol>
+  <div class="shots">
+    <figure><div class="dev" style="padding:12px;background:#E8E3DA"><div class="pos" role="img" aria-label="رسم توضيحي لشاشة نقطة البيع في أودو">
+      <div class="bar"><span>نقطة البيع</span><span>فرع طنطا</span></div>
+      <div class="ln"><span>جزمة كلاسيك جلد — أسود 42</span><b>1,100</b></div>
+      <div class="ln"><span>حزام جلد — بني</span><b>350</b></div>
+      <div class="tot"><span>الإجمالي</span><span>1,450 ج</span></div>
+      <div class="cu">العميل: (الكاشير مش لازم يكتبه)</div>
+      <div class="pay">الدفع ← تأكيد</div>
+    </div></div><figcaption>أودو زي ما هو — <span class="draw">رسم توضيحي، مش لقطة</span></figcaption></figure>
+    <figure><div class="dev"><img src="img/counter-m.webp" alt="فاتورة للكاشير في الهب" loading="lazy"></div><figcaption>أو «فاتورة للكاشير» من الهب</figcaption></figure>
+  </div>
+  <div class="card"><h3 style="font-size:18px;font-weight:800">في أودو، من غير ما حد يلمسه</h3>
+    <ul class="ok" style="margin-top:6px">
+      <li><span>الفاتورة بتتسجّل على رقم العميل.</span></li>
+      <li><span>العميل الجديد بيتعمل في أودو باسمه ورقمه.</span></li>
+      <li><span>كل ربط بيتسجّل في سجل الهب: الفرع ونقطة البيع والساعة.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="safe"><div class="w">
+  <h2>الحماية</h2>
+  <div class="card"><ul class="ok">
+    <li><span>مفيش اسم ولا رصيد بيظهر قبل ما فاتورة حقيقية تتقفل في نفس نقطة البيع. يعني محدش يقدر يكتب رقم حد تاني ويشوف رصيده.</span></li>
+    <li><span>الفاتورة الواحدة بتتربط على رقم واحد بس، ومرة واحدة.</span></li>
+    <li><span>بعد الربط، الشاشة بتوري اسم العميل الأول بس، من غير رقمه.</span></li>
+    <li><span>الـQR بيفتح الفاتورة بس، وبيقفل بعد 30 يوم. الحساب نفسه محتاج كود بيوصل للعميل.</span></li>
+    <li><span>العميل الجديد لازم يوافق بنفسه على تسجيل بياناته.</span></li>
+    <li><span>رابط كل فرع بيتقفل بزرار واحد، والخدمة كلها بتتقفل بزرار واحد.</span></li>
+  </ul></div>
+</div></section>
+
+<section id="need"><div class="w">
+  <h2>المطلوب عشان نبدأ</h2>
+  <div class="card"><ul class="ok">
+    <li><span><b>موافقة الإدارة</b> على التشغيل. الخدمة جاهزة على الهب ومقفولة لحد الموافقة.</span></li>
+    <li><span><b>فرع تجربة واحد</b> الأول، أسبوع، قبل باقي الفروع.</span></li>
+    <li><span><b>لكل نقطة بيع:</b> تابلت بسيط بحامل ونت، أو ملصق مطبوع بس (من غير أي تكلفة).</span></li>
+    <li><span><b>برنامج النقاط</b> لازم يكون شغّال عشان النقاط تظهر.</span></li>
+  </ul>
+  <p class="note">إرسال الفاتورة على واتساب للعميل بيستنى موافقة ميتا على رسائل الواتساب. لحد ما توصل، العميل بياخد فاتورته من الـQR.</p></div>
+</div></section>
+
+<footer><div class="w">نورماندي شوز · من أول خطوة</div></footer>
+<div id="lb" role="dialog" aria-label="الصورة مكبّرة"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.dev img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body></html>
