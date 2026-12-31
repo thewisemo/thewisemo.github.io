@@ -42,6 +42,7 @@ h2{font-size:clamp(34px,5vw,68px);font-weight:900;line-height:1.2;margin-top:6px
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:44px;padding:28px 0 0;margin:48px 0 0;border-top:1px solid #3b3838;font-size:13px;font-weight:300;color:#bdbab3}
 .facts b{display:block;font-size:clamp(34px,4vw,56px);font-weight:900;color:var(--c);line-height:1.1}
+.film{background:#0d0e0f}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:100vh;object-fit:cover;background:#0d0e0f url(img/film.jpg) center/cover}
 .sec{padding:110px var(--px)}.sec.st{background:var(--st)}.sec.dk{background:var(--k);color:#fff}.sec.cy{background:var(--c);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
 .two img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover}
@@ -106,6 +107,8 @@ footer{background:var(--k);color:#c8c5be;text-align:center;padding:44px 22px 56p
   <ul class="facts"><li><b data-n="16">16</b>خدمة تحت سقف واحد</li><li><b data-n="3">3</b>تصميم · تصنيع · تركيب</li><li><b data-n="2">2</b>فرعين في مكة: العزيزية · الشرائع</li></ul>
 </section>
 
+<section class="film" id="film"><video muted loop playsinline preload="none" poster="img/film.jpg" data-src="film-720.mp4" width="1280" height="720" aria-label="فيلم قصير: قطع من تصنيع كنده تتركب قدامك"></video></section>
+
 <section class="sec" id="about">
   <div class="two">
     <div class="rv"><p class="k">من نحن</p><h2>مصنــــع قبل ما نكون وكالة</h2><p>كنده مصنع ووكالة تحت سقف واحد. نصمّم ونصنّع ونركّب، من أول فكرة إلى آخر مسمار. مكايننا تشتغل داخل مصنعنا وفرق التركيب من عندنا، عشان كذا الجودة والموعد بيدنا مو بيد مورد.</p><p>نخدم الجهات الحكومية وشبه الحكومية والشركات في مكة المكرمة والمشاعر المقدسة: هويات، لوحات، أجنحة، مجسّمات، مطبوعات وهدايا.</p></div>
@@ -165,6 +168,7 @@ footer{background:var(--k);color:#c8c5be;text-align:center;padding:44px 22px 56p
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button class="x" aria-label="إغلاق">×</button><button class="p" aria-label="السابق">‹</button><img alt="من أعمال كنده"><button class="n" aria-label="التالي">›</button></div>
 <script>
 (function(){
+var fv=document.querySelector('.film video'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;if(still){fv.controls=true;fv.src=fv.dataset.src}else new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){if(!fv.src)fv.src=fv.dataset.src;var q=fv.play();q&&q.catch&&q.catch(function(){fv.controls=true})}else fv.pause()})},{rootMargin:'200px 0px'}).observe(fv);
 var nav=document.getElementById('nav');addEventListener('scroll',function(){nav.classList.toggle('s',scrollY>40)},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
