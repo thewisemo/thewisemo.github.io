@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbf7ec">
 <meta property="og:title" content="هوية زاد التقاضي">
 <meta property="og:description" content="الشعار والمطبوعات بشكل مجسم، بلونين للاختيار.">
-<meta property="og:image" content="https://thewisemo.github.io/zad/og.jpg?v=3">
+<meta property="og:image" content="https://thewisemo.github.io/zad/og.jpg?v=4">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap">
 <style>
@@ -34,8 +34,8 @@ h1{font-size:20px;line-height:1.2;margin:0;font-weight:700}
 </style>
 <header>
 <div class="me"><img id="kl" src="kinda-dark.png" alt="كندة"><h1>هوية زاد التقاضي</h1></div>
-<div class="sw" role="group" aria-label="لون الذهبي">
-<button id="grad" aria-pressed="true">ذهبي</button><button id="flat" aria-pressed="false">ذهبي فاتح</button>
+<div class="sw" role="group" aria-label="النسخة">
+<button id="flat" aria-pressed="true">سادة</button><button id="grad" aria-pressed="false">بزخرفة ناعمة</button>
 </div>
 </header>
 <style>
@@ -73,10 +73,10 @@ nav [aria-pressed=true]{color:var(--gold);background:var(--on);font-weight:700}
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const items=[['logo','الشعار مجسم'],['card','بطاقة العمل'],['folder','حامل الأوراق'],['c4','ظرف A4'],['dl','ظرف 22×11'],['lh','ورق المراسلات']];
 const acts={card:['اقلب البطاقة','ارجع للوجه'],folder:['افتح الحامل','أغلق الحامل'],c4:['اعرض الظهر','ارجع للوجه'],dl:['اعرض الظهر','ارجع للوجه']};
-let cur='card',set='white',gold='grad',open=0,openTo=0,yaw=0,pitch=0,vy=0,vp=0,zoom=1,touched=false,token=0,root=null,anim=null,size=[1,1],renderer;
+let cur='card',set='now',gold='flat',open=0,openTo=0,yaw=0,pitch=0,vy=0,vp=0,zoom=1,touched=false,token=0,root=null,anim=null,size=[1,1],renderer;
 $('nav').innerHTML=items.map(([k,t])=>`<button id="n-${k}" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('')+'<button id="old" aria-pressed="false">التصاميم السابقة</button><button id="alt" hidden></button>';
-const P=()=>({white:'w-',new:'n-',old:''})[set]+gold;
-const fail=()=>{const m=$('msg');m.hidden=false;m.innerHTML='<div><img alt="شعار زاد التقاضي" src="t/'+P()+'-logo.jpg?v=5">العرض المجسم يحتاج متصفحًا يدعم WebGL. جرّب فتحه من Chrome أو Safari.</div>'};
+const P=()=>({now:'x-',white:'w-',new:'n-',old:''})[set]+gold;
+const fail=()=>{const m=$('msg');m.hidden=false;m.innerHTML='<div><img alt="شعار زاد التقاضي" src="t/'+P()+'-logo.jpg?v=6">العرض المجسم يحتاج متصفحًا يدعم WebGL. جرّب فتحه من Chrome أو Safari.</div>'};
 try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true})}catch(e){fail()}
 if(renderer){
 const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
@@ -89,7 +89,7 @@ scene.add(new T.AmbientLight(0xffffff,.5));
 const sun=new T.DirectionalLight(0xffffff,.62);sun.position.set(-3,5,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0006;
 Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:.5,far:25});scene.add(sun);
 const cache={},ld=new T.TextureLoader();
-const tex=n=>{const k=P()+'-'+n;return cache[k]||(cache[k]=new Promise((r,j)=>ld.load('t/'+k+'.jpg?v=5',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());r(t)},undefined,j)).catch(e=>{delete cache[k];throw e}))};
+const tex=n=>{const k=P()+'-'+n;return cache[k]||(cache[k]=new Promise((r,j)=>ld.load('t/'+k+'.jpg?v=6',t=>{t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());r(t)},undefined,j)).catch(e=>{delete cache[k];throw e}))};
 const paper=o=>new T.MeshLambertMaterial(o);
 const WHITE='#f6f5ef';let GREEN='#f3e3a4';
 const mat=x=>typeof x==='string'?paper({color:new T.Color(x).convertSRGBToLinear()}):paper({map:x});
@@ -114,7 +114,7 @@ async function folder(withPaper){
  return {g:O,s:[w,h],s2:[2*w,h],a:t=>{const e=ease(t);cp.rotation.y=Math.PI*.95*e;G.position.x=w/2*(1-e);l.position.y=.06+.05*e}}}
 async function card(){
  const [a,b]=await Promise.all([tex('cardF'),tex('cardB')]),G=new T.Group(),A=sheet(1.8,1,.014,a,b,GREEN),B=sheet(1.8,1,.014,b,a,GREEN);
- A.position.set(.12,.5,.2);B.position.set(-.12,-.5,-.05);A.rotation.z=.05;B.rotation.z=.05;G.add(A,B);
+ A.castShadow=false;A.position.set(.06,.56,.1);B.position.set(-.06,-.56,0);A.rotation.z=.05;B.rotation.z=.05;G.add(A,B);
  return {g:G,s:[2.15,2.2],a:t=>{A.rotation.y=Math.PI*ease(t);B.rotation.y=Math.PI*ease(t)}}}
 let shapes;
 async function logo(){
@@ -123,23 +123,25 @@ async function logo(){
  const S=shapes.map(o=>{const s=line(new T.Shape(),o[0]);s.holes=o.slice(1).map(q=>line(new T.Path(),q));return s});
  const g=new T.ExtrudeGeometry(S,{depth:.045,curveSegments:7,bevelEnabled:true,bevelThickness:.006,bevelSize:.003,bevelSegments:2});g.translate(0,0,-.022);
  let m;
- if(gold==='flat')m=new T.MeshStandardMaterial({color:new T.Color(set!=='old'?'#1c2c18':'#f3e3a4').convertSRGBToLinear(),roughness:.6,metalness:.1,envMap:env,envMapIntensity:.18});
+ const pale=gold==='flat'&&set!=='now';
+ if(pale)m=new T.MeshStandardMaterial({color:new T.Color(set!=='old'?'#1c2c18':'#f3e3a4').convertSRGBToLinear(),roughness:.6,metalness:.1,envMap:env,envMapIntensity:.18});
  else{const p=g.attributes.position,c=new Float32Array(p.count*3),st=(set!=='old'?['#8f5f10','#b9831f','#d6a848','#a97518','#c99732']:['#b9780f','#dcb24f','#f6e9a8','#d9a843','#f2e08e']).map(x=>new T.Color(x).convertSRGBToLinear()),q=new T.Color();
   for(let i=0;i<p.count;i++){const u=Math.max(0,Math.min(3.999,(p.getX(i)*.42+p.getY(i)*.25+.5)*4)),k=u|0;q.copy(st[k]).lerp(st[k+1],u-k).toArray(c,i*3)}
   g.setAttribute('color',new T.BufferAttribute(c,3));m=new T.MeshStandardMaterial({vertexColors:true,roughness:.36,metalness:.6,envMap:env,envMapIntensity:.42})}
- const side=m.clone();if(set==='old')side.color.multiplyScalar(.42);else{side.vertexColors=false;side.metalness=.1;side.roughness=.7;side.color.set(gold==='flat'?'#c4912d':'#e9d6a6').convertSRGBToLinear()}const M=new T.Mesh(g,[m,side]);M.castShadow=M.receiveShadow=set==='old';if(set!=='old')M.scale.z=.6;return {g:M,s:[2.1,2.1]}}
+ const side=m.clone();if(set==='old')side.color.multiplyScalar(.42);else{side.vertexColors=false;side.metalness=.1;side.roughness=.7;side.color.set(pale?'#c4912d':'#e9d6a6').convertSRGBToLinear()}const M=new T.Mesh(g,[m,side]);M.castShadow=M.receiveShadow=set==='old';if(set!=='old')M.scale.z=.6;return {g:M,s:[2.1,2.1]}}
 const build={logo,card,folder,c4:()=>envelope('c4',2.29,3.24,.42),dl:()=>envelope('dl',2.2,1.1,.35),
  lh:async()=>({g:bent(2.1,2.97,await tex('lh')),s:[2.15,3]})};
 async function show(k,keep){
- const my=++token;cur=k;GREEN=set==='white'?'#ffffff':set==='old'?'#182615':gold==='flat'?'#f3e3a4':'#fbf7ec';document.querySelector('main').className=set==='old'?(k==='logo'?'dark':'lit'):k!=='logo'?'':set==='white'?'white':gold==='flat'?'sand':'pale';$('msg').hidden=false;$('msg').textContent='جارٍ تجهيز العرض…';
- items.forEach(([i])=>$('n-'+i).setAttribute('aria-pressed',i===k));['flat','grad'].forEach(i=>$(i).setAttribute('aria-pressed',i===gold));document.documentElement.dataset.gold=gold;document.documentElement.dataset.set=set;$('kl').src=set==='old'?'kinda.png':'kinda-dark.png';$('flat').textContent={white:'أخضر وذهبي',new:'ذهبي فاتح',old:'ذهبي سادة'}[set];$('grad').textContent=set==='old'?'ذهبي متدرج':'ذهبي';$('old').textContent=set==='white'?'التصاميم السابقة':'التصميم الأبيض';$('alt').hidden=set==='white';$('alt').textContent=set==='new'?'النسخة الخضراء':'النسخة الملوّنة';
+ const my=++token;cur=k;GREEN=set==='white'||set==='now'?'#ffffff':set==='old'?'#182615':gold==='flat'?'#f3e3a4':'#fbf7ec';document.querySelector('main').className=set==='old'?(k==='logo'?'dark':'lit'):k!=='logo'?'':set==='white'||set==='now'?'white':gold==='flat'?'sand':'pale';$('msg').hidden=false;$('msg').textContent='جارٍ تجهيز العرض…';
+ items.forEach(([i])=>$('n-'+i).setAttribute('aria-pressed',i===k));['flat','grad'].forEach(i=>$(i).setAttribute('aria-pressed',i===gold));document.documentElement.dataset.gold=gold;document.documentElement.dataset.set=set;$('kl').src=set==='old'?'kinda.png':'kinda-dark.png';$('flat').textContent={now:'سادة',white:'أخضر وذهبي',new:'ذهبي فاتح',old:'ذهبي سادة'}[set];$('grad').textContent={now:'بزخرفة ناعمة',old:'ذهبي متدرج'}[set]||'ذهبي';
+ $('old').textContent=set==='now'?'التصاميم السابقة':'التصميم الحالي';$('alt').hidden=set==='now';$('alt').textContent='نسخة سابقة أخرى';
  let o;try{o=await build[k]()}catch(e){if(my===token)$('msg').textContent='تعذّر تحميل التصميم. تأكد من الاتصال واختره مرة أخرى.';return}
  if(my!==token)return;
  if(root)scene.remove(root);root=new T.Group();root.add(o.g);scene.add(root);anim=o;$('msg').hidden=true;
  if(!keep){open=openTo=0;zoom=1;yaw=k==='logo'?(set!=='old'?-.12:-.45):-.28;pitch=.1;vy=vp=0;touched=false}
  if(o.a)o.a(open);label()}
 function label(){const a=acts[cur];$('act').hidden=!a;if(a)$('act').textContent=a[openTo]}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.dataset.k){set=b.id==='alt'?(set==='new'?'old':'new'):set==='white'?'new':'white';show(cur,true);$('n-'+cur).scrollIntoView({block:'nearest',inline:'center'});return}if(b){b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});show(b.dataset.k)}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.dataset.k){set=b.id==='alt'?{white:'new',new:'old',old:'white'}[set]:set==='now'?'white':'now';show(cur,true);$('n-'+cur).scrollIntoView({block:'nearest',inline:'center'});return}if(b){b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});show(b.dataset.k)}});
 ['flat','grad'].forEach(i=>$(i).addEventListener('click',()=>{gold=i;show(cur,true)}));
 $('act').addEventListener('click',()=>{openTo=openTo?0:1;label()});
 const C=$('c'),pts=new Map();let gap=0;
