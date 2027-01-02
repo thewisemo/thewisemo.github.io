@@ -35,7 +35,7 @@ h2{font-size:clamp(34px,5vw,68px);font-weight:900;line-height:1.2;margin-top:6px
 .hero .s2 path{animation-delay:.7s;opacity:.7}
 @keyframes draw{0%{stroke-dashoffset:1}6%{stroke-dashoffset:.97}88%,100%{stroke-dashoffset:0}}
 .hero .k,.hero h1,.hero .lead,.hero .row,.hero .facts{position:relative;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
-.hero h1{font-size:clamp(48px,min(10.5vw,17svh),170px);font-weight:900;line-height:1.38;margin:4px 0 0;animation-delay:.15s}
+.hero h1{font-size:clamp(48px,min(10.5vw,14.5svh),170px);font-weight:900;line-height:1.38;margin:4px 0 0;animation-delay:.15s}
 .hero .lead{font-size:clamp(17px,1.5vw,21px);font-weight:300;color:#d8d5cf;max-width:36em;margin-top:26px;animation-delay:.3s}
 .hero .row{margin-top:30px;animation-delay:.45s}.hero .facts{animation-delay:.6s}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -81,8 +81,20 @@ h2{font-size:clamp(34px,5vw,68px);font-weight:900;line-height:1.2;margin-top:6px
 .lt img{display:block;pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 @media (max-width:900px){.lt li{width:168px;height:122px}.lt img{zoom:.82}}
 .two img{aspect-ratio:1100/1228!important;max-height:none}
-.hero{min-height:min(100svh,940px);justify-content:center;padding:112px var(--px) 56px}
-@media (max-width:900px){.hero .s1{--w:300vw;left:-160vw;top:7vh;opacity:.7}.hero{min-height:0;justify-content:flex-start;padding:92px var(--px) 44px}.hero .lead{margin-top:16px}.hero .row{margin-top:24px}}
+.hero{min-height:100vh;min-height:100svh;justify-content:flex-start;padding:clamp(96px,14svh,140px) var(--px) 32px}
+.hero .hm,.hero .hb{position:relative}.hero .hm{margin:auto 0}.hero h1 em{font-style:normal;color:var(--c)}
+.hero .lead{font-size:clamp(20px,2vw,28px);color:#fff;margin-top:14px}
+.hero .hb{margin-top:clamp(24px,4.5svh,44px);animation:up .9s cubic-bezier(.2,.8,.2,1) .6s both}
+.stp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stp li{position:relative;padding-top:18px}.stp li::before,.stp li::after{content:"";position:absolute;top:0;right:0;left:0;height:3px;border-radius:3px;background:#3b3838}
+.stp li::after{background:var(--c);transform-origin:100% 50%;animation:st1 3.6s linear infinite alternate}.stp li:nth-child(2)::after{animation-name:st2}.stp li:nth-child(3)::after{animation-name:st3}
+.stp b{display:block;font-size:clamp(20px,2.3vw,32px);font-weight:800;line-height:1.5;color:#fff}.stp span{display:block;font-size:clamp(12.5px,1.15vw,16px);font-weight:300;color:#c8c5be}
+@keyframes st1{0%,4%{transform:scaleX(0)}32%,100%{transform:scaleX(1)}}@keyframes st2{0%,32%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}@keyframes st3{0%,60%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
+.hn{margin:24px 0 0;font-size:clamp(12.5px,1.1vw,15px);font-weight:300;color:#bdbab3}.hn i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--c);margin:0 8px;vertical-align:middle}
+@media (max-width:900px){.hero{padding:136px var(--px) 30px}.hero .s1{--w:300vw;left:-160vw;top:12svh;opacity:.6}.hero h1{font-size:clamp(38px,13.4vw,92px);line-height:1.34}.hero .row{margin-top:28px}.hero h1{white-space:nowrap}.hero .hm{margin:0 0 auto}}
+@media (min-width:901px){.hero h1{line-height:1.28}.hero .row{margin-top:22px}}
+@media (max-width:900px) and (max-height:640px){.hero{padding-top:104px}}
+@media (prefers-reduced-motion:reduce){.stp li::after,.hero .hb{animation:none}}
 .brs{display:flex;flex-direction:column;gap:14px}
 .brc{border:1.5px solid #3b3838;border-radius:22px;background:#232020;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 16px;align-items:center}
 .brc h3{font-size:22px;font-weight:700;margin:0;line-height:1.5}.brc p{margin:2px 0 0;font-size:14px;font-weight:300;color:#c8c5be}
@@ -110,11 +122,16 @@ footer{background:var(--k);color:#c8c5be;text-align:center;padding:44px 22px 56p
 
 <section class="hero" id="top">
   <svg class="s1" viewBox="0 17.8 69 44.4" aria-hidden="true"><path pathLength="1" d="M63.79,59.62c5.44-15.73-.22-31.79-20.68-38.87-15.52-5.37-33.53.7-39.53,18.05-2.57,7.43-2.07,15.1,1.1,21.74H63.44C63.55,60.23,63.68,59.94,63.79,59.62ZM53.83,28.8c2.91,1,3.78,3.36,2.52,7.02-1.82,5.25-12.59,16.68-23.17,24.72H12.28C18.15,49.14,45.45,25.9,53.83,28.8Z"/></svg>
-  <p class="k">كنده للدعاية والإعلان · مكة المكرمة</p>
-  <h1>اللي في بالك<br>يصير</h1>
-  <p class="lead">قل لنا الفكرة، وننفّذها لك من أول رسمة إلى آخر مسمار، بالشكل والطريقة اللي تحبها. مصنع ووكالة تحت سقف واحد في مكة المكرمة.</p>
-  <div class="row"><a class="btn" href="#work">شوف أعمالنا</a><a class="btn gh" href="#contact">تواصل معنا</a></div>
-  <ul class="facts"><li><b data-n="16">16</b>خدمة تحت سقف واحد</li><li><b data-n="3">3</b>تصميم · تصنيع · تركيب</li><li><b data-n="2">2</b>فرعين في مكة: العزيزية · الشرائع</li></ul>
+  <div class="hm">
+    <p class="k">مصنع ووكالة في مكة المكرمة</p>
+    <h1>اللي في بالك<br><em>يصير</em></h1>
+    <p class="lead">عطنا الفكرة، والباقي علينا.</p>
+    <div class="row"><a class="btn" href="#work">شوف أعمالنا</a><a class="btn gh" href="#contact">تواصل معنا</a></div>
+  </div>
+  <div class="hb">
+    <ol class="stp"><li><b>نرسمها</b><span>التصميم عندنا</span></li><li><b>نصنعها</b><span>والمصنع مصنعنا</span></li><li><b>نركّبها</b><span>والتركيب بفريقنا</span></li></ol>
+    <p class="hn">16 خدمة تحت سقف واحد <i></i> فرعين: العزيزية والشرائع</p>
+  </div>
 </section>
 
 <section class="sec" id="about">
@@ -196,7 +213,7 @@ A=P.map(function(e){var L=e.getTotalLength(),m=e.getScreenCTM(),r=[],s=-1,N=400,
 for(i=0;i<=N;i++){q=e.getPointAtLength(L*i/N).matrixTransform(m);v=i<N&&q.x>-20&&q.x<innerWidth+20&&q.y>b.top-20&&q.y<b.bottom+20;if(v&&s<0)s=i/N;if(!v&&s>=0){r.push([s,i/N]);s=-1}}
 if(!r.length)r=[[0,1]];var k=[{offset:0,strokeDashoffset:1-r[0][0]}];r.forEach(function(x){T+=x[1]-x[0]});
 r.forEach(function(x){k.push({offset:.03+t/T*.89,strokeDashoffset:1-x[0]});t+=x[1]-x[0];k.push({offset:.03+t/T*.89,strokeDashoffset:1-x[1]})});k.push({offset:1,strokeDashoffset:1-r[r.length-1][1]});
-return e.animate(k,{duration:8000,iterations:Infinity,direction:'alternate'})})}
+return e.animate(k,{duration:3600,easing:'linear',iterations:Infinity,direction:'alternate'})})}
 go();addEventListener('resize',go)})();
 var nav=document.getElementById('nav');addEventListener('scroll',function(){nav.classList.toggle('s',scrollY>40)},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
